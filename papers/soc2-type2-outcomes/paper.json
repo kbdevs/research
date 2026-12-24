@@ -1,0 +1,797 @@
+{
+  "title": "Does a Public Trust-Center SOC 2 Type II Claim Predict Fewer Web Vulnerabilities or Stronger Disclosure Intake?",
+  "short_title": "Public SOC 2 Type II Claims, Web Findings, and Disclosure Intake",
+  "date": "December 2026",
+  "authors": [
+    {
+      "name": "Karsten Palmer",
+      "affiliation": "Peak Security",
+      "email": "me@karstenpalmer.com"
+    },
+    {
+      "name": "Nickita Khylkouski",
+      "affiliation": "Peak Security",
+      "email": "nickitakhy@gmail.com"
+    }
+  ],
+  "abstract": "Enterprise buyers and cyber insurers routinely treat a SOC 2 Type II report as shorthand for hardened external web applications and responsive vulnerability handling. We test both assumptions across 25,485 Peak Security assessment reports (24,201 automated runs, June–December 2026) and 5,673 external disclosure records (3,237 unique contacted organizations, 551 email threads, 157 bounty awards), linked to an outcome-blind December 2026 passive HTTP/DNS audit of 4,435 apex domains sanitized for 522 wildcard-DNS domains and 35 OneTrust cookie-banner false positives. On web findings, public trust-center SOC 2 Type II shows a modest November contrast (36.5% vs 46.2%, -9.7 pp, p = 0.029, q = 0.087) that fails to replicate in a disjoint October holdout (+4.8 pp, n = 33, p = 0.59) and attenuates to -5.5 pp pooled (N = 2,698, p = 0.16) and -0.63 pp under wave-adjusted Gelbach controls (non-trust sprawl +2.02 pp; platforms -3.90 pp; hygiene -2.35 pp; security.txt -1.82 pp). SOC 2 tiers alone predict findings near chance (AUC 0.524 CV; 0.505 OOD), and full passive telemetry reaches only 0.555 CV and 0.544 forward OOD (negative OOD Brier skill). Separation is clearest in disclosure intake: IPW engagement rises from 25.9% to 43.1% (+17.2 pp, p = 0.0001; +16.4 pp with timing/operator/severity controls; +7.0 pp under full maturity controls), while 373 non-email engaged firms preclude speed claims under Manski bounds. Accessible security.txt is the sole cue consistently linked to lower findings (-15.9 pp) and higher intake (+22.6 pp).",
+  "keywords": [
+    "SOC 2 Type II",
+    "trust centers",
+    "web security assessments",
+    "vulnerability disclosure",
+    "security.txt",
+    "Gelbach decomposition",
+    "Manski bounds"
+  ],
+  "sections": [
+    {
+      "heading": "Introduction",
+      "paragraphs": [
+        "Enterprise procurement teams, cyber-insurance underwriters, and third-party risk managers routinely rely on an AICPA System and Organization Controls 2 (SOC 2) Type II attestation report as primary evidence of vendor security [1]. Unlike a Type I examination of control design on a single date, a Type II engagement tests operating effectiveness over a three- to twelve-month window. In practice, buyers frequently extrapolate two operational expectations from a Type II badge: first, that an attested vendor exposes fewer High or Critical flaws on its public web applications; second, that when an external researcher reports a live vulnerability, the organization acknowledges and closes the report reliably and quickly.",
+        "Neither assumption has been evaluated jointly inside a single outcome-blind empirical dataset. Public registries of SOC 2 status do not exist, and naive joins against operational security logs suffer from severe post-outcome ascertainment bias because analysts research a firm's trust center or vulnerability disclosure policy (VDP) primarily after discovering a severe finding. We decouple passive posture collection from operational outcomes across two Peak Security assessment waves (October and November 2026) and Peak's external disclosure ledger, then audit 4,435 unique apex domains strictly passively without exposing any vulnerability or outreach label to the collector.",
+        "Four disciplined conclusions emerge once wildcard-DNS artifacts (522 domains, including 324 previously misclassified into generic trust portals), OneTrust cookie-banner false positives (35 domains), and trust-subdomain overlap are properly sanitized. First, a public trust-center SOC 2 Type II claim is not robustly associated with lower external web vulnerability rates: a modest November contrast (-9.7 pp, nominal p = 0.029, BH q = 0.087) fails to replicate in a disjoint October draw (+4.8 pp, n = 33) and attenuates to -5.5 pp pooled (p = 0.16) and -0.63 pp (p = 0.90) once footprint, hygiene, disclosure cues, and managed platform indicators are controlled. Second, operational CRM VDP notes invert sign by over 65 percentage points relative to blind public measurement on the identical 2,698 rows, underscoring why outcome-blind telemetry is mandatory. Third, predictive discrimination from passive posture alone is weak (AUC 0.54–0.56 with negative uncalibrated OOD Brier skill), confirming that external metadata cannot substitute for direct application testing. Fourth, the clearest separation appears in disclosure intake: IPW engagement rises +17.2 pp and case closure more than doubles (4.8% to 10.9%, p = 0.013) for trust-center Type II firms—persisting after contact-month censoring, operator fixed effects, and severity controls before attenuating under correlated maturity cues—while accessible security.txt is the only posture indicator consistently associated with favorable outcomes on both axes."
+      ],
+      "tables": [],
+      "figures": [],
+      "bullets": [],
+      "subsections": []
+    },
+    {
+      "heading": "Related Work",
+      "paragraphs": [
+        "External Posture and Empirical Vulnerability Measurement. Large-scale internet measurement studies have documented persistent organizational heterogeneity in patching cadence, HTTPS deployment, exposed services, and web misconfigurations [2, 3, 13, 14, 26]. Most directly related to our predictive benchmark, Liu et al. [21] demonstrated that externally observable network mismanagement features (open resolvers, misconfigured DNS, untrusted certificates, spam/malware signals) predict organizational data breaches with meaningful accuracy, while Sarabi et al. [23] linked business-profile characteristics to incident frequency and Romanosky et al. [27] examined how cyber insurers price limited external posture questionnaires. In contrast to trust seals and certifications generally—where Edelman [22] documented adverse selection in which certified websites exhibited higher rather than lower risk—public SOC 2 Type II attestations have received almost no large-scale external evaluation.",
+        "Automated Scanners, AI Agents, and Vulnerability Assessment Validity. Prior evaluations of black-box web vulnerability scanners showed that crawling depth, state-space coverage, and authentication barriers systematically shape observed yields [4], while interview studies comparing human hackers and software testers highlighted structural differences in how deep authorization and business-logic flaws are discovered [20]. Recent work on LLM-assisted penetration testing agents such as PentestGPT [28] raises parallel questions about agent false-positive rates and scope boundaries; companion adjudication of the same November 2026 Peak archive (Paper #2) quantifies how wave budget differences (2.0h vs 3.5h) and blinded evidence review shift raw High/Critical rates from 44.0% to 35.5%.",
+        "Vulnerability Notification, security.txt, and Partial Identification. Field notification experiments consistently find low baseline remediation and response rates alongside high variance across communication channels [5, 6, 12, 25]. Parallel studies of RFC 9116 security.txt deployment [7, 15, 16] and bug-bounty or coordinated vulnerability disclosure (CVD) governance [11, 17, 18, 19, 24] show that clear intake routing measurably improves researcher reachability, though adoption remains concentrated among mature technology firms. Methodologically, our analysis draws on Gelbach's [8] order-invariant omitted-variable decomposition, DeLong et al.'s [10] correlated ROC variance estimator, and Manski's [9] worst-case bounds paired with Imbens and Manski's [29] confidence intervals for partially identified parameters under non-ignorable missingness."
+      ],
+      "tables": [],
+      "figures": [],
+      "bullets": [],
+      "subsections": []
+    },
+    {
+      "heading": "Study Architecture, Dual-Origin Cohorts, and Telemetry Sanitization",
+      "paragraphs": [
+        "Our design separates external vulnerability discovery (Origin A) from disclosure outreach operations (Origin B) and links both to an independent passive HTTP/DNS telemetry layer collected on December 3, 2026 (Figure 1 and Table 1). Origin A draws from 25,485 archived Peak Cloud reports spanning June–December 2026, restricting to 24,201 automated web assessment runs (excluding 1,277 imported reports and 7 reconnaissance runs; 10,977 runs occurred in October–November 2026). As documented in companion work on the same November 2026 archive, assessments combine automated agent workflows across heterogeneous time budgets (2.0-hour lead runs and 3.5-hour enterprise runs) and carry non-zero severity over-rating prior to human/blinded adjudication; we therefore report human-non-rejected and human-accepted sensitivity checks directly alongside raw harness severity. From the November 2026 wave (6,224 runs across 6,165 unique apex domains), we retain the earliest November run per apex and draw an outcome-blind simple random sample of N = 1,800. To test temporal stability, we construct a strictly disjoint October 2026 holdout (N = 898) via equal-probability sampling across October domains absent from November, giving a pooled findings cohort of N = 2,698 distinct organizations.",
+        "Origin B encompasses all 5,673 external disclosure family rows tracked in Peak's outreach CRM (5,552 unique apex domains overlapping the automated run archive). Excluding 2,433 pre-contact research rows leaves 3,240 contacted family rows (745 in conversation, 181 closed—meaning outreach concluded after acknowledgment, triage, or vendor disposition—and 2,314 waiting), which collapse across three multi-family apex duplicates into 3,237 unique contacted organizations (924 engaged, 2,313 waiting). Our Handling Cohort audits 100% of engaged apex domains (n = 924, w = 1.00) plus a uniform sample of n = 1,100 waiting domains (w = 2.103), totaling N = 2,024. Email-thread latency records exist for 551 engaged organizations (median 2 replies per thread, range 1–37; maximum observed latency 811.3h), leaving 373 (40.4%) engaged via web portals, LinkedIn, or phone.",
+        "Across all 4,435 unique apex domains, our passive collector issued polite static HTTP GET requests (homepage with optional www. fallback, discovered trust/security links, trust.<apex>, and /.well-known/security.txt) plus asynchronous DNS lookups for 24 core enterprise subdomains, TXT SaaS tokens, DMARC, CAA, HTTP security headers, and MX records. Three critical sanitization rules eliminate measurement artifacts uncovered during internal adversarial review: (1) Wildcard-DNS isolation: across all 522 domains where a deterministic impossible canary subdomain resolved an A record (319 in pooled findings), we nullify trust_sub_resolves, status_sub_resolves, nonprod_sub_resolves, and the 24-subdomain count—reclassifying 324 union domains (209 in pooled findings) out of false-positive trust-portal and self-hosted buckets back to No public SOC 2. (2) OneTrust cookie-banner exclusion: bare homepage mentions of onetrust.com predominantly reflect GDPR cookie-consent scripts rather than compliance trust centers; requiring CNAME, trust-subdomain, or SOC 2 text evidence excludes 35 false-positive OneTrust tags (20 in pooled findings). (3) Non-trust surface sprawl: we subtract trust/security/status labels (sub_trust_count) from the 24-subdomain count so enterprise footprint controls never mechanically include the trust center itself. Finally, because our static collector verifies HTTP 200 and a Contact: directive on /.well-known/security.txt without validating RFC 9116 Expires: timestamps or root /security.txt fallback, we refer to this signal accurately as an accessible security.txt record.",
+        "We classify each domain into four mutually exclusive public attestation tiers: (1) No public SOC 2 claim; (2) Generic SOC 2 or trust portal (generic SOC 2 text or verified non-wildcard trust portal without Type II text); (3) Marketing SOC 2 Type II (Type II text on a general marketing/legal page without a dedicated trust center); and (4) Trust-center SOC 2 Type II (explicit Type II phrasing hosted on a verified trust center or managed platform). Crucially, public trust pages almost never expose the NDA-gated CPA system-description appendix, and 99.85% of assessed targets are root apex domains (zero out-of-scope Type II variation in preliminary scope heuristics); accordingly, Tier 4 measures a publicly attested trust-center SOC 2 Type II posture rather than legally verified CPA scope coverage. Moreover, static HTML fetching under-detects client-side JavaScript single-page applications (detecting Type II text on only 10.8% of Vanta portals versus 72.1% of server-rendered SafeBase portals), a limitation we analyze explicitly in Sections 4 and 9."
+      ],
+      "tables": [
+        {
+          "caption": "Table 1. Dual-Origin Study Population Ledger, Disjoint Temporal Holdout, and Passive Audit Denominators.",
+          "headers": [
+            "Population / Analytic Frame",
+            "Origin",
+            "Records / Domains",
+            "Primary Role in Study"
+          ],
+          "rows": [
+            [
+              "Total Peak Cloud report archive",
+              "Origin A",
+              "25,485 reports",
+              "Full archive (Jun–Dec 2026; automated + imported + recon)"
+            ],
+            [
+              "Automated web assessment runs",
+              "Origin A",
+              "24,201 runs",
+              "Excludes 1,277 imported & 7 recon (10,977 in Oct–Nov)"
+            ],
+            [
+              "November 2026 wave (unique apex)",
+              "Origin A",
+              "6,165 (6,224 runs)",
+              "Primary findings sampling frame (earliest Nov run/apex)"
+            ],
+            [
+              "October 2026 wave (unique apex)",
+              "Origin A",
+              "4,236 (4,753 runs)",
+              "Disjoint temporal OOD sampling frame"
+            ],
+            [
+              "Audited Nov 2026 Findings Cohort",
+              "Origin A ∩ Passive",
+              "1,800 domains",
+              "Unbiased SRS; primary H/C contrasts & 5-fold CV"
+            ],
+            [
+              "Audited Oct 2026 Temporal OOD Cohort",
+              "Origin A ∩ Passive",
+              "898 domains",
+              "Disjoint SRS; temporal transfer & pooled N=2,698"
+            ],
+            [
+              "External disclosure families (total)",
+              "Origin B",
+              "5,673 family rows",
+              "Contacted (3,240 rows / 3,237 apex) + researching (2,433)"
+            ],
+            [
+              "Audited IPW Handling Cohort",
+              "Origin B ∩ Passive",
+              "2,024 contacted apex",
+              "All 924 engaged (w=1.0) + 1,100 waiting (w=2.10)"
+            ],
+            [
+              "Email-thread latency / Manski frame",
+              "Origin B",
+              "551 obs / 373 non-email",
+              "Within-thread median latency (med 2 replies) & Manski bounds"
+            ],
+            [
+              "Bounty awards & signed agreements",
+              "Origin B",
+              "157 awards (138 firms) / 16 SOWs",
+              "k>=5 intake funnel & award Lorenz concentration (Gini 0.515)"
+            ],
+            [
+              "Unified Passive Telemetry Layer",
+              "Outcome-Blind",
+              "4,435 unique apex",
+              "522 wildcards sanitized (324 reclass.); 35 OneTrust excluded"
+            ]
+          ]
+        }
+      ],
+      "figures": [
+        {
+          "src": "figures/fig_v2_1_population_and_timing.png",
+          "alt": "Dual-origin study population flowchart linking automated assessments, external disclosure families, and outcome-blind passive telemetry with a chronological timing strip",
+          "caption": "Figure 1. Dual-origin study population ledger, sanitized outcome-blind passive telemetry architecture (N = 4,435 unique apex domains), and chronological measurement timeline."
+        }
+      ],
+      "bullets": [],
+      "subsections": []
+    },
+    {
+      "heading": "Attestation Tiers, Cross-Wave Replication, and Trust-Vendor Heterogeneity",
+      "paragraphs": [
+        "Figure 2A and Table 2 report observed High or Critical finding rates across the four sanitized attestation tiers in November 2026 (N = 1,800), the disjoint October 2026 holdout (N = 898), and the pooled frame (N = 2,698). In November, firms with no public SOC 2 claim recorded High or Critical findings in 607 of 1,314 assessments (46.2%, 95% Wilson CI 43.5%–48.9%), compared with 36.5% (54/148) among firms publishing a trust-center SOC 2 Type II claim (-9.7 pp, nominal Fisher p = 0.029, Benjamini-Hochberg q = 0.087). Restricting to reachable homepages (46.3% vs 36.3%) or excluding human-rejected reports (-9.6 pp, p = 0.029) preserves the November point estimate, whereas restricting to each domain's first-ever automated assessment attenuates it to -3.5 pp (p = 0.53).",
+        "Testing in the disjoint October 2026 holdout demonstrates why single-wave contrasts must not be over-interpreted. Baseline October High or Critical yield was lower (38.4% vs 44.6% in November), and only n = 33 October domains fell into the trust-center Type II tier, yielding 42.4% (95% CI 27.2%–59.2%) versus 37.6% for no SOC 2 (+4.8 pp, p = 0.59). In the primary pooled two-wave cohort (N = 2,698), the unadjusted trust-center Type II difference is -5.5 pp (37.6% vs 43.0%, p = 0.16, BH q = 0.48), and the contrast against generic or marketing SOC 2 claims is -4.5 pp (p = 0.32). More than one in three publicly attested Type II firms still exhibited a High or Critical web finding.",
+        "Sanitizing wildcard-DNS domains sharpens the architecture contrast in Figure 2B. Across the pooled sample, firms operating non-wildcard custom or self-hosted trust pages (n = 240) recorded a 49.2% High or Critical rate—above firms with no trust center at all (42.8%, n = 2,156). By contrast, firms hosted on named compliance platforms combined (n = 302, excluding OneTrust cookie-banner noise) exhibited 35.1% versus 43.5% among all other firms (-8.3 pp, 95% CI -14.1 to -2.6, p = 0.0065, BH q = 0.0087). Descriptive per-vendor rates (merging vendors with fewer than 15 firms or fewer than 5 events into Other named platforms to satisfy strict k >= 5 numerator protection) span SafeBase (30.9%, n = 68), Vanta (37.4%, n = 166), Other named platforms (21.9%, n = 32), and Drata (44.4%, n = 36). Because static GET fetching reads server-rendered SafeBase text far more readily than React-rendered Vanta portals, vendor differences partly reflect customer-size selection and rendering architecture rather than vendor efficacy."
+      ],
+      "tables": [
+        {
+          "caption": "Table 2. Observed High/Critical Finding Rates by Sanitized Public SOC 2 Tier and Trust-Center Architecture (Non-Trust Subdomain Medians).",
+          "headers": [
+            "Stratum / Platform",
+            "Nov Primary (N=1,800)",
+            "Oct OOD (N=898)",
+            "Pooled (N=2,698)",
+            "Pooled Δ vs Ref (p / q)",
+            "Med. Non-Trust Subs"
+          ],
+          "rows": [
+            [
+              "No public SOC 2 claim",
+              "46.2% (n=1,314)",
+              "37.6% (n=766)",
+              "43.0% (n=2,080)",
+              "Reference",
+              "2.0 subs"
+            ],
+            [
+              "Generic SOC 2 / trust portal",
+              "42.4% (n=307)",
+              "43.6% (n=94)",
+              "42.6% (n=401)",
+              "-0.4 pp (p = 0.91, q=0.91)",
+              "3.0 subs"
+            ],
+            [
+              "Marketing SOC 2 Type II",
+              "35.5% (n=31)",
+              "40.0% (n=5)",
+              "36.1% (n=36)",
+              "-6.9 pp (p = 0.50, q=0.75)",
+              "3.0 subs"
+            ],
+            [
+              "Trust-center SOC 2 Type II",
+              "36.5% (n=148)",
+              "42.4% (n=33)",
+              "37.6% (n=181)",
+              "-5.5 pp (p = 0.16, q=0.48)",
+              "3.0 subs"
+            ],
+            [
+              "Vendor: SafeBase (pooled)",
+              "—",
+              "—",
+              "30.9% (n=68)",
+              "-11.9 pp vs no TC",
+              "4.0 subs"
+            ],
+            [
+              "Vendor: Vanta (pooled)",
+              "—",
+              "—",
+              "37.4% (n=166)",
+              "-5.5 pp vs no TC",
+              "3.0 subs"
+            ],
+            [
+              "Vendor: Drata (pooled)",
+              "—",
+              "—",
+              "44.4% (n=36)",
+              "+1.6 pp vs no TC",
+              "4.0 subs"
+            ],
+            [
+              "Vendor: Other named platforms (k>=5 pooled)",
+              "—",
+              "—",
+              "21.9% (n=32)",
+              "-20.9 pp vs no TC",
+              "3.0 subs"
+            ],
+            [
+              "Custom / self-hosted trust page (non-wildcard)",
+              "—",
+              "—",
+              "49.2% (n=240)",
+              "+6.4 pp vs no TC",
+              "3.0 subs"
+            ],
+            [
+              "All named trust vendors combined",
+              "—",
+              "—",
+              "35.1% (n=302)",
+              "-8.3 pp vs all other (p = 0.0065, q=0.0087)",
+              "5.0 subs*"
+            ]
+          ]
+        }
+      ],
+      "figures": [
+        {
+          "src": "figures/fig_v2_2_attestation_and_vendors.png",
+          "alt": "Two-panel figure comparing High/Critical rates across four sanitized SOC 2 tiers by wave alongside trust-center platform heterogeneity with strict k>=5 merging",
+          "caption": "Figure 2. Sanitized High or Critical finding rates across four attestation tiers by wave (Panel A) and descriptive trust-platform heterogeneity with non-trust subdomain medians (Panel B; small platforms merged to satisfy k>=5 on both denominators and event counts). Error bars show 95% Wilson intervals."
+        }
+      ],
+      "bullets": [],
+      "subsections": []
+    },
+    {
+      "heading": "Ascertainment Bias, Footprint Moderation, and Gelbach Omitted-Variable Decomposition",
+      "paragraphs": [
+        "Figure 3A and Table 3 first illustrate a methodological pitfall that invalidates naive CRM-to-vulnerability joins. On the identical N = 2,698 pooled automated assessment rows, firms carrying an operational outreach note mentioning a VDP or bounty program show a 92.1% High or Critical rate versus 37.1% without one (+55.1 pp, p < 0.0001). That artifact arises purely because entry into the outreach registry is selected on findings (93.9% High/Critical inside the registry vs 7.2% outside); restricted strictly within registry members, the VDP note shifts to -2.3 pp (p = 0.19). Measured outcome-blindly via HTTP GET on the same 2,698 domains, public VDP/bounty pages invert by 65.7 pp to -10.6 pp (p = 0.0032, BH q = 0.0064). Crucially, splitting public VDP cues reveals that the entire blind signal comes from accessible security.txt (-15.9 pp, 27.4% vs 43.3%, p = 0.0002, BH q = 0.0009), whereas standalone VDP pages without security.txt sit at exact parity (+0.3 pp, n = 70, p = 1.00).",
+        "Figure 3B examines whether trust-center SOC 2 Type II interacts with non-trust web footprint across all N = 2,379 non-wildcard domains. Excluding trust/security/status subdomains from the footprint count, unattested organizations resolving four or more non-trust core subdomains exhibit a significant sprawl penalty (47.5%, n = 604, vs 40.8%, n = 1,613; wave-adjusted +6.3 pp, p = 0.0080). Trust-center Type II firms sit lower in both strata (35.7% compact; 39.7% large), but the additive interaction is modest and statistically non-significant (-2.6 pp, 95% CI -18.3 to +13.1, p = 0.74; continuous log-footprint interaction -8.5 pp, p = 0.17).",
+        "An unweighted order-invariant Gelbach (2016) omitted-variable decomposition [8] (500 bootstrap resamples on N = 2,698, partialing out the October wave fixed effect and non-focal SOC 2 tiers in both base and full models; Figure 3C) reconciles the exact role of correlated firm characteristics without making causal mediation claims. Starting from the wave-adjusted Trust-Center Type II vs No SOC 2 baseline of -6.69 pp (95% CI -13.47 to +1.13), adding all four passive covariate blocks reduces the residual Trust-Center Type II coefficient to -0.63 pp (-11.09 to +8.36), matching the full multivariable LPM M4 identically (-0.63 pp, p = 0.90). Two opposing covariance forces explain the attenuation: non-trust enterprise surface sprawl (non-trust 24-subdomains, non-production hosts, API/SSO endpoints, SaaS TXT tokens, wildcard indicator) acts as a positive suppressor of +2.02 pp (CI +0.48 to +3.76; +2.38 pp on N = 2,379 non-wildcards), while managed trust platforms and adjacent ISO 27001/HIPAA/PCI certifications (-3.90 pp), HTTP/DNS hygiene (-2.35 pp), and disclosure readiness (-1.82 pp) account for the protective association. Even in LPM M3 excluding the collinear named-vendor indicator (Appendix A), the pooled Trust-Center Type II partial coefficient remains statistically indistinguishable from zero (-6.76 pp, CI -15.46 to +1.93, p = 0.13), whereas accessible security.txt independently predicts -15.16 pp pooled (p = 0.0002) and -13.65 pp in November (p = 0.0035)."
+      ],
+      "tables": [
+        {
+          "caption": "Table 3. Same-Row Ascertainment Trap (N=2,698), 2×2 Non-Trust Footprint Interaction (N=2,379), and Wave-Adjusted Gelbach Decomposition.",
+          "headers": [
+            "Analytic Test / Mechanism Block",
+            "Subgroup / Exact Specification",
+            "Estimate (pp)",
+            "95% CI (pp)",
+            "p / BH q / Note"
+          ],
+          "rows": [
+            [
+              "Ascertainment: Ops registry VDP note",
+              "Present (n=267) vs Absent (n=2,431)",
+              "+55.1 pp",
+              "[+51.3, +58.8]",
+              "p < 0.0001 (selection trap)"
+            ],
+            [
+              "Ascertainment: Ops VDP within registry",
+              "Within contacted/researching (n=267 vs 831)",
+              "-2.3 pp",
+              "[-5.9, +1.2]",
+              "p = 0.19 (confirms trap)"
+            ],
+            [
+              "Blind public: Accessible security.txt",
+              "Present (n=135) vs Absent (n=2,563)",
+              "-15.9 pp",
+              "[-23.7, -8.1]",
+              "p = 0.0002, q=0.0009"
+            ],
+            [
+              "Blind public: VDP excluding security.txt",
+              "Present (n=70) vs Absent (n=2,628)",
+              "+0.3 pp",
+              "[-11.4, +12.1]",
+              "p = 1.00 (null without sec.txt)"
+            ],
+            [
+              "2×2 Moderation: Compact (<4 non-trust subs)",
+              "Type II (35.7%) vs No Type II (40.8%)",
+              "-5.8 pp",
+              "[-16.4, +4.8]",
+              "p = 0.29 (wave-adj.)"
+            ],
+            [
+              "2×2 Moderation: Large (≥4 non-trust subs)",
+              "Sprawl +6.3 pp; Interaction ΔΔ",
+              "-2.6 pp",
+              "[-18.3, +13.1]",
+              "p = 0.74 (NS)"
+            ],
+            [
+              "Gelbach Baseline (wave-adjusted)",
+              "Type II vs No SOC 2 (partialing wave + other tiers)",
+              "-6.69 pp",
+              "[-13.47, +1.13]",
+              "Matches LPM M1 exactly"
+            ],
+            [
+              "Gelbach Block 1: Non-trust sprawl",
+              "log(sub24 ex trust), nonprod, API, SSO, TXT, wild",
+              "+2.02 pp",
+              "[+0.48, +3.76]",
+              "Suppressor (masks gap)"
+            ],
+            [
+              "Gelbach Block 2: HTTP & DNS hygiene",
+              "Reachable, headers, HSTS, CSP, DMARC, CAA, status, MX",
+              "-2.35 pp",
+              "[-4.56, -0.41]",
+              "Protective correlate"
+            ],
+            [
+              "Gelbach Block 3: Disclosure readiness",
+              "Accessible security.txt & VDP (ex security.txt)",
+              "-1.82 pp",
+              "[-3.76, -0.16]",
+              "Protective correlate"
+            ],
+            [
+              "Gelbach Block 4: Vendor & cert stack",
+              "Named trust platform, ISO 27001, HIPAA/PCI",
+              "-3.90 pp",
+              "[-9.99, +2.16]",
+              "Largest absorbing block"
+            ],
+            [
+              "Gelbach Residual Direct (LPM M4 match)",
+              "After controlling all 4 passive blocks + wave FE",
+              "-0.63 pp",
+              "[-11.09, +8.36]",
+              "LPM M4 p = 0.90"
+            ]
+          ]
+        }
+      ],
+      "figures": [
+        {
+          "src": "figures/fig_v2_3_ascertainment_interaction_gelbach.png",
+          "alt": "Three-panel chart showing same-row ascertainment bias trap, 2x2 non-trust footprint interaction, and wave-adjusted Gelbach omitted-variable decomposition",
+          "caption": "Figure 3. Same-row operational ascertainment trap versus outcome-blind cues (Panel A), 2×2 non-trust subdomain footprint interaction with exact p-value (Panel B), and wave-adjusted Gelbach (2016) omitted-variable decomposition with 500-replicate bootstrap 95% intervals (Panel C)."
+        }
+      ],
+      "bullets": [],
+      "subsections": []
+    },
+    {
+      "heading": "Disclosure Handling Anatomy: Intake Engagement, Right-Censoring, and Manski Bounds",
+      "paragraphs": [
+        "The clearest empirical separation across attestation tiers appears in whether external disclosure outreach reaches an engaged organizational owner (Figure 4 and Table 4). Across the IPW-weighted Handling Cohort (N = 2,024 audited organizations reconstructing 3,237 contacted apex domains; overall IPW engagement 28.5%), superpopulation Taylor-linearized engagement rises from 25.9% (95% CI 25.0%–26.9%) for firms with no public SOC 2 claim to 36.8% for generic SOC 2 or verified trust portals (+10.9 pp, p < 0.0001, BH q = 0.00001), 25.6% for marketing-only Type II mentions (-0.4 pp, p = 0.96), and 43.1% (34.5%–51.8%) for trust-center SOC 2 Type II (+17.2 pp, p = 0.0001, BH q = 0.00017). Case closure more than doubles from 4.8% to 10.9% (+6.2 pp, p = 0.013; marketing-only Type II closure is suppressed at k < 5). Because the CRM snapshot is right-censored by outreach date—IPW engagement drops steeply from 52.5% for July–August outreach to 38.0% in September, 24.9% in October, and 17.5% in November—we fit an explicit three-stage weighted LPM ladder. Controlling simultaneously for contact-month wave, anonymous outreach-operator fixed effects, and reported vulnerability severity (E2) leaves the trust-center Type II engagement advantage virtually untouched (+17.2 pp to +16.4 pp, p = 0.0003). Adding correlated passive infrastructure and intake maturity cues (E3) attenuates the partial Type II coefficient to +7.0 pp (p = 0.18), showing that public SOC 2 Type II largely proxies broader enterprise intake readiness. Accessible security.txt remains the strongest single univariate intake cue (50.1%, +22.6 pp, p < 0.0001; closure 11.5%), reflecting both dedicated triage capacity and direct contactability [5, 6, 12, 15].",
+        "For the n = 551 engaged organizations with tracked email exchanges, our archive stores within-thread median email reply latency (median 2 replies per thread, range 1–37; this is an observed-thread median rather than a right-censored survival time to first reply or code remediation). Figure 4B plots observed conditional empirical CDFs (solid curves) alongside illustrative unconditional MAR products (cond_cdf × IPW engagement, dashed curves). Among email-observed threads, trust-center Type II exhibits a lower median latency of 8.4h (bootstrap 95% CI 5.2–16.2h; 76.6% within 24h) versus 13.4h (12.0–15.8h) for no SOC 2, 14.7h for generic SOC 2, and 40.0h for marketing Type II, but the conditional Mann-Whitney test is statistically null (p = 0.30). Under an illustrative MAR product, unconditional reply shares separate by +14.8 pp at 24h, +15.7 pp at 48h, and +17.5 pp at 72h purely because engagement rates differ.",
+        "Crucially, 373 of 924 engaged organizations (40.4%, ranging from 37.3% to 40.7% across tiers) interacted through web portals, LinkedIn, or phone rather than tracked email threads, violating any naive MAR assumption. Applying support-restricted Manski bounds [9] over [0.5h, 720h] with Imbens-Manski 95% bootstrap intervals [29] (Figure 4C; widening the upper support to the observed maximum of 811.3h yields identical median bounds because missingness is below 50% in every tier), the true population median reply latency for engaged trust-center Type II firms spans [2.5h, 35.5h] (95% CI [0.5h, 145.3h]), overlapping completely with unattested engaged firms ([1.2h, 47.4h]). Thus, public SOC 2 Type II associates robustly with stronger intake reachability and closure, not proven faster triage speed."
+      ],
+      "tables": [
+        {
+          "caption": "Table 4. IPW-Weighted Disclosure Intake (Superpopulation Taylor-Linearized CIs), Within-Thread Median Email Latency, and Support-Restricted Manski Bounds.",
+          "headers": [
+            "Attestation / Posture Tier",
+            "Sample (Eng.)",
+            "IPW Engaged (95% CI)",
+            "IPW Closed (p vs Ref)",
+            "Within-Thread Med. (CI)",
+            "Manski [0.5h, 720h] (IM 95% CI)",
+            "≤24h Obs (Manski Band)"
+          ],
+          "rows": [
+            [
+              "No public SOC 2",
+              "1,535 (651)",
+              "25.9% (25.0%–26.9%)",
+              "4.8% (Ref)",
+              "13.4h (12.0–15.8h)",
+              "[1.2, 47.4h] ([0.5, 69.9])",
+              "70.2% ([41.6%, 82.3%])"
+            ],
+            [
+              "Generic SOC 2 / trust portal",
+              "336 (185)",
+              "36.8% (32.2%–41.4%)",
+              "7.4% (p = 0.039)",
+              "14.7h (12.5–21.9h)",
+              "[1.8, 60.5h] ([0.5, 151.7])",
+              "62.7% ([37.3%, 77.8%])"
+            ],
+            [
+              "Marketing SOC 2 Type II",
+              "31 (13)",
+              "25.6% (12.1%–39.1%)",
+              "k<5 (suppr.)",
+              "40.0h (10.8–68.2h)",
+              "[10.8, 68.1h] ([0.5, 720.0])",
+              "37.5% ([23.1%, 61.5%])"
+            ],
+            [
+              "Trust-center SOC 2 Type II",
+              "122 (75)",
+              "43.1% (34.5%–51.8%)",
+              "10.9% (p = 0.013)",
+              "8.4h (5.2–16.2h)",
+              "[2.5, 35.5h] ([0.5, 145.3])",
+              "76.6% ([48.0%, 85.3%])"
+            ],
+            [
+              "Accessible security.txt",
+              "109 contacted",
+              "50.1% (40.3%–60.0%)",
+              "11.5%",
+              "—",
+              "—",
+              "Δ +22.6 pp (p < 0.0001)"
+            ]
+          ]
+        }
+      ],
+      "figures": [
+        {
+          "src": "figures/fig_v2_4_handling_survival_and_manski.png",
+          "alt": "Three-panel handling anatomy showing IPW engagement and closure, observed email reply empirical CDFs, and support-restricted Manski bounds",
+          "caption": "Figure 4. Disclosure handling anatomy: IPW engagement and closure (Panel A), observed within-thread email reply empirical CDFs (solid) and illustrative MAR unconditional products (dashed, Panel B), and support-restricted [0.5h, 720h] Manski bounds across 373 non-email engaged firms (Panel C)."
+        }
+      ],
+      "bullets": [],
+      "subsections": []
+    },
+    {
+      "heading": "Out-of-Sample Prediction Benchmark and Calibration Ceiling",
+      "paragraphs": [
+        "To test whether external compliance badges can screen high-risk vendors prior to active assessment, we evaluate a five-step cumulative feature ladder (M0–M4) using stratified five-fold cross-validation with prespecified hyperparameters (no inner tuning loop; all scalers and learners fit strictly inside training folds) alongside bidirectional disjoint-month transfer (Nov→Oct and chronologically forward Oct→Nov; Figure 5A and Table 5). Because passive features were crawled in December 2026, these transfer splits test generalization across disjoint outcome waves rather than prospective pre-assessment scoring.",
+        "SOC 2 tiers and vendor flags alone (M1) provide virtually zero out-of-sample discrimination: ROC-AUC is 0.5239 in November CV, 0.5046 on Nov→Oct transfer, and 0.5054 on forward Oct→Nov transfer. Adding HTTP/DNS hygiene, non-trust subdomain sprawl, SaaS TXT footprints, and disclosure cues (M4) lifts discrimination modestly to 0.5551 in November CV, 0.5438 on Nov→Oct transfer, and 0.5443 on forward Oct→Nov transfer. Paired DeLong tests [10] confirm statistically significant gains over M1 on both bidirectional OOD splits (Nov→Oct ΔAUC = +0.0392, p = 0.052; forward Oct→Nov ΔAUC = +0.0389, 95% CI +0.0062 to +0.0717, p = 0.020; Nov CV pooled-OOF descriptive ΔAUC = +0.0312, p = 0.043).",
+        "Calibration diagnostics highlight an operational ceiling that external risk-rating vendors frequently obscure (Figure 5B). Inside November CV, M4 separates the bottom and top deciles by +21.1 pp (33.9% vs 55.0%; ECE = 0.044), but its calibration slope (0.58) indicates moderate overconfidence and Brier skill is barely above zero (+0.0054). Worse, across BOTH out-of-distribution monthly transfers, uncalibrated Brier skill is negative for every model M0–M4 (M4: -0.0232 on Nov→Oct, ECE = 0.074, slope 0.51, non-monotone D10−D1 = +13.3 pp; -0.0153 on forward Oct→Nov, ECE = 0.069, slope 0.38, D10−D1 = +18.3 pp) because baseline wave prevalence shifts by 6.2 pp between October and November. Passive external metadata can offer weak relative rank-ordering (~0.55 AUC), not reliable standalone probability predictions."
+      ],
+      "tables": [
+        {
+          "caption": "Table 5. Stratified Five-Fold CV (Prespecified Hyperparameters) and Bidirectional Temporal OOD Benchmark (M0–M4), Including OOD Brier Skill.",
+          "headers": [
+            "Feature Model Ladder",
+            "Nov 5-Fold CV AUC (95% CI)",
+            "Nov→Oct OOD AUC (BSS)",
+            "Oct→Nov OOD AUC (BSS)",
+            "Nov CV Brier (BSS)",
+            "Nov Top-20% H/C (Lift)"
+          ],
+          "rows": [
+            [
+              "M0 · Reachability & wildcard only",
+              "0.4986 (0.472–0.523)",
+              "0.4846 (-0.021)",
+              "0.4901 (-0.018)",
+              "0.2476 (-0.002)",
+              "46.4% (1.04×)"
+            ],
+            [
+              "M1 · SOC 2 tiers & vendor only",
+              "0.5239 (0.500–0.549)",
+              "0.5046 (-0.026)",
+              "0.5054 (-0.016)",
+              "0.2465 (+0.002)",
+              "45.8% (1.03×)"
+            ],
+            [
+              "M2 · M1 + HTTP/DNS & non-trust subs",
+              "0.5529 (0.523–0.576)",
+              "0.5365 (-0.033)",
+              "0.5317 (-0.019)",
+              "0.2467 (+0.001)",
+              "50.6% (1.14×)"
+            ],
+            [
+              "M3 · M2 + sec.txt, VDP & ISO/HIPAA",
+              "0.5552 (0.525–0.579)",
+              "0.5415 (-0.031)",
+              "0.5409 (-0.026)",
+              "0.2467 (+0.001)",
+              "51.1% (1.15×)"
+            ],
+            [
+              "M4 · Full Stack (L2-Logit + GBDT)",
+              "0.5551 (0.524–0.581)",
+              "0.5438 (-0.023)",
+              "0.5443 (-0.015)",
+              "0.2457 (+0.005)",
+              "49.2% (1.10×)"
+            ]
+          ]
+        }
+      ],
+      "figures": [
+        {
+          "src": "figures/fig_v2_5_nested_prediction_calibration.png",
+          "alt": "Two-panel prediction benchmark showing M0 to M4 ROC-AUC with 95% CIs across CV and bidirectional OOD plus 10-decile calibration curves",
+          "caption": "Figure 5. Out-of-sample discrimination with 95% bootstrap intervals across cumulative feature ladders (Panel A) and 10-decile calibration across all three regimes for M4 (Panel B), documenting weak discrimination and negative uncalibrated OOD Brier skill."
+        }
+      ],
+      "bullets": [],
+      "subsections": []
+    },
+    {
+      "heading": "Joint Posture Quadrant, Commercial Bounty Funnel, and Practical Implications",
+      "paragraphs": [
+        "Plotting pooled High or Critical finding rates against IPW-weighted disclosure engagement synthesizes both research axes on a single plane (Figure 6A). Organizations with no public SOC 2 claim anchor the unfavorable lower-right region (43.0% findings, 25.9% engagement). Five groups sit with point estimates inside the shaded upper-left quadrant (below pooled mean findings 42.5% and above overall contacted engagement 28.5%), though their horizontal 95% intervals vary widely: Generic SOC 2 (42.6%, 36.8%) and Trust-center SOC 2 Type II (37.6%, 43.1%) have findings intervals straddling the population mean, whereas Named trust platforms (35.1%, 38.9%), Public VDP/bounty pages (32.7%, 46.3%), and especially Accessible security.txt (27.4%, 50.1%) achieve 95% confidence intervals cleanly separated on both axes. ISO 27001 (43.3% findings, 41.9% engagement) combines high engagement with average findings.",
+        "Downstream operational funnel metrics reinforce the intake-maturity pattern (Figure 6B–C). Across three k >= 5 posture buckets in the Handling Cohort, IPW engagement rises from 25.9% (no SOC 2) to 35.8% (generic/marketing SOC 2) and 43.1% (trust-center Type II), while closure climbs from 4.8% to 7.4% and 10.9%. Contacted firms with public SOC 2 or trust-portal cues also convert to recorded bounty awards at higher IPW rates (5.2%–6.5% vs 3.3% for no SOC 2). Consistent with prior bug-bounty economics [11, 17, 18], monetary awards across all 157 recorded bounty entries (138 unique companies) are heavily skewed: the per-award Lorenz curve exhibits Gini = 0.515, with the top 10% of awards accounting for 35.7% of payout volume.",
+        "These findings suggest calibrated guidance for practitioners without claiming causal ROI. Enterprise procurement teams should treat a SOC 2 Type II report primarily as a correlate of broader governance and incident-intake maturity rather than assurance against critical public web flaws, given that 37.6% of publicly attested Type II firms still exhibited a High or Critical finding. Cyber underwriters should recognize that passive external posture caps near 0.55 AUC with poor cross-wave probability calibration and cannot substitute for direct application testing. For security engineering teams, maintaining an accessible security.txt file is the single clearest observable marker of strong outcomes on both vulnerability and disclosure-intake axes."
+      ],
+      "tables": [],
+      "figures": [
+        {
+          "src": "figures/fig_v2_6_joint_quadrant_and_bounty_funnel.png",
+          "alt": "Three-panel chart showing joint findings-vs-handling posture quadrant with clipped CIs, collapsed intake-closure-bounty funnel, and per-award Lorenz curve",
+          "caption": "Figure 6. Joint findings-versus-handling posture quadrant with 95% intervals (Panel A), collapsed IPW disclosure-to-closure-to-bounty funnel (Panel B), and per-award Lorenz payout concentration across 157 bounty records (Panel C)."
+        }
+      ],
+      "bullets": [],
+      "subsections": []
+    },
+    {
+      "heading": "Threats to Validity and Measurement Boundaries",
+      "paragraphs": [
+        "Five substantive limitations bound interpretation. First, static HTTP crawling under-detects JavaScript-rendered single-page trust portals (e.g., 10.8% Type II text recall on Vanta vs 72.1% on SSR SafeBase) and misses sales-gated NDA SOC 2 reports, attenuating tier contrasts toward zero and weighting Tier 4 toward server-rendered platforms; headless-browser crawling and blinded manual gold-label annotation (precision, recall, Cohen's kappa) remain essential next steps. Second, all passive features were crawled in December 2026 after October–November assessments and after outreach to contacted organizations, creating potential post-disclosure remediation or security.txt adoption contamination; prospective pre-assessment telemetry capture (or pre-contact Wayback/Common Crawl archival baselines) is needed to eliminate reverse causation.",
+        "Third, we lack firm-level controls for industry vertical, enterprise size, and B2B SSO authentication walls; enterprise SOC 2 Type II SaaS vendors may expose less unauthenticated attack surface to black-box testing than B2C targets, and companion work on the same November archive demonstrates that wave budgets (2.0h vs 3.5h) and blinded severity adjudication materially reduce raw High/Critical rates (44.0% to 35.5%). Fourth, our latency metric captures within-thread median email response time rather than first-reply latency or verified patch deployment, and 40.4% of engaged organizations used non-email channels. Fifth, our observational design estimates predictive associations rather than the causal effect of obtaining a SOC 2 Type II audit."
+      ],
+      "tables": [],
+      "figures": [],
+      "bullets": [],
+      "subsections": [
+        {
+          "heading": "Data Availability, Competing Interests, Funding, and Author Contributions",
+          "paragraphs": [
+            "Data Availability and Privacy Safeguards. This paper performs a retrospective statistical analysis of archived Peak Security operational records paired with a December 3, 2026 static public HTTP/DNS telemetry crawl (identifying as PeakSecurityResearchBot/1.0 and issuing at most five single-pass static HTTP GET requests per apex domain alongside standard DNS queries, introducing zero new active vulnerability probing). Privacy-safe aggregate datasets (v2_canonical_results.json), annotation codebooks, statistical analysis code, and D3 v7 vector figure scripts are publicly archived at https://github.com/kbdevs/research. To protect third-party organizational privacy, only aggregate outputs are published with zero company names, domains, hostnames, exploit payloads, or dollar figures, and an automated post-generation validator enforces strict k >= 5 cell suppression on both denominators and event numerators across every released table, figure, and JSON aggregate. Qualified researchers interested in controlled-access verification of the aggregate pipeline may contact the corresponding author.",
+            "Competing Interests, Funding, Generative AI Disclosure, and Author Contributions. Both authors are co-founders of Peak Security, an independent security research initiative that generated the underlying operational assessment and disclosure archives analyzed here and operates the external disclosure workflow (which has received bug-bounty awards and remediation agreements); neither author holds financial interests in or received compensation from AICPA, SOC 2 audit firms, trust-center platform vendors, or cyber insurers. This research received no specific grant from any funding agency in the public, commercial, or not-for-profit sectors; assessment and analysis infrastructure was self-funded by the authors through Peak Security. Generative AI coding assistants were used under author supervision to assist with analysis, visualization, and LaTeX pipeline scripts and editing, with all reported empirical values compiled deterministically from verified JSON aggregates; the authors independently verified and take full responsibility for the work. Author contributions (CRediT): Karsten Palmer—Conceptualization, Methodology, Data Curation, Software, Formal Analysis, Visualization, Writing (original draft & review); Nickita Khylkouski—Conceptualization, Methodology, Validation, Formal Analysis, Writing (review & editing)."
+          ],
+          "tables": [],
+          "figures": [],
+          "bullets": [],
+          "subsections": []
+        }
+      ]
+    }
+  ],
+  "appendices": [
+    {
+      "heading": "Appendix A. Statistical Estimators, Superpopulation IPW Linearization, and Reconciled LPM Specifications",
+      "paragraphs": [
+        "Binomial proportions in Findings Cohorts report 95% Wilson intervals, two-sided Fisher exact p-values, and Benjamini-Hochberg FDR q-values. In the Handling Cohort (census of 924 engaged apex domains, w = 1.000; uniform sample of 1,100 of 2,313 waiting domains, w = 2.1027), engagement and closure rates use stratified Horvitz-Thompson subdomain ratio estimators with superpopulation Taylor-linearized standard errors (finite-population FPC standard errors are additionally archived in the canonical JSON). Weighted multivariable LPMs (E1–E3) use HC1 heteroskedasticity-robust covariance matrices. Table A1 presents the complete reconciled regression ladder confirming exact algebraic equality between Pooled LPM M4 and Gelbach beta_full (-0.63 pp)."
+      ],
+      "tables": [
+        {
+          "caption": "Table A1. Reconciled Multivariable HC1 LPM Ladder for High/Critical Findings (Nov & Pooled with Wave FE) and IPW Handling Engagement (E1–E3).",
+          "headers": [
+            "Model Specification",
+            "Trust-Ctr Type II (pp)",
+            "95% CI (pp)",
+            "p-value",
+            "Accessible security.txt (pp, p)"
+          ],
+          "rows": [
+            [
+              "Findings Nov M1 (unadjusted tiers)",
+              "-9.71",
+              "[-17.93, -1.49]",
+              "p = 0.021",
+              "—"
+            ],
+            [
+              "Findings Nov M2 (+ non-trust sprawl & hygiene)",
+              "-7.25",
+              "[-15.78, +1.29]",
+              "p = 0.096",
+              "—"
+            ],
+            [
+              "Findings Nov M3 (+ disclosure & certs, ex vendor)",
+              "-7.19",
+              "[-16.75, +2.36]",
+              "p = 0.14",
+              "-13.90 (p = 0.0030)"
+            ],
+            [
+              "Findings Nov M4 (+ named trust vendor)",
+              "-1.90",
+              "[-12.85, +9.05]",
+              "p = 0.73",
+              "-13.65 (p = 0.0035)"
+            ],
+            [
+              "Findings Pooled M1 (tiers + Oct wave FE)",
+              "-6.69",
+              "[-14.14, +0.76]",
+              "p = 0.078",
+              "—"
+            ],
+            [
+              "Findings Pooled M3 (+ controls, ex vendor)",
+              "-6.76",
+              "[-15.46, +1.93]",
+              "p = 0.13",
+              "-15.14 (p = 0.0002)"
+            ],
+            [
+              "Findings Pooled M4 (exact Gelbach match)",
+              "-0.63",
+              "[-10.47, +9.21]",
+              "p = 0.90",
+              "-15.16 (p = 0.0002)"
+            ],
+            [
+              "Handling IPW E1 (unadjusted tiers)",
+              "+17.21",
+              "[+8.05, +26.37]",
+              "p = 0.0002",
+              "—"
+            ],
+            [
+              "Handling IPW E2 (+ contact month, ops, sev.)",
+              "+16.43",
+              "[+7.63, +25.22]",
+              "p = 0.0003",
+              "—"
+            ],
+            [
+              "Handling IPW E3 (+ passive maturity & intake)",
+              "+6.98",
+              "[-3.26, +17.21]",
+              "p = 0.18",
+              "+16.90 (p = 0.0005)"
+            ]
+          ]
+        }
+      ],
+      "figures": [],
+      "bullets": [],
+      "subsections": []
+    },
+    {
+      "heading": "Appendix B. Non-Trust Subdomain Sprawl Spectrum, Sensitivity Checks, and Reproducibility",
+      "paragraphs": [
+        "Across the N = 2,379 non-wildcard pooled domains (excluding 319 pooled wildcard-DNS domains out of 522 across the 4,435-domain union), High or Critical yield rises with non-trust 24-subdomain infrastructure while trust-center Type II concentrates in larger enterprises: 0 non-trust subs: 37.6% overall (n=476, Type II share 4.2%, Type II H/C 40.0%); 1-2 non-trust subs: 40.8% overall (n=900, Type II share 4.8%, Type II H/C 37.2%); 3-5 non-trust subs: 46.0% overall (n=772, Type II share 10.0%, Type II H/C 40.3%); 6+ non-trust subs: 45.5% overall (n=231, Type II share 9.5%, Type II H/C 27.3%). Sensitivity checks on human-non-rejected reports (-5.3 pp pooled, p = 0.18), human-accepted-only reports (-5.5 pp pooled, p = 0.16), non-wildcard domains (-5.7 pp, p = 0.16), and first-ever assessments (+0.5 pp, p = 0.92) are archived in full in the canonical JSON.",
+        "Every table, prose number, and vector figure compiles deterministically from papers/soc2-type2-outcomes/v2_flagship/v2_canonical_results.json via papers/soc2-type2-outcomes/v2_flagship/run_v2_flagship_analysis.py, viz/figures_soc2.mjs (D3 v7 + Chromium PDF export), and scripts/render_research_report.py (Tectonic / pdfLaTeX), with an automated post-generation validator enforcing k >= 5 on every published subgroup denominator and event numerator."
+      ],
+      "tables": [],
+      "figures": [],
+      "bullets": [],
+      "subsections": []
+    }
+  ],
+  "references": [
+    {
+      "id": "aicpa2022",
+      "text": "AICPA. Trust Services Criteria for Security, Availability, Processing Integrity, Confidentiality, and Privacy (SOC 2). American Institute of Certified Public Accountants, 2022."
+    },
+    {
+      "id": "murciano2024",
+      "text": "Murciano-Goroff R, Zhuo R, Greenstein S. Navigating Software Vulnerabilities: Eighteen Years of Evidence from Medium and Large U.S. Organizations. NBER Working Paper 32696, 2024. https://doi.org/10.3386/w32696"
+    },
+    {
+      "id": "felt2017",
+      "text": "Felt AP, Barnes R, King A, Palmer C, Bentzel C, Tabriz P. Measuring HTTPS Adoption on the Web. USENIX Security Symposium, 2017."
+    },
+    {
+      "id": "doupe2010",
+      "text": "Doupé A, Cova M, Vigna G. Why Johnny Can't Pentest: An Analysis of Black-box Web Vulnerability Scanners. DIMVA, pp. 111–131, 2010. https://doi.org/10.1007/978-3-642-14215-4_7"
+    },
+    {
+      "id": "stock2016",
+      "text": "Stock B, Pellegrino G, Rossow C, Johns M, Backes M. Hey, You Have a Problem: On the Feasibility of Large-Scale Web Vulnerability Notification. USENIX Security Symposium, pp. 1015–1032, 2016."
+    },
+    {
+      "id": "stock2018",
+      "text": "Stock B, Pellegrino G, Li F, Backes M, Rossow C. Didn't You Hear Me? Towards More Successful Web Vulnerability Notifications. NDSS, 2018. https://doi.org/10.14722/ndss.2018.23171"
+    },
+    {
+      "id": "rfc9116",
+      "text": "Foudil E, Shafranovich Y. A File Format to Aid in Security Vulnerability Disclosure (security.txt). IETF RFC 9116, 2022. https://www.rfc-editor.org/rfc/rfc9116"
+    },
+    {
+      "id": "gelbach2016",
+      "text": "Gelbach JB. When Do Covariates Matter? And Which Ones, and How Much? Journal of Labor Economics 34(2):509–543, 2016. https://doi.org/10.1086/683668"
+    },
+    {
+      "id": "manski1990",
+      "text": "Manski CF. Nonparametric Bounds on Treatment Effects. American Economic Review 80(2):319–323, 1990."
+    },
+    {
+      "id": "delong1988",
+      "text": "DeLong ER, DeLong DM, Clarke-Pearson DL. Comparing the Areas under Two or More Correlated Receiver Operating Characteristic Curves. Biometrics 44(3):837–845, 1988. https://doi.org/10.2307/2531595"
+    },
+    {
+      "id": "laszka2018",
+      "text": "Laszka A, Zhao M, Malbari A, Grossklags J. The Rules of Engagement for Bug Bounty Programs. Financial Cryptography and Data Security (FC), 2018. https://doi.org/10.1007/978-3-662-58387-6_8"
+    },
+    {
+      "id": "li2016",
+      "text": "Li F, Durumeric Z, Czyz J, Karami M, Bailey M, McCoy D, Savage S, Paxson V. You've Got Vulnerability: Exploring Effective Vulnerability Notifications. USENIX Security Symposium, pp. 1033–1050, 2016."
+    },
+    {
+      "id": "durumeric2014",
+      "text": "Durumeric Z, Li F, Kasten J, Amann J, Beekman J, Payer M, Weaver N, Adrian D, Paxson V, Bailey M, Halderman JA. The Matter of Heartbleed. ACM IMC, pp. 475–488, 2014. https://doi.org/10.1145/2663716.2663755"
+    },
+    {
+      "id": "durumeric2015",
+      "text": "Durumeric Z, Adrian D, Mirian A, Bailey M, Halderman JA. A Search Engine Backed by Internet-Wide Scanning. ACM CCS, pp. 542–553, 2015. https://doi.org/10.1145/2810103.2813703"
+    },
+    {
+      "id": "poteat2021",
+      "text": "Poteat T, Li F. Who You Gonna Call? An Empirical Evaluation of Website security.txt Deployment. ACM IMC, 2021. https://doi.org/10.1145/3487552.3487841"
+    },
+    {
+      "id": "hilbig2023",
+      "text": "Hilbig T, Geras T, Kupris E, Schreck T. security.txt Revisited: Analysis of Prevalence and Conformity in 2022. ACM Digital Threats: Research and Practice 4(1):1–17, 2023. https://doi.org/10.1145/3609234"
+    },
+    {
+      "id": "zhao2015",
+      "text": "Zhao M, Grossklags J, Liu P. An Empirical Study of Web Vulnerability Discovery Ecosystems. ACM CCS, pp. 1105–1117, 2015. https://doi.org/10.1145/2810103.2813704"
+    },
+    {
+      "id": "maillart2017",
+      "text": "Maillart T, Zhao M, Grossklags J, Chuang J. Given Enough Eyeballs, All Bugs Are Shallow? Revisiting Eric Raymond with Bug Bounty Programs. Journal of Cybersecurity 3(2):81–90, 2017. https://doi.org/10.1093/cybsec/tyx008"
+    },
+    {
+      "id": "walshe2022",
+      "text": "Walshe T, Simpson AC. Coordinated Vulnerability Disclosure Programme Effectiveness: Issues and Recommendations. Computers & Security 123:102936, 2022. https://doi.org/10.1016/j.cose.2022.102936"
+    },
+    {
+      "id": "votipka2018",
+      "text": "Votipka D, Stevens R, Redmiles EM, Hu J, Mazurek ML. Hackers vs. Testers: A Comparison of Software Vulnerability Discovery Processes. IEEE S&P, pp. 374–391, 2018. https://doi.org/10.1109/SP.2018.00003"
+    },
+    {
+      "id": "liu2015",
+      "text": "Liu Y, Sarabi A, Zhang J, Naghizadeh P, Karir M, Bailey M, Liu M. Cloudy with a Chance of Breach: Forecasting Cyber Security Incidents. USENIX Security Symposium, pp. 1009–1024, 2015."
+    },
+    {
+      "id": "edelman2011",
+      "text": "Edelman B. Adverse Selection in Online 'Trust' Certifications and Search Results. Electronic Commerce Research and Applications 10(1):17–25, 2011. https://doi.org/10.1016/j.elerap.2010.04.004"
+    },
+    {
+      "id": "sarabi2016",
+      "text": "Sarabi A, Naghizadeh P, Liu Y, Liu M. Risky Business: Fine-Grained Data Breach Prediction Using Business Profiles. Journal of Cybersecurity 2(1):15–28, 2016. https://doi.org/10.1093/cybsec/tyw004"
+    },
+    {
+      "id": "finifter2013",
+      "text": "Finifter M, Akhawe D, Wagner D. An Empirical Study of Vulnerability Rewards Programs. USENIX Security Symposium, pp. 273–288, 2013."
+    },
+    {
+      "id": "cetin2017",
+      "text": "Çetin O, Gañán C, Korczyński M, van Eeten M. Make Notifications Great Again: Learning How to Notify in the Age of Large-Scale Vulnerability Scanning. Workshop on the Economics of Information Security (WEIS), 2017."
+    },
+    {
+      "id": "weichselbaum2016",
+      "text": "Weichselbaum L, Spagnuolo M, Lekies S, Janc A. CSP Is Dead, Long Live CSP! On the Insecurity of Whitelists and the Future of Content Security Policy. ACM CCS, pp. 1376–1387, 2016. https://doi.org/10.1145/2976749.2978363"
+    },
+    {
+      "id": "romanosky2019",
+      "text": "Romanosky S, Ablon L, Kuehn A, Jones T. Content Analysis of Cyber Insurance Policies: How Do Carriers Price Cyber Risk? Journal of Cybersecurity 5(1):tyz002, 2019. https://doi.org/10.1093/cybsec/tyz002"
+    },
+    {
+      "id": "deng2024",
+      "text": "Deng G, Liu Y, Mayoral-Vilches V, Liu P, Li Y, Xu Y, Zhang T, Liu Y, Pinzger M, Rass S. PentestGPT: Evaluating and Harnessing Large Language Models for Automated Penetration Testing. USENIX Security Symposium, 2024."
+    },
+    {
+      "id": "imbens2004",
+      "text": "Imbens GW, Manski CF. Confidence Intervals for Partially Identified Parameters. Econometrica 72(6):1845–1857, 2004. https://doi.org/10.1111/j.1468-0262.2004.00555.x"
+    }
+  ],
+  "executive_brief": [
+    "Linking 25,485 Peak Security assessment reports and 3,237 unique contacted disclosure organizations to a sanitized, outcome-blind passive audit of 4,435 unique apex domains tests whether a public trust-center SOC 2 Type II claim predicts fewer High/Critical web flaws, stronger disclosure intake, both, or neither.",
+    "On web vulnerability findings, trust-center Type II shows a modest November contrast (-9.7 pp, nominal p = 0.029, BH q = 0.087) that fails to replicate in October (+4.8 pp, n = 33) and attenuates to -5.5 pp pooled (p = 0.16) and -0.63 pp (p = 0.90) after wave-adjusted Gelbach controls.",
+    "On disclosure intake, IPW engagement rises from 25.9% to 43.1% (+17.2 pp, p = 0.0001) and persists after contact-month, operator, and severity controls (+16.4 pp, p = 0.0003) before attenuating under correlated maturity controls (+7.0 pp, p = 0.18). Accessible security.txt is the sole cue strongly associated with favorable outcomes on both axes (-15.9 pp findings; +22.6 pp intake)."
+  ]
+}

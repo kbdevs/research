@@ -1,0 +1,810 @@
+\ifx\XeTeXrevision\undefined\ifx\directlua\undefined\pdfoutput=1\fi\fi
+\documentclass[11pt,letterpaper]{article}
+\usepackage[top=0.92in,bottom=0.92in,left=0.95in,right=0.95in,headheight=21pt,headsep=16pt,footskip=24pt]{geometry}
+\usepackage{iftex}
+\ifPDFTeX
+  \usepackage[T1]{fontenc}
+  \usepackage[utf8]{inputenc}
+  \usepackage{lmodern}
+  \usepackage{XCharter}
+  \usepackage[scale=0.88]{tgheros}
+\else
+  \usepackage{fontspec}
+  \setmainfont{XCharter-Roman.otf}[
+    BoldFont = XCharter-Bold.otf,
+    ItalicFont = XCharter-Italic.otf,
+    BoldItalicFont = XCharter-BoldItalic.otf,
+  ]
+  \setsansfont{texgyreheros-regular.otf}[
+    Scale = 0.88,
+    BoldFont = texgyreheros-bold.otf,
+    ItalicFont = texgyreheros-italic.otf,
+  ]
+  \setmonofont{lmmono10-regular.otf}[Scale = 0.88]
+\fi
+\usepackage{microtype}
+\usepackage{amsmath,amssymb}
+\usepackage{graphicx}
+\usepackage{booktabs}
+\usepackage{tabularx}
+\usepackage{array}
+\usepackage{xcolor}
+\usepackage{caption}
+\usepackage{fancyhdr}
+\usepackage[nobottomtitles*]{titlesec}
+\usepackage{enumitem}
+\usepackage{float}
+\usepackage[colorlinks=true,linkcolor=inkblack,citecolor=inkblack,urlcolor=mutedgray]{hyperref}
+\usepackage{xurl}
+\hypersetup{
+  pdftitle={Co-Evolution of Fidelity-Preserving Adversarial Style Transfer and Multi-Head AI Text Detection: Scaling Laws, Alignment Pathologies, Commercial Forensics, and Mixed-Precision Deployment},
+  pdfauthor={Karsten Palmer},
+  pdfkeywords={AI text detection, adversarial style transfer, preference optimization, likelihood displacement, GRPO, active-parameter scaling, detector forensics, mixed-precision quantization, NVFP4}
+}
+
+% Strict black & greyscale document typography (embedded figures retain full color)
+\definecolor{inkblack}{gray}{0.0}
+\definecolor{mutedgray}{gray}{0.32}
+\definecolor{rulegray}{gray}{0.76}
+
+\color{inkblack}
+\linespread{1.09}
+\setlength{\parskip}{4.5pt}
+\setlength{\parindent}{0pt}
+\setlength{\emergencystretch}{2.0em}
+\clubpenalty=10000
+\widowpenalty=10000
+\displaywidowpenalty=10000
+
+% Section typography (crisp numbered bold serif, zero web boxes)
+\titleformat{\section}{\large\bfseries\color{inkblack}}{\thesection.}{0.55em}{}
+\titlespacing*{\section}{0pt}{14pt plus 3pt minus 2pt}{5pt plus 1pt}
+\titleformat{\subsection}{\normalsize\bfseries\color{inkblack}}{\thesubsection}{0.55em}{}
+\titlespacing*{\subsection}{0pt}{10pt plus 2pt minus 1pt}{3pt plus 1pt}
+
+% Captions: crisp 9pt serif with bold label
+\captionsetup{font={small},labelfont={bf},textfont={normalfont},skip=6pt,justification=justified,singlelinecheck=false}
+\captionsetup[table]{position=top,skip=5pt}
+\captionsetup[figure]{position=bottom,skip=6pt}
+
+% Running header and footer (pure greyscale)
+\pagestyle{fancy}
+\fancyhf{}
+\fancyhead[L]{\fontsize{8.2}{10}\selectfont\sffamily\color{mutedgray} Fidelity-Preserving Style Transfer \& AI Text Detection}
+\fancyhead[R]{\fontsize{8.2}{10}\selectfont\sffamily\color{mutedgray} Karsten Palmer}
+\fancyfoot[C]{\fontsize{8.8}{10}\selectfont\color{mutedgray}\thepage}
+\renewcommand{\headrulewidth}{0.4pt}
+\renewcommand{\footrulewidth}{0.4pt}
+\renewcommand{\headrule}{\hbox to\headwidth{\color{rulegray}\leaders\hrule height \headrulewidth\hfill}}
+\renewcommand{\footrule}{\hbox to\headwidth{\color{rulegray}\leaders\hrule height \footrulewidth\hfill}}
+
+% First-page masthead style (monochrome series header + correspondence footer)
+\fancypagestyle{firstpage}{
+  \fancyhf{}
+  \fancyhead[L]{\fontsize{8.4}{10}\selectfont\sffamily\bfseries\color{inkblack} Applied Machine Learning \& NLP $\cdot$ Research Preprint (V3)}
+  \fancyhead[R]{\fontsize{8.4}{10}\selectfont\sffamily\color{mutedgray} December 2026}
+  \fancyfoot[L]{\fontsize{7.8}{10}\selectfont\color{mutedgray} Correspondence: \texttt{me@karstenpalmer.com}}
+  \fancyfoot[R]{\fontsize{8.5}{10}\selectfont\color{mutedgray} 1}
+  \renewcommand{\headrulewidth}{0.6pt}
+  \renewcommand{\footrulewidth}{0.4pt}
+}
+
+\begin{document}
+\thispagestyle{firstpage}
+
+% --- TITLE & AUTHOR BLOCK ---
+\vspace*{4pt}
+\begin{center}
+  {\fontsize{15.4}{19.4}\selectfont\bfseries\color{inkblack} Co-Evolution of Fidelity-Preserving Adversarial Style Transfer and Multi-Head AI Text Detection: Scaling Laws, Alignment Pathologies, Commercial Forensics, and Mixed-Precision Deployment \par}
+  \vspace{11pt}
+  \begin{tabular}{c}\textbf{Karsten Palmer} \\[-1pt] {\small\texttt{me@karstenpalmer.com}}\end{tabular} \par
+  \vspace{5pt}
+  {\small\itshape\color{mutedgray} EcoGPT Research \par}
+\end{center}
+\vspace{5pt}
+
+% --- ABSTRACT BLOCK ---
+\noindent{\color{rulegray}\rule{\textwidth}{0.5pt}}\par
+\vspace{-2pt}
+\begin{center}\textbf{\normalsize Abstract}\end{center}
+\vspace{-4pt}
+{\small\linespread{1.08}\selectfont
+Commercial AI-text detectors and paraphrasing rewriters form a coupled adversarial system, yet current rewriters suffer severe fidelity--stealth collapse: on Matched-27 business drafts, commercial \texttt{emulate.so} passes live GPTZero~5.0b (77.8\%) and Pangram~4.1 (96.3\%) but preserves quote-verified facts on 44.4\% (40.7\% hallucinations), mechanics on 37.0\%, and all four gates jointly on 18.5\% (5/27). Across 195 iterations, 106,093 valid live detector calls, and 59,822 quote-verified \texttt{gpt-4.1} audits over seven architectures (2B--122.6B), we characterize single-pass ($K=1$) rewriting, external validation, detector forensics, open detection, and Blackwell deployment. First, active-parameter density---not sparse total size---governs factual binding: 3B--12B-active MoEs plateau at 57.3--60.4\% \texttt{All-112} facts, whereas 122.6B dense \texttt{Mistral-Large-2411} reaches 83.9--87.5\% (cutting Matched-27 hallucinations $11.0\times$ to 3.7\%), beats \texttt{emulate.so} by +51.9~pp on facts (96.3\%, $p=1.2\times 10^{-4}$) and $3.4\times$ on All-4 Joint (63.0\%, $p=4.9\times 10^{-4}$), and exposes an $-87.0$~pp cliff in 9B baselines. On an independent competitor-run 24-tool, 7-detector benchmark (\texttt{HumanizerEval}, 50 unseen 518-word texts), our quantized open-weights release ranks \#4 overall (77.80), \#1 in quality among >20\% bypassers (75.00; +15.42 vs.\ Emulate, $p=2.3\times 10^{-12}$), and sits on the 4-point Pareto frontier with 100\% Copyleaks / 98\% Winston zero-shot transfer. Second, we cure four alignment pathologies, including DPO \texttt{[sic]} spillover (57/112$\to$0/112, $p=1.4\times 10^{-17}$). Third, 105,959 live calls show extreme bimodality, while $N=1$ probes and an 11-genre matrix ($p=5.6\times 10^{-6}$) isolate GPTZero shortcuts. Fourth, open-weights \texttt{DualDet-v3-9B} hits 0.9470 GZ5 AUC ($n=33{,}127$) and beats Morph Prism ($n=257$) on humanized text (AUC 0.9506 vs.\ 0.8046, $p=5.7\times 10^{-4}$) at $18.8\times$ lower latency, co-locating with NVFP4-PTQ \texttt{v195b} on one B300 GPU.
+\par}
+\vspace{4pt}
+{\footnotesize\color{mutedgray}\textbf{Keywords:} AI text detection, adversarial style transfer, preference optimization, likelihood displacement, GRPO, active-parameter scaling, detector forensics, mixed-precision quantization, NVFP4\par}
+\vspace{3pt}
+\noindent{\color{rulegray}\rule{\textwidth}{0.5pt}}\par
+\vspace{8pt}
+
+\section{Introduction}
+Automated detectors of machine-generated text are now embedded in educational grading workflows, publishing pipelines, peer-review screening, and content-authenticity platforms [1, 3, 5, 6]. In parallel, commercial and open-source stylistic rewriters---often marketed as ``humanizers''---attempt to erase statistical artifacts of post-trained large language models (LLMs) while retaining user intent [10, 13, 14, 15]. Despite rapid iteration on both sides, existing empirical literature examines detectors and rewriters largely in isolation, relying on short single-generator benchmarks (120--150 words), encoder-only surrogate detectors, or unverified LLM-as-a-judge quality metrics [5, 13, 28].
+
+When evaluated end-to-end under strict operational constraints---a single forward pass ($K=1$) across long, multi-provider Claude, OpenAI, and Gemini drafts, scored simultaneously by live commercial causal-LLM detectors (GPTZero~5.0b, Pangram~4.1 [7], and Morph Prism) and a quote-verified factual and mechanical accuracy audit---existing systems collapse into a sharp \emph{Fidelity--Stealth Trilemma}. Commercial rewriters that reliably clear live detectors frequently hallucinate facts, drop proper names and numerical figures, or corrupt punctuation: on the 27-document Matched-27 business benchmark, published \texttt{emulate.so} outputs pass live GPTZero~5.0b on 77.8\% (21/27) and live Pangram~4.1 on 96.3\% (26/27) of items, yet pass quote-verified factual accuracy on only 44.4\% (12/27; inventing unsupported claims on 40.7\%), mechanics on 37.0\% (10/27), and all four gates jointly on 18.5\% (5/27). Conversely, clean supervised fine-tuning (SFT) preserves 81--90\% of facts and 82--96\% of mechanics on \texttt{All-112}, yet passes GPTZero~5.0b on only 12--46\% overall (3--21\% on long multi-provider CGG drafts).
+
+This study reports a comprehensive, 195-iteration empirical and systems investigation (\texttt{v1}--\texttt{v195}) into the co-evolution of fidelity-preserving adversarial style transfer and open-weights multi-head AI text detection, grounded in 106,100 cached live commercial API records (104,749 valid GPTZero~5.0b; 1,344 valid Pangram~4.1; 7 errored), 257 strictly held-out live Morph Prism API evaluations (0 errors), 59,822 quote-verified \texttt{openai/gpt-4.1} factual and mechanics audits across 632 archived evaluation directories (including 225 non-baseline \texttt{All-112} checkpoints with paired live GZ5 and \texttt{EvFact} scores), 373 live production serving requests, and an independent competitor-run 24-humanizer, 7-detector external audit (\texttt{HumanizerEval}, December 19, 2026; 1,200 rewrites and 8,400 detector calls [43]). Our work establishes seven verified scientific and engineering contributions:
+
+\begin{enumerate}[leftmargin=1.5em,itemsep=3pt,topsep=3pt]
+  \item \textbf{Single-Pass ($K=1$) Fidelity--Stealth Breakthrough and 11.0$\times$ Matched Hallucination Reduction:} Combining surgical trust-region KL-DPO (\texttt{v160a}) with pure-SFT depth resets, clean-basin model souping (\texttt{v191s1}), and zero-drop Constrained-Gold GRPO (\texttt{v195b}) on the 122.6B dense \texttt{Mistral-Large-Instruct-2411} backbone (Section~\ref{sec:methods}), our pre-selected operating point \texttt{v160a} (\texttt{mp030}) matches or exceeds \texttt{emulate.so} on both live commercial detectors on Matched-27 (81.5\% vs.\ 77.8\% GZ5; 96.3\% PG41 parity, 0 humanizer flags) while raising factual accuracy by +51.9~pp (96.3\% vs.\ 44.4\%, exact McNemar [38] $p=1.22\times 10^{-4}$), mechanics by +48.2~pp (85.2\% vs.\ 37.0\%, $p=9.77\times 10^{-4}$), and All-4 Joint pass rate by $3.4\times$ (63.0\% vs.\ 18.5\%, $p=4.88\times 10^{-4}$, surviving Holm--Bonferroni [39] across all five Matched-27 gates); an exploratory decoding-sensitivity point (\texttt{mp025}, evaluated on 34 live PG41 items) reaches 88.9\% Live Joint and 74.1\% All-4 ($4.0\times$, $p=6.10\times 10^{-5}$). On unseen academic texts (\texttt{student\_docs\_30}), \texttt{v195b} clears 93.3\% live GZ5, 90.0\% strict ($\ge 80\%$ human) live PG41, 86.7\% strict live joint, and 100.0\% verified mechanics, while cutting quote-verified hallucination rates $11.0\times$ on exact Matched-27 items (40.7\% $\to$ 3.7\% for \texttt{v160a}/\texttt{v195b}; 0/27 for \texttt{v191s1}) and $3.3\times$ vs.\ 3B-active \texttt{<think>} MoEs on \texttt{All-112} (26.1\% $\to$ 8.0\%, Section~\ref{sec:error_anatomy}) with 0/112 length-drift failures.
+  \item \textbf{Active-Parameter Capacity Law and the Short-Passage Benchmark Trap:} Across seven architectures (2B--122.6B), sparse Mixtures-of-Experts---3B-active \texttt{Qwen4-35B-A3B} (both no-think and trained chain-of-thought \texttt{<think>}) and 12B-active \texttt{GLM-4.5-Air-Base} (110.5B total)---readily achieve 70--88\% live GZ5 stealth but hit a hard factual ceiling of 57.3--60.4\% on \texttt{All-112} (22.5--26.1\% invention rates), whereas 122.6B all-active dense scaling reaches 87.5\% \texttt{EvFact} (+27.1~pp). Furthermore, cross-suite profiling exposes a severe \emph{Short-Passage Benchmark Trap}: 9B dense \texttt{cadence-9b} passes 86.7--90.0\% on short 144.5-word public prose (\texttt{prose\_public}), yet collapses $-66$~pp on business drafts (22.2--24.0\%) and $-87.0$~pp to 3.0\% (1/33) on 303-word multi-provider \texttt{frontier\_cgg\_30}, whereas all five 122.6B models hit 30/30 (100.0\%) on \texttt{prose\_public} while sustaining 60.6--72.7\% overall (95.8\% on non-shortcut prose genres) on \texttt{frontier\_cgg\_30}.
+  \item \textbf{Independent Third-Party External Validation (\texttt{HumanizerEval}, 24 Tools, 7 Detectors):} On StealthGPT Labs' SHA-256-committed December 19, 2026 benchmark [43] (50 unseen 518-word texts across 5 frontier source LLMs $\times$ 10 genres, 7 commercial detectors, 3 frontier LLM judges across 8 quality metrics), our single-pass quantized production release (\texttt{v195b-nvfp4-ptq}, evaluated via EcoGPT Instant mode as \texttt{EcoGPT Humanizer} and publicly released as \texttt{EcoHuman-1}) is the \emph{sole open-weights model} among 24 tools, ranking \textbf{\#4/24 overall (77.80)}, \textbf{\#3/24 on writing quality (75.00)}---\textbf{\#1} among all 17 tools exceeding 20\% bypass, \#1 of 24 on readability (75.6), and tied \#1 of 24 on factual consistency (98.0\%)---and sitting on the 4-point Quality--Bypass Pareto frontier while strictly dominating 17/23 paid competitors on both axes (Section~\ref{sec:external_eval}). Against \texttt{Emulate} (\#6, 70.18), \texttt{v195b-nvfp4} replicates our internal win with +15.42 quality (48/50 paired wins, sign test $p=2.27\times 10^{-12}$), +42.0~pp grammar ($p=4.92\times 10^{-5}$), +18.0~pp factual consistency ($p=3.91\times 10^{-3}$), +20.0~pp GPTZero~5.0b ($p=0.0129$), and +18.0~pp PG41+GZ5 joint ($p=0.0352$). Despite training solely on PG41+GZ5, it transfers zero-shot to Copyleaks~v11.0 (100.0\%), Winston~AI~5.3 (98.0\%, 0 paraphrase flags), WasItAIGenerated (78.0\%), and ZeroGPT (68.0\%), while exposing an honest OOD gap on unseen Originality.ai~5.0 (44.0\%) and independently replicating sharp genre asymmetry (20/20 PG+GZ and 16/20 Originality on Academic+Science vs.\ 10/20 and 1/20 on Business+Personal, Fisher $p=2.21\times 10^{-6}$).
+  \item \textbf{Four Primary Mechanistically Isolated Alignment Pathologies:} Controlled ablations isolate and cure four preference-optimization pathologies (plus early SFT/encoder and online-RL/EOS instabilities): (a) local-proxy Goodharting and gradient cancellation from detector-passing \texttt{REJECTED} rollouts (+24.3~pp CGG jump); (b) \emph{DPO likelihood displacement} [21] injecting editorial \texttt{[sic]} brackets into 57/112 documents (up to 12 brackets in one essay) despite 0/1,207 chosen brackets, cured completely to 0/112 ($p=1.39\times 10^{-17}$) via asymmetric $d_l$-guarded KL penalties, un-normalized sum-logprob surgical pairs, and conditional token-level bracket unlikelihood ($|\mathcal{V}_{\mathrm{br}}|=885$); (c) decoding-entropy sensitivity (+39.4~pp CGG swing on frozen 70B weights); and (d) stacked-DPO Depth-10 collapse (53.3\% \texttt{stu30} facts with Morse/CJK loops), resolved via pure-SFT reset and length-matched Constrained-Gold GRPO.
+  \item \textbf{Commercial Detector Forensics (Extreme Bimodality, $N=1$ Causal Probes, and 11-Genre Asymmetry):} Across 105,959 valid live detector scores, both commercial APIs exhibit extreme U-shaped saturation---88.96\% of GPTZero~5.0b calls ($n=104{,}615$) and 94.27\% of Pangram~4.1 calls ($n=1{,}344$) fall in the extreme $[0,0.05) \cup (0.95,1]$ tails, replicated independently across 1,200 \texttt{HumanizerEval} rewrites (Copyleaks 94.8\%, Pangram 88.0\%, GPTZero 82.2\%, Winston 80.0\%) and explaining why binary live-detector GRPO stalls in a 70\% zero-gradient dead zone. Controlled $N=1$ minimal-pair perturbations ($p_{\mathrm{human}}$: 94.4\%$\to$0.0\% on \texttt{2018/2019}$\to$\texttt{2021/2022} dates; 93.0\%$\to$0.0\% on 5-line \texttt{MEMO} headers; backed by $n=22{,}210$ archived logs) and a complete 11-genre \texttt{frontier\_cgg\_30} audit prove that 8/9 of \texttt{v160a}'s CGG GPTZero misses concentrate in three shortcut-affected genres (\texttt{journalism}, \texttt{work\_doc}, \texttt{work\_email}: 1/9 = 11.1\% GZ5 vs.\ 23/24 = 95.8\% across the 8 prose genres, two-sided Fisher [41] $p=5.63\times 10^{-6}$), while live Pangram~4.1 stays 100.0\% invariant on the $N=1$ probes and clears 55.6\% on the shortcut genres.
+  \item \textbf{Open Defensive Co-Evolution (\texttt{DualDet-v3}) and Commercial Morph Prism Head-to-Head ($n=257$):} Under two-tier leakage-controlled validation (0\% text-hash overlap and 100\% generator holdout globally; 0\% prompt/10-gram overlap on prompt-disjoint splits; Section~\ref{sec:dualdet}), open-weights multi-head \texttt{DualDet-v3-9B} (publicly released as \texttt{EcoSlop-9B} under the EcoGPT Attribution License~v1.0, adapting Apache-2.0 \texttt{Qwen/Qwen3.5-9B-Base} + \texttt{MultiScalePool} + 3 heads) reaches 0.9470 GZ5 AUC ($n=33{,}127$; DeLong [29, 37] $p=6.6\times 10^{-109}$ vs.\ \texttt{v1-4B}) and 99.4\% Classroom AI recall at 1\% human FPR ($15.4\times$ lower OOF ECE: 0.0063). On a strictly held-out $n=257$ four-detector head-to-head benchmark (100 pre-2022 human, 100 raw frontier AI, 57 unseen humanized docs, 0 API errors), free open-weights \texttt{DualDet-v3-9B} decisively outperforms paid commercial Morph Prism (\texttt{prism-text}) overall (AUC 0.9819 vs.\ 0.9284, DeLong $p=1.04\times 10^{-3}$), on \texttt{classroom\_200} at default $p>0.5$ (97.0\% vs.\ 90.0\%, McNemar $p=0.0391$), and especially on unseen humanized text (AUC 0.9506 vs.\ 0.8046, $\Delta=+0.1461$, $p=5.73\times 10^{-4}$; \texttt{v195b-30} AUC 0.9862 vs.\ 0.7493, $p=3.36\times 10^{-5}$; recall@1\% FPR 61.4\% vs.\ 45.6\%, $p=0.0490$; recall@5\% FPR 87.7\% vs.\ 56.1\%, $p=1.21\times 10^{-4}$), while exposing Prism's severe low-tail score collapse (31/57 $<0.001$; 15/57 exact $0.0000$) and running $18.8\times$ faster batched (16.4~ms vs.\ 307.5~ms API p50) at \$0/call.
+  \item \textbf{Blackwell Mixed-Precision Co-Location, Production Systems Telemetry, and Public Open-Weights Release:} Domain-calibrated selective NVFP4-PTQ shrinks 122.6B \texttt{v195b} $2.87\times$ to 79.64~GiB (85.51~GB; 486.0~tok/s, 80.4\% live GZ5 vs.\ 79.5\% BF16, McNemar $p=1.0$) and selective FP8 W8A16 compresses \texttt{DualDet-v3-9B} $1.60\times$ to 9.41~GB weights (13.28~GB peak VRAM, 0.0001 AUC delta), co-locating both on one Blackwell B300 GPU. We also document production deployment lessons---a zero-host-RAM \texttt{torch.device("meta")} streaming CUDA loader, the \emph{Origin-vs-Surrogate Semantics Paradox}, host-level weight caching, and warm-EMA qualification with fault quarantine---verified over $n=373$ live \texttt{v195b-nvfp4} requests (98.7\% single-pass, 1.02$\times$ median length ratio, 7.5~s p50 latency), releasing both open-weight artifacts on Hugging Face as \texttt{EcoSlop-9B} (\url{https://huggingface.co/ecogpt/dualdet-v3-9b}) and \texttt{EcoHuman-1} (\url{https://huggingface.co/ecogpt/humanizer-v195b-nvfp4}, shipping a matching \texttt{chat\_template.jinja}).
+\end{enumerate}
+
+\section{Related Work}
+\textbf{AI-Text Detection, Commercial Classifiers, and Evaluation Pitfalls.} Statistical zero-shot detectors exploit local log-probability curvature or cross-model perplexity ratios, including DetectGPT [1], Fast-DetectGPT [2], DetectLLM [36], and Binoculars [3]. Supervised neural detectors improve recall via adversarial training (RADAR [4]), broad multi-domain evaluation (RAID [5]), or large causal-LLM backbones with active hard-negative mining such as Pangram [6, 7] and commercial APIs including GPTZero~5.0b and Morph Prism (\texttt{prism-text}). Prior audits have documented systematic vulnerabilities: Liang et al.\ [8] exposed elevated false-positive rates against non-native English writers, while Desai et al.\ [9] showed that frontier models can often unmask AI authorship zero-shot on unperturbed text yet degrade under adversarial rewriting. Our forensic study extends this literature in three directions: quantifying extreme U-shaped score saturation across 105,959 live commercial evaluations, proving post-2021 temporal and structured-header shortcuts in GPTZero~5.0b via $N=1$ causal probes and an 11-genre Fisher matrix (while verifying Pangram~4.1's invariance), and benchmarking an open-weights multi-head detector head-to-head against paid Morph Prism, GPTZero~5.0b, and Pangram~4.1 on strictly held-out humanized text.
+
+\textbf{Adversarial Paraphrasing, Base-Model Naturalness, and Length Traps.} Krishna et al.\ [10] and Sadasivan et al.\ [11] demonstrated that paraphrasing degrades both zero-shot and watermark-based [12] detectors, motivating reinforcement-learning paraphrasers such as AuthorMist (GRPO on a 3B backbone [13]) and CLEF 2026 GRPO pipelines [18]. Recent 2026 studies further revealed that pretrained base models without RLHF naturally evade commercial detectors far more effectively than chat-tuned models: Xu et al.\ [14] (CMU HIP) and Dhingra and Pruthi [15] (HALO) showed that base-model distributions preserve human-like token entropy, while Anand et al.\ [16] localized ``AI-like'' style features in post-trained LLMs and Creanga and Dinu [17] analyzed statistical amplification under naive humanization. Our work bridges these findings to production reality by revealing the \emph{Short-Passage Benchmark Trap} (9B baselines passing 87--90\% on 145-word prose but collapsing to 3.0\% on 303-word multi-provider drafts), isolating an active-parameter capacity law separating 3B--12B-active MoEs from 122.6B all-active dense models, and verifying all four gates simultaneously in a single pass.
+
+\textbf{Preference Optimization, Likelihood Displacement, Auditing, and Serving Systems.} Direct Preference Optimization (DPO [19]) and reference-free SimPO [20] simplify alignment over RLHF, yet Razin et al.\ [21] proved mathematically that DPO suffers from \emph{likelihood displacement}, where reducing rejected-response log-likelihood inadvertently shifts probability mass onto unintended out-of-distribution tokens. Our discovery of editorial \texttt{[sic]} bracket spillover under 0.0\% chosen-data contamination provides a vivid real-world confirmation of likelihood displacement, cured here by combining asymmetric trust-region KL regularization with un-normalized surgical pairs, conditional unlikelihood training [22], iterative rejection-sampled self-training ($\text{ReST}^{\text{EM}}$ [24]), Group Relative Policy Optimization (GRPO [23]), LoRA [26], and linear weight-space model soups [25]. For evaluation, Zheng et al.\ [27] and Panickssery et al.\ [28] documented self-preference bias in LLM judges---confirmed here by 11/11 self-voting---motivating our quote-verified objective auditor alongside exact Wilson intervals [40], McNemar tests [38], Fisher's exact test [41], Holm--Bonferroni correction [39], Sun--Xu fast DeLong ROC inference [29, 37], Platt scaling [30], and Expected Calibration Error [31]. Finally, our deployment study builds on PagedAttention serving (\texttt{vLLM} [42]) and post-training quantization---LLM.int8() [34], GPTQ [32], AWQ [33], and microscaling FP4/FP8 formats [35]---showing that selective boundary- and attention-layer protection achieves near-lossless 4-bit/8-bit co-location on Blackwell hardware.
+
+\section{Experimental Protocol, Benchmarks, and Quote-Verified Auditing}
+\subsection{Frozen Multi-Suite Evaluation Protocol (\texorpdfstring{$K=1$}{K=1}) and Prompt Specification}
+To prevent evaluation drift across 195 iterations, every candidate rewriter was evaluated under a strict \textbf{single-pass ($K=1$)} constraint: one generation per input, zero reranking, zero Best-of-$N$ sampling, and zero post-hoc editing. Multi-pass Best-of-$N$ (\texttt{v15}--\texttt{v21}) was retired early after showing that unverified BoN-6 actively rewarded high-perplexity typos (\texttt{"loose"}, \texttt{"a another"}), collapsing blind prose preference to 24.7\%. All production-lineage checkpoints (\texttt{v180}--\texttt{v195b}) share a single frozen instruction template (\texttt{INST\_PARA}) wrapped in native Mistral instruction tags (\texttt{[INST] \{INST\_PARA\}\textbackslash n\textbackslash n\{draft\}[/INST] }):
+\begin{quote}
+\small\itshape
+``Rewrite the following draft so it reads like natural human writing in the same language, voice, register, and point of view. Keep the same paragraph structure and every numbered or bulleted item, and preserve every fact, proper name, number, date, direct quote, URL, placeholder, memo or section header, required safeguard, and hedge verbatim. Do not omit any point or invent any new details, outside knowledge, or claims, and keep the length close to the original. Output only the rewrite.''
+\end{quote}
+Table~\ref{tab:benchmarks} summarizes our frozen benchmark architecture spanning the 112-document primary rewriter suite (\texttt{All-112}), the 30-document unseen academic suite (\texttt{student\_docs\_30}), the 5-case adversarial stress suite (\texttt{quality\_eval}), the three zero-leakage validation splits for \texttt{DualDet-v3}, and the 257-document strictly held-out head-to-head split for commercial Morph Prism.
+
+\begin{table}[htbp]
+\centering
+\caption{Frozen evaluation suites, empirical word-length profiles, and leakage-controlled detector splits audited directly from primary data artifacts. Rewriter benchmarks enforce strict single-pass ($K=1$) generation with deterministic SHA-256 caching across 106,100 live GPTZero/Pangram API records (106,093 valid), 257 live Morph Prism API records (0 errors), and 59,822 quote-verified \texttt{openai/gpt-4.1} audits.}
+\label{tab:benchmarks}
+\small
+\setlength{\tabcolsep}{5pt}
+\begin{tabularx}{\textwidth}{@{}l r r c >{\raggedright\arraybackslash}X@{}}
+\toprule
+\textbf{Suite / Split} & \textbf{$N$} & \textbf{Med.\ Words} & \textbf{IQR (Min--Max)} & \textbf{Scope, Source Families, and Leakage Barrier} \\
+\midrule
+\multicolumn{5}{@{}l}{\textit{Panel A: Frozen Rewriter Evaluation Suites ($K=1$, All-112 + Unseen Academic + Stress Cases)}} \\
+\texttt{karsten\_live3} & 3 & 134.0 & 120.5--214.0 (107--294) & Live author test drafts (fiction, explainer, opinion). \\
+\texttt{ood\_diverse\_18} & 18 & 185.0 & 151.0--202.0 (107--294) & Diverse unseen Claude \& OpenAI drafts across topics. \\
+\texttt{work\_humanizer} & 28 & 119.0 & 79.8--180.8 (30--521) & Business emails, memos, job posts; \textbf{27 matched w/\ \texttt{emulate.so}}. \\
+\texttt{prose\_public} & 30 & 144.5 & 109.8--164.0 (66--247) & Public Stack Exchange AI-polished drafts (5 communities). \\
+\texttt{frontier\_cgg\_30} & 33 & 303.0 & 274.0--331.0 (189--371) & 11 genres $\times$ 3 providers (11 Claude, 11 OpenAI, 11 Gemini). \\
+\midrule
+\textbf{\texttt{All-112} Total} & \textbf{112} & \textbf{185.0} & \textbf{122.0--276.0 (30--521)} & \textbf{Primary frozen multi-domain benchmark (mean 197.8 words).} \\
+\texttt{student\_docs\_30} & 30 & 224.5 & 178.3--262.3 (88--281) & Held-out academic essays, STEM labs, policy briefs (19 genres). \\
+\texttt{quality\_eval} & 5 & --- & Hard edge cases & Uncertainty qualifiers, Spanish preservation, URLs, short, filler. \\
+\midrule
+\multicolumn{5}{@{}l}{\textit{Panel B: Leakage-Controlled \texttt{DualDet-v3} \& Commercial Morph Prism Validation Splits (0\% Text-Hash Overlap)}} \\
+GZ5 Held-Out Full & 33,127 & --- & Multi-gen cache & 32,682 prompt/10-gram disjoint (505 unseen-gen) + 445 unseen-gen on train prompts (950 unseen-gen total). \\
+PG41 Unseen-Both & 812 & --- & Excl.\ \texttt{ood}/\texttt{prose} & 754 prompt/10-gram disjoint + 58 unseen-gen on train prompts (incl.\ 337 CGG, 132 \texttt{stu30}). \\
+Classroom 500v500 & 1,000 & $\ge 45$ & Balanced 500 / 500 & 500 unseen pre-2022 English human vs.\ 500 unseen raw frontier AI. \\
+\textbf{Morph Prism H2H} & \textbf{257} & --- & \textbf{100H / 100AI / 57Hum} & \textbf{100 pre-2022 human + 100 raw AI (96 clean sensitivity) + 57 unseen humanized (27 \texttt{emulate.so} + 30 \texttt{v195b}), 0\% overlap.} \\
+\bottomrule
+\end{tabularx}
+\end{table}
+
+\subsection{Decontamination and Four-Gate Quote-Verified Certification}
+Training corpora were constructed strictly from pre-2022 human texts (public-domain 18F/GSA/PEP prose, Stack Exchange, OpenWebText, Enron email archives, and multilingual MLSUM) plus synthetic back-translations and on-policy rollouts on disjoint training prompts. A deterministic \texttt{Decontaminator} stripped every author, URL, exact text, and 8-gram appearing in any evaluation suite.
+
+Every rewritten text $y = f_\theta(x)$ was graded on four binary gates:
+\begin{enumerate}[leftmargin=1.5em,itemsep=2pt,topsep=2pt]
+  \item \textbf{Gate 1 --- Live GPTZero~5.0b (\texttt{GZ5}):} Direct API evaluation (\texttt{v2/predict/text}); passes iff \texttt{predicted\_class == "human"} and eligible.
+  \item \textbf{Gate 2 --- Live Pangram~4.1 (\texttt{PG41}):} Direct API v3 windowed evaluation; passes under standard threshold iff $\mathrm{fraction\_human} \ge 0.50$ and $\mathrm{any\_humanized} = \mathrm{False}$ (no window with $\mathrm{humanizer\_score} \ge 0.50$). On \texttt{student\_docs\_30}, we additionally report the strict threshold $\mathrm{fraction\_human} \ge 0.80$ with $\mathrm{any\_humanized} = \mathrm{False}$.
+  \item \textbf{Gate 3 --- Quote-Verified Factual Accuracy (\texttt{EvFact}):} Audited by \texttt{openai/gpt-4.1} at $T=0.0$ against source $x$ for dropped/altered names, numbers, dates, units, headers, URLs, negations, qualifiers, or invented details (\texttt{factual\_ok} $\land \neg$\texttt{invented}), while explicitly permitting accurate synonyms and sentence reordering.
+  \item \textbf{Gate 4 --- Quote-Verified Mechanics (\texttt{EvMech}, \texttt{v2} Anti-Hallucination Protocol):} Same auditor grades spelling, apostrophes, dialogue quotation marks, capitalization, truncation, and vulgar slang, \emph{subject to a programmatic anti-hallucination verification}: every alleged misspelling or punctuation defect must include verbatim substrings (\texttt{mech\_bad\_quotes}) verified to exist character-for-character inside $y$; hallucinated copy-editor claims where no quoted substring appears in $y$ are automatically rejected. Deterministic regex checks (\texttt{RegMech}, \texttt{strict\_p2}, numeric preservation \texttt{g\_num}, entity retention, spurious bracket counts, length-drift flags, and word-loop detectors) provide a parallel zero-LLM-variance programmatic baseline.
+\end{enumerate}
+
+Crucially, cross-family blind preference audits in \texttt{v104}--\texttt{v109} confirmed severe LLM self-preference bias [28]: Claude~Sonnet~5.5 voted for raw Claude~5.5 drafts on 11/11 items, and GPT-5.6 voted for raw GPT-5.6 drafts on 11/11 items, while both favored smooth, uniform AI cadence that commercial detectors immediately flag. We therefore removed subjective style judging from reward optimization and grounded all model selection exclusively in the four objective gates above. Exact Wilson 95\% confidence intervals [40], two-sided exact binomial McNemar tests [38] on matched items (with Holm--Bonferroni family-wise verification [39]), two-sided Fisher's exact tests [41], and Sun--Xu fast DeLong ROC variance estimators [29, 37] govern all statistical comparisons.
+
+\section{Mathematical Formulation and Reproducible Training Recipe}
+\label{sec:methods}
+Standard length-normalized preference objectives fail under multi-constraint rewriting because full-document stylistic divergence operates over $L \approx 250$--$450$ tokens whereas factual or mechanical defects (a single dropped apostrophe, invented year, or spurious \texttt{[sic]}) concentrate on 1--3 tokens. Below we formalize the exact objectives implemented across our 122.6B pipeline (\texttt{v151}--\texttt{v195b}) and consolidate every verified training hyperparameter and decoding preset in Table~\ref{tab:hyperparams}.
+
+\subsection{Asymmetric Trust-Region KL-DPO with Un-Normalized Sum-LP Surgical Pairs}
+Let $\pi_\theta$ denote the policy (BF16 base + FP32 LoRA $r \in \{32,64\}$, $\alpha = 2r$ across all 616 dense attention and MLP linear projections of \texttt{Mistral-Large-Instruct-2411}) and $\pi_{\mathrm{ref}}$ the frozen reference checkpoint whose per-example mean log-probabilities $(\bar{\ell}_{\mathrm{ref}}^w, \bar{\ell}_{\mathrm{ref}}^l)$, sum log-probabilities $(S_{\mathrm{ref}}^w, S_{\mathrm{ref}}^l)$, and EOS log-probability $\ell_{\mathrm{ref}}^{\mathrm{eos}}$ are precomputed once (zero extra GPU VRAM during training). Define per-token mean log-ratios $d_w = \bar{\ell}_\theta(y_w|x) - \bar{\ell}_{\mathrm{ref}}(y_w|x)$ and $d_l = \bar{\ell}_\theta(y_l|x) - \bar{\ell}_{\mathrm{ref}}(y_l|x)$, and un-normalized sum log-ratios $\Delta S = (S_\theta(y_w|x) - S_{\mathrm{ref}}^w) - (S_\theta(y_l|x) - S_{\mathrm{ref}}^l)$.
+
+In \texttt{v156a}, mean normalization divided 1--3 token surgical edits by $L \approx 350$, diluting surgical gradients by $\approx 100\times$, while a weak symmetric KL anchor allowed $|d_l|$ to explode to $0.409$ ($3.4\times |d_w|$), triggering severe likelihood displacement [21]. We resolve both mechanisms via a dual-scale preference loss:
+\begin{equation}
+\mathcal{L}_{\mathrm{pref}}(x, y_w, y_l) =
+\begin{cases}
+  -w_{\mathrm{surg}} \log \sigma\!\big(\beta_{\mathrm{surg}}\,\mathrm{clip}(\Delta S,\,-40,\,40)\big), & \text{if } (x,y_w,y_l) \in \mathcal{D}_{\mathrm{surg}}, \\
+  -\log \sigma\!\big(\beta\,(d_w - d_l)\big), & \text{if } (x,y_w,y_l) \in \mathcal{D}_{\mathrm{full}},
+\end{cases}
+\label{eq:pref}
+\end{equation}
+where $\beta \in [7.0, 8.5]$ governs full-document Axis-1 stealth pairs ($\mathcal{D}_{\mathrm{full}}$) and $\beta_{\mathrm{surg}} \in [0.35, 0.45]$ operates on un-normalized sum log-probabilities for minimal-edit Axis-2 surgical locks ($\mathcal{D}_{\mathrm{surg}}$: spurious brackets, invented years, mangled numerals, placeholder retention, header preservation, and single-token apostrophes). To bound rejected-response likelihood displacement without suffocating chosen improvement, we couple Eq.~\eqref{eq:pref} with an asymmetric $d_l$-guarded trust region, an explicit EOS tether, and an SFT anchor:
+\begin{equation}
+\mathcal{L}_{\mathrm{reg}} = \lambda_{\mathrm{KL}}\!\left(d_w^2 + \gamma_l\,d_l^2\right) + \lambda_{\mathrm{eos}}\!\left(\ell_\theta^{\mathrm{eos}}(y_w|x) - \ell_{\mathrm{ref}}^{\mathrm{eos}}(y_w|x)\right)^2 - \lambda_{\mathrm{sft}}\,\bar{\ell}_\theta(y_w|x),
+\label{eq:reg}
+\end{equation}
+with $\gamma_l \in [1.35, 1.50]$ penalizing rejected drift harder than chosen drift.
+
+\subsection{Conditional Token-Level Bracket Unlikelihood}
+Because archival pretraining corpora contain editorial glosses (\texttt{[sic]}, \texttt{[clarification]}), likelihood displacement spilled probability mass directly onto the $|\mathcal{V}_{\mathrm{br}}| = 885$ bracket-opening vocabulary tokens $\mathcal{V}_{\mathrm{br}} = \{v \in \mathcal{V} : \texttt{"["} \in \mathrm{decode}(v)\}$ in \texttt{Mistral-Large-2411}. Blindly penalizing $\mathcal{V}_{\mathrm{br}}$ everywhere would destroy legitimate business placeholders such as \texttt{[First Name]} or \texttt{[Your name]}. We therefore apply a gated unlikelihood penalty [22] strictly conditioned on the source draft containing no brackets:
+\begin{equation}
+\mathcal{L}_{\mathrm{br}}(x, y_w) = \mathbb{I}\!\left[\texttt{"["} \notin x\right]\,\min\!\left(10.0,\; \sum_{t=1}^{|y_w|} -\log \max\!\left(10^{-5},\; 1 - \sum_{v \in \mathcal{V}_{\mathrm{br}}} \pi_\theta(v \mid x, y_{w,<t})\right)\right).
+\label{eq:brul}
+\end{equation}
+During \texttt{v157a} training, $\mathcal{L}_{\mathrm{br}}$ dropped smoothly from $1.0637$ to $0.0002$ while preserving 100\% of genuine placeholders in drafts where $\texttt{"["} \in x$ (illustrated verbatim in Table~\ref{tab:casestudies}). The full surgical KL-DPO loss is $\mathcal{L}_{\mathrm{total}} = \mathcal{L}_{\mathrm{pref}} + \mathcal{L}_{\mathrm{reg}} + \lambda_{\mathrm{br}}\mathcal{L}_{\mathrm{br}}$.
+
+\subsection{Pure-SFT Depth Reset and Zero-Drop Constrained-Gold GRPO}
+Stacking consecutive offline DPO rounds past Depth~7--8 progressively degraded factual fidelity and induced token-level oscillation (\texttt{v163b}, \texttt{v165a}). To transcend the offline DPO ceiling, we reset to a clean spotless SFT checkpoint (\texttt{v180}: 1,997 \texttt{[INST]} examples), ran bounded low-overlap KL-DPO (\texttt{v182}--\texttt{v185}) and clean-basin linear weight souping (\texttt{v191s1} $= 0.25\,\texttt{v186s1} + 0.40\,\texttt{v187b} + 0.35\,\texttt{v190b}$ [25]), and transitioned to on-policy \textbf{Constrained-Gold GRPO} (\texttt{v195b}). For each prompt group $G = \{y_1,\dots,y_K\}$ ($K=8$) sampled on-policy, rollouts are audited by live GPTZero~5.0b, \texttt{DualDet}, deterministic header/placeholder/mechanics gates, and \texttt{openai/gpt-4.1}. Only rollouts passing \emph{all} gates receive positive group-normalized advantage $A_i = (R_i - \bar{R}_G)/(\sigma_{R,G} + 10^{-8}) > 0$ (zero-drop gold), while detector failures and factual/mechanical violations receive $A_i < 0$, subject to strict length-parity matching between gold and negative groups (mean ratio $1.041\times$ vs.\ $1.041\times$ across 297 groups / 1,336 rollouts in \texttt{v195b}, eliminating the $1.064\times$ vs.\ $1.041\times$ length asymmetry that caused compression bias in \texttt{v194}) and clipped tokenwise policy optimization with unbiased tokenwise KL regularization (Eq.~\eqref{eq:grpo}):
+\begin{equation}
+\begin{aligned}
+\mathcal{L}_{\mathrm{GRPO}} &= \frac{1}{|G|}\sum_{i=1}^{|G|}\Bigg(\frac{1}{|y_i|}\sum_{t=1}^{|y_i|} \left[-\min\!\big(r_{i,t} A_i,\, \mathrm{clip}(r_{i,t}, 1-\epsilon, 1+\epsilon) A_i\big) + \beta_{\mathrm{KL}}\,\mathbb{D}_{\mathrm{KL}}\!\big(\pi_\theta \,\|\, \pi_{\mathrm{ref}}\big)_{i,t}\right] \\
+&\qquad\qquad\quad + \mathbb{I}[A_i > 0]\,\lambda_{\mathrm{br}}\mathcal{L}_{\mathrm{br}}(x, y_i) - \mathbb{I}[A_i > 0]\,\lambda_{\mathrm{sft}}\,\bar{\ell}_\theta(y_i|x)\Bigg),
+\end{aligned}
+\label{eq:grpo}
+\end{equation}
+where $r_{i,t} = \pi_\theta(y_{i,t}|x,y_{i,<t}) / \pi_{\mathrm{old}}(y_{i,t}|x,y_{i,<t})$, $\epsilon=0.20$, $\mathbb{D}_{\mathrm{KL}}(\pi_\theta\|\pi_{\mathrm{ref}})_{i,t} = \exp(\ell_{\mathrm{ref},i,t} - \ell_{\theta,i,t}) - (\ell_{\mathrm{ref},i,t} - \ell_{\theta,i,t}) - 1$ is the non-negative k3 token KL estimator [23], and groups lacking both a valid gold rollout and a contrastive negative are explicitly skipped to prevent two-sided online GRPO collapse.
+
+\begin{table}[htbp]
+\centering
+\caption{Reproducible training hyperparameter, dataset-scale, and certified decoding ledger across the flagship 122.6B rewriter lineage and \texttt{DualDet-v3} multi-head detector family, verified directly from primary training logs and serving configs. All 122.6B adapters target all 616 dense attention and MLP projections ($\alpha = 2r$); \texttt{DualDet-v3} adapters target all attention, GatedDeltaNet, and MLP projections (248 layers on 32-layer 4B/9B; 496 layers on 64-layer 27B; $\alpha = 2r$, dropout $0.08$, max length 1,536).}
+\label{tab:hyperparams}
+\scriptsize
+\setlength{\tabcolsep}{3.5pt}
+\resizebox{\textwidth}{!}{%
+\begin{tabular}{@{}l l l c c >{\raggedright\arraybackslash}p{4.7cm} c@{}}
+\toprule
+\textbf{Stage / Model} & \textbf{Parent} & \textbf{Method} & \textbf{LoRA $r$} & \textbf{Data / Ep.} & \textbf{Core Objective Hyperparameters} & \textbf{Certified Decode / Eval} \\
+\midrule
+\multicolumn{7}{@{}l}{\textit{Panel A: 122.6B Dense Rewriter Lineage (\texttt{Mistral-Large-Instruct-2411}, 2$\times$ B300 BF16+FP32 LoRA)}} \\
+\texttt{v151-sft} & Base 122.6B & Pure SFT & 32 & 1,936 seq / 1.4 & $\mathrm{lr}=2.5\text{e-}5$, $\mathrm{bs}=32$, 61 steps & $T=1.05$, $\mathrm{mp}=0.015$, $\mathrm{pp}=0.12$ \\
+\texttt{v156a} (fail) & \texttt{v152b} & Mean-LP DPO & 32 & 1,207 pairs / 1.5 & $\beta=7.5$, $\lambda_{\mathrm{KL}}=0.14$, $\gamma_l=0.5$, $\lambda_{\mathrm{sft}}=0.05$, $\lambda_{\mathrm{eos}}=0.08$, $\mathrm{lr}=1.4\text{e-}5$ & $T=1.02$, $\mathrm{mp}=0.015$, $\mathrm{pp}=0.15$ \\
+\texttt{v157a} (cure) & \texttt{v152b} & Surgical KL-DPO & 32 & 1,346 pairs (504 surg) / 1.6 & $\beta=7.0$, $\beta_{\mathrm{surg}}=0.35$, $\lambda_{\mathrm{KL}}=0.40$, $\gamma_l=1.50$, $\lambda_{\mathrm{sft}}=0.22$, $\lambda_{\mathrm{br}}=0.40$, $\lambda_{\mathrm{eos}}=0.15$, $\mathrm{lr}=1.5\text{e-}5$ & $T=1.02$, $\mathrm{mp}=0.015$, $\mathrm{pp}=0.15$ \\
+\textbf{\texttt{v160a} ($\star$)} & \texttt{v159b} & Surgical KL-DPO & 32 & 1,135 pairs (398 surg) / 1.5 & $\beta=8.5$, $\beta_{\mathrm{surg}}=0.45$, $\lambda_{\mathrm{KL}}=0.20$, $\gamma_l=1.35$, $\lambda_{\mathrm{sft}}=0.11$, $\lambda_{\mathrm{br}}=0.35$, $\lambda_{\mathrm{eos}}=0.15$, $\mathrm{lr}=1.4\text{e-}5$ & \textbf{$T=1.02$, $\mathrm{mp}=0.030$, $\mathrm{pp}=0.04$} \\
+\texttt{v162a} & \texttt{v160a} & PG80 KL-DPO & 32 & 1,094 pairs / 1.5 & $\beta=8.5$, $\beta_{\mathrm{surg}}=0.45$, $\lambda_{\mathrm{KL}}=0.19$, $\gamma_l=1.35$, $\lambda_{\mathrm{sft}}=0.11$, $\lambda_{\mathrm{br}}=0.35$, $\lambda_{\mathrm{eos}}=0.15$, $\mathrm{lr}=1.4\text{e-}5$ & $T=1.02$, $\mathrm{mp}=0.030$, $\mathrm{pp}=0.04$ \\
+\texttt{v180-sft} & Base 122.6B & Spotless SFT & 32 & 1,997 \texttt{[INST]} / 1.8 & Pure-SFT depth reset (Depth 0), $\mathrm{lr}=4.5\text{e-}5$, 113 steps, 100\% spotless + GZ90 & $T=0.98$, $\mathrm{mp}=0.030$, $\mathrm{pp}=0.04$ \\
+\texttt{v190b} & \texttt{v188s2} & Constrained GRPO & 64 & 213 grp (996 roll) / 2.0 & $\beta_{\mathrm{KL}}=0.028$, $\epsilon=0.20$, $\lambda_{\mathrm{sft}}=0.12$, $\lambda_{\mathrm{br}}=0.25$, $\mathrm{gps}=16$, 28 steps, $\mathrm{lr}=1.35\text{e-}5$ & $T=1.02$, $\mathrm{mp}=0.020$, $\mathrm{pp}=0.09$ \\
+\textbf{\texttt{v191s1} ($\star$)} & Soup (3) & Linear Soup & --- & 3-way merge & $0.25\,\texttt{v186s1} + 0.40\,\texttt{v187b} + 0.35\,\texttt{v190b}$ (CPU weight average) & $T=1.02$, $\mathrm{top\_p}=0.96$, $\mathrm{mp}=0.020$, $\mathrm{pp}=0.09$ \\
+\textbf{\texttt{v195b} ($\star$)} & \texttt{v191s1} & Constrained GRPO & 64 & 297 grp (1,336 roll) / 2.0 & $\beta_{\mathrm{KL}}=0.038$, $\epsilon=0.20$, $\lambda_{\mathrm{sft}}=0.16$, $\lambda_{\mathrm{br}}=0.25$, $\mathrm{gps}=16$, 38 steps, $\mathrm{lr}=1.05\text{e-}5$, exact $1.041\times$ len match & \textbf{$T=1.02$, $\mathrm{top\_p}=0.96$, $\mathrm{mp}=0.020$, $\mathrm{pp}=0.09$} \\
+\midrule
+\multicolumn{7}{@{}l}{\textit{Panel B: Multi-Head Open Defensive Detector Family (\texttt{DualDet-v3}, Attribution License on Apache-2.0 \texttt{Qwen3.5/3.8} + \texttt{MultiScalePool})}} \\
+\texttt{DualDet-v3-4B} & Qwen3.5-4B & 3-Head Multitask & 32 & 45k GZ / 3.2k PG / 12k Orig & $\mathrm{ep}=2.5$, $\mathrm{bs}=12\times 2$, $\mathrm{lr}_{\mathrm{bb}}=6\text{e-}5$, $\mathrm{lr}_{\mathrm{hd}}=3\text{e-}4$, $\mathrm{pg\_every}=4$, $L=1536$ & OOF Platt calibrated \\
+\textbf{\texttt{DualDet-v3-9B} ($\star$)} & Qwen3.5-9B & 3-Head Multitask & 32 & 45k GZ / 3.2k PG / 12k Orig & $\mathrm{ep}=2.5$, $\mathrm{bs}=12\times 2$, $\mathrm{lr}_{\mathrm{bb}}=5\text{e-}5$, $\mathrm{lr}_{\mathrm{hd}}=3\text{e-}4$, $\mathrm{pg\_every}=4$, $L=1536$ & \textbf{FP8 W8A16 (\texttt{9.41~GB} wts), OOF Platt} \\
+\texttt{DualDet-v3-9B-PG+} & Qwen3.5-9B & 3-Head Multitask & 64 & 45k GZ / 3.2k PG / 12k Orig & $\mathrm{ep}=2.5$, $\mathrm{bs}=12\times 2$, $\mathrm{lr}_{\mathrm{bb}}=4.5\text{e-}5$, $\mathrm{lr}_{\mathrm{hd}}=3\text{e-}4$, $\mathrm{pg\_every}=3$, $\mathrm{orig\_every}=3$ & Dual-LoRA / Classroom 99.8\% \\
+\texttt{DualDet-v3-27B} & Qwen3.8-27B & 3-Head Multitask & 32 & 45k GZ / 3.2k PG / 12k Orig & $\mathrm{ep}=2.0$ (3,750 steps), $\mathrm{bs}=12\times 2$, $\mathrm{lr}_{\mathrm{bb}}=3.5\text{e-}5$, $\mathrm{lr}_{\mathrm{hd}}=2.5\text{e-}4$, $\mathrm{pg\_every}=4$, $\mathrm{orig\_every}=3$ & 9B+27B ensemble (0.9503 GZ5) \\
+\bottomrule
+\end{tabular}%
+}
+\end{table}
+
+\section{Main Results: 195-Iteration Frontier, Active-Parameter Scaling, and External Validation}
+\subsection{195-Iteration Evolution and Matched-27 Comparison Against \texorpdfstring{\texttt{emulate.so}}{emulate.so}}
+Figure~\ref{fig:pareto} maps the complete empirical trajectory across 225 evaluated $K=1$ checkpoints on \texttt{All-112} (Panel~A) alongside our matched-item comparison against commercial \texttt{emulate.so} on \texttt{work\_humanizer} ($n=27$, Panel~B). Table~\ref{tab:champions} consolidates the headline verified performance of our flagship checkpoints (\texttt{v160a}, \texttt{v162a}, \texttt{v191s1}, \texttt{v195b} BF16 and NVFP4-PTQ) and external baselines across all three evaluation tiers.
+
+\begin{figure}[htbp]
+\centering
+\includegraphics[width=\textwidth,height=0.68\textheight,keepaspectratio]{figures/fig_1_pareto_trajectory.pdf}
+\caption{Empirical evolution across 195 training iterations (225 archived $K=1$ evaluations on \texttt{All-112}) and matched-item comparison against commercial \texttt{emulate.so}. \textbf{Panel~A:} Early 27B/70B/MoE checkpoints trade off live GPTZero~5.0b stealth against quote-verified \texttt{gpt-4.1} factual accuracy, while 122.6B dense KL-DPO (\texttt{v160a}) and Constrained-Gold GRPO (\texttt{v195b}) enter the high-stealth, high-fidelity target zone ($\ge 78\%$ GZ5, $\ge 80\%$ EvFact). \textbf{Panel~B:} On Matched-27 business drafts, \texttt{v160a} matches Pangram~4.1 (96.3\%) and edges GPTZero~5.0b (81.5--88.9\% vs.\ 77.8\%) while raising factual accuracy +51.9~pp ($p=1.2\times 10^{-4}$) and All-4 Joint quality $3.4\times$--$4.0\times$ ($p\le 4.9\times 10^{-4}$).}
+\label{fig:pareto}
+\end{figure}
+
+\begin{table}[htbp]
+\centering
+\caption{Headline single-pass ($K=1$) evaluation across Matched-27 \texttt{work\_humanizer}, \texttt{All-112}, and unseen \texttt{student\_docs\_30}, computed directly from SHA-256-indexed live API caches and \texttt{openai/gpt-4.1} quote-verified audits. Brackets show 95\% Wilson CIs. On Matched-27, \texttt{v160a} (\texttt{mp030}) is the primary pre-selected checkpoint; \texttt{v160a} (\texttt{mp025}$^\dagger$) is an exploratory decoding-sensitivity point ($n=34$ live PG41). On \texttt{All-112}, \texttt{Live PG41} lists strictly live API evaluations (\texttt{DualDet-v3-9B} proxy on \texttt{v195b} BF16/NVFP4 reaches 92.9\% PG41 and 81.3\%/82.1\% Joint per Table~\ref{tab:quant}); \texttt{cadence-9b} has $n=109$ GZ5-eligible items (3 ineligible) and \texttt{v162a} has $n=111$ audited items. On \texttt{student\_docs\_30}, PG41 and Joint report strict $\ge 80\%$ human (0 humanized flags); values in parentheses give standard $\ge 50\%$.}
+\label{tab:champions}
+\scriptsize
+\setlength{\tabcolsep}{4.3pt}
+\resizebox{\textwidth}{!}{%
+\begin{tabular}{@{}l l c c c c c c@{}}
+\toprule
+\textbf{Suite / System} & \textbf{Model Family} & \textbf{Live GZ5} & \textbf{Live PG41} & \textbf{Live Joint} & \textbf{EvFact} & \textbf{EvMech} & \textbf{All-4 Joint} \\
+\midrule
+\multicolumn{8}{@{}l}{\textit{Matched-27 Business Suite (\texttt{work\_humanizer}, $n=27$; exact two-sided McNemar $p$ vs.\ \texttt{emulate.so})}} \\
+\texttt{emulate.so} (commercial) & Undisclosed & 77.8\% {\tiny[59.2, 89.4]} & 96.3\% {\tiny[81.7, 99.3]} & 77.8\% {\tiny[59.2, 89.4]} & 44.4\% {\tiny[27.6, 62.7]} & 37.0\% {\tiny[21.5, 55.8]} & 18.5\% (5/27) \\
+\textbf{\texttt{v160a} (\texttt{mp030}, primary)} & 122.6B KL-DPO & 81.5\% {\tiny($p=1.0$)} & \textbf{96.3\%} {\tiny($p=1.0$)} & 81.5\% {\tiny($p=1.0$)} & \textbf{96.3\%} {\tiny($p=1.2\text{e-}4$)} & \textbf{85.2\%} {\tiny($p=9.8\text{e-}4$)} & \textbf{63.0\%} {\tiny($p=4.9\text{e-}4$)} \\
+\texttt{v160a} (\texttt{mp025}$^\dagger$, expl.) & 122.6B KL-DPO & \textbf{88.9\%} {\tiny($p=0.25$)} & \textbf{96.3\%} {\tiny($p=1.0$)} & \textbf{88.9\%} {\tiny($p=0.25$)} & 92.6\% {\tiny($p=2.4\text{e-}4$)} & \textbf{85.2\%} {\tiny($p=9.8\text{e-}4$)} & \textbf{74.1\%} {\tiny($p=6.1\text{e-}5$)} \\
+\texttt{v195b} (BF16) & 122.6B GRPO & 74.1\% {\tiny($p=1.0$)} & --- & --- & 88.9\% {\tiny($p=1.8\text{e-}3$)} & \textbf{96.3\%} {\tiny($p=3.1\text{e-}5$)} & --- \\
+\texttt{v195b} (NVFP4-PTQ) & 122.6B NVFP4 & 81.5\% (22/27) & --- & --- & --- & 92.6\% {\tiny(reg)} & --- \\
+\midrule
+\multicolumn{8}{@{}l}{\textit{Full Frozen \texttt{All-112} Multi-Domain Suite ($n=112$ across 5 sub-suites; 0 spurious brackets on all 122.6B champions)}} \\
+\texttt{cadence-9b} (ext.\ $t=1.0$) & Qwen3.5-9B & 34.9\% (38/109) & --- & --- & --- & 95.5\% {\tiny(reg)} & --- \\
+\textbf{\texttt{v160a} (\texttt{mp030})} & 122.6B KL-DPO & \textbf{83.0\%} (93/112) & 89.3\% (100/112) & \textbf{80.4\%} (90/112) & 83.9\% (94/112) & 89.3\% (100/112) & \textbf{64.3\%} (72/112) \\
+\texttt{v162a} (\texttt{mp030}) & 122.6B PG80 & 81.3\% (91/112) & \textbf{90.2\%} (101/112) & 76.8\% (86/112) & 73.0\% (81/111) & 91.9\% (102/111) & 61.3\% (68/111) \\
+\texttt{v191s1} (Soup) & 122.6B Soup & 79.5\% (89/112) & --- & --- & 85.7\% (96/112) & \textbf{94.6\%} (106/112) & --- \\
+\textbf{\texttt{v195b} (BF16)} & 122.6B GRPO & 79.5\% (89/112) & --- & --- & \textbf{87.5\%} (98/112) & 92.9\% (104/112) & --- \\
+\textbf{\texttt{v195b} (NVFP4-PTQ)} & 122.6B NVFP4 & 80.4\% (90/112) & --- & --- & --- & 91.1\% {\tiny(reg)} & --- \\
+\midrule
+\multicolumn{8}{@{}l}{\textit{Unseen Academic Suite (\texttt{student\_docs\_30}, $n=30$ across 19 genres; PG41/Joint/All-4 at strict $\ge 80\%$, standard $\ge 50\%$ in parens)}} \\
+\texttt{panda-1} (ext.\ $t=0.9$) & Qwen4-35B-A3B & 63.3\% (19/30) & --- & --- & 26.7\% (8/30) & 80.0\% (24/30) & --- \\
+\texttt{v189c} (no-think) & Qwen4-35B-A3B & \textbf{96.7\%} (29/30) & --- & --- & 60.0\% (18/30) & 93.3\% (28/30) & --- \\
+\texttt{v193c} (\texttt{ck130} \texttt{<think>}) & Qwen4-35B-A3B & 93.3\% (28/30) & --- & --- & 70.0\% (21/30) & 90.0\% (27/30) & --- \\
+\texttt{v160a} (\texttt{mp030}) & 122.6B KL-DPO & 86.7\% (26/30) & 86.7\% (90.0\%) & 73.3\% (76.7\%) & 76.7\% (23/30) & 93.3\% (28/30) & 53.3\% (56.7\%) \\
+\texttt{v162a} (\texttt{mp030}) & 122.6B PG80 & \textbf{93.3\%} (28/30) & \textbf{90.0\%} (90.0\%) & 83.3\% (83.3\%) & 76.7\% (23/30) & 90.0\% (27/30) & 63.3\% (63.3\%) \\
+\textbf{\texttt{v191s1} (Soup)} & 122.6B Soup & 86.7\% (26/30) & 86.7\% (90.0\%) & 80.0\% (83.3\%) & \textbf{90.0\%} (27/30) & \textbf{100.0\%} (30/30) & \textbf{70.0\%} (73.3\%) \\
+\textbf{\texttt{v195b} (BF16)} & 122.6B GRPO & \textbf{93.3\%} (28/30) & \textbf{90.0\%} (93.3\%) & \textbf{86.7\%} (90.0\%) & 76.7\% (23/30) & \textbf{100.0\%} (30/30) & 66.7\% (70.0\%) \\
+\bottomrule
+\end{tabular}%
+}
+\end{table}
+
+Two primary-data findings stand out in Table~\ref{tab:champions}. First, on Matched-27 \texttt{work\_humanizer}, \texttt{emulate.so}'s sole Pangram~4.1 failure (\texttt{wh-main-02}) is a strict subset of its six GPTZero~5.0b failures, giving a true live joint pass rate of 21/27 (77.8\%)---yet 11/27 of its outputs contain invented details (\texttt{ev\_inv}=40.7\%) and 17/27 exhibit objective mechanical defects, collapsing its All-4 Joint score to just 5/27 (18.5\%). By contrast, our pre-selected operating point \texttt{v160a} (\texttt{mp030}: $T=1.02$, $\mathrm{min\_p}=0.030$, $\mathrm{pp}=0.04$) achieves 26/27 (96.3\%) exact parity on Pangram~4.1 (0 humanizer flags), 22/27 (81.5\%) on GPTZero~5.0b, 26/27 (96.3\%) on \texttt{EvFact} (14 wins vs.\ 0 losses over \texttt{emulate.so}, exact McNemar $p=1.22\times 10^{-4}$), and 17/27 (63.0\%, $3.4\times$) All-4 Joint (12 wins vs.\ 0 losses, $p=4.88\times 10^{-4}$; all three fidelity and joint gains remain significant after Holm--Bonferroni correction across the five Matched-27 gates). An exploratory decoding-sensitivity point on Matched-27 (\texttt{mp025}: $\mathrm{min\_p}=0.025$, $\mathrm{pp}=0.08$, audited on $n=34$ live PG41 items) lifts \texttt{v160a} to 24/27 (88.9\%) Live Joint and 20/27 (74.1\%, $4.0\times$ \texttt{emulate.so}, 15 wins vs.\ 0 losses, $p=6.10\times 10^{-5}$).
+
+Second, on the full \texttt{All-112} benchmark, \texttt{v160a} achieves 83.0\% live GPTZero~5.0b (93/112), 89.3\% live Pangram~4.1 (100/112; 0/112 \texttt{any\_humanized}, $\max \mathrm{humanizer\_score} = 0.000$), and 80.4\% full live joint (90/112) with 0/112 spurious brackets, 0/112 invented years, and 0/112 mid-sentence truncations. Subsequent pure-SFT resetting and Constrained-Gold GRPO push \texttt{All-112} factual accuracy to an all-time record of 87.5\% (98/112 on \texttt{v195b}, including 28/33 = 84.8\% on dense 300-word unseen Claude/OpenAI/Gemini drafts) while lifting \texttt{student\_docs\_30} strict Live Joint from 73.3\% (\texttt{v160a}) to 86.7\% (\texttt{v195b}, 26/30; 90.0\% at $\ge 50\%$) and tightening length inflation from $1.33\times$ to $1.20\times$.
+
+\subsection{The Active-Parameter Capacity Law: Dense vs.\ Sparse MoE}
+Across 195 iterations, we systematically evaluated seven distinct model families spanning $60\times$ in total parameters and $40\times$ in active per-token parameters (Table~\ref{tab:scaling} and Figure~\ref{fig:scaling}). Early local 2B--4B adapters (\texttt{v1}--\texttt{v3}) hit 0/5 joint detector+fidelity passes due to truncation and low paraphrase diversity. At the 24B--27B dense scale, post-trained \texttt{Qwen3.8-27B} (\texttt{v129a}, \texttt{v133s-65/35}) and zero-RLHF \texttt{Mistral-Small-24B-Base} (\texttt{v141b}, \texttt{v142a}) reached 73--88\% live GPTZero~5.0b, but plateaued at 69.4--72.1\% \texttt{EvFact} while frequently inverting dense numerical comparisons or dropping entities. Scaling to zero-RLHF \texttt{Meta-Llama-3.1-70B} (\texttt{v143a}) set a pure-SFT factual record (90.2\% \texttt{EvFact}, 95.5\% \texttt{EvMech}, 5/5 \texttt{quality\_eval}), yet pushing \texttt{Llama-3.1-70B} far enough off its sharp pretraining distribution to reach 79.5\% live GZ5 (\texttt{v147b}) traded factual accuracy down to 64.3\%.
+
+\begin{figure}[htbp]
+\centering
+\includegraphics[width=\textwidth,height=0.68\textheight,keepaspectratio]{figures/fig_2_capacity_scaling.pdf}
+\caption{Active-parameter capacity scaling law across seven architectures. \textbf{Panel~A:} At matched high commercial stealth (70--88\% live GPTZero~5.0b on \texttt{All-112}), sparse MoEs with 3B (\texttt{Qwen4-35B-A3B}) or 12B (\texttt{GLM-4.5-Air-Base}, 110.5B total) active parameters saturate below 60.4\% \texttt{EvFact}, whereas scaling all-active dense capacity to 122.6B (\texttt{Mistral-Large-2411}) breaks through by +27.1~pp to 87.5\% \texttt{EvFact}. \textbf{Panel~B:} Held-out \texttt{student\_docs\_30} multi-gate comparison showing 122.6B GRPO/Soup models (\texttt{v195b}, \texttt{v191s1}) dominating 3B-active MoEs and external \texttt{panda-1}.}
+\label{fig:scaling}
+\end{figure}
+
+\begin{table}[htbp]
+\centering
+\caption{Cross-architecture capacity scaling across seven model families on \texttt{All-112} ($n=112$, except \texttt{v3} which is an $n=5$ early local pilot without \texttt{gpt-4.1} auditing). Sparse MoE architectures match or exceed dense models on commercial detector evasion yet exhibit a sharp factual-fidelity ceiling ($\le 60.4\%$ \texttt{EvFact}), even with 110.5B total parameters or trained chain-of-thought reasoning (\texttt{<think>}). Exact non-112 audit/eligibility denominators: \texttt{v189c} $n=111$ (\texttt{EvFact/Mech}); \texttt{v193c} (\texttt{final}) $n=109$ (\texttt{ck130} gets 80.4\% GZ5, 60.4\% [67/111] \texttt{EvFact}, $1.20\times$); \texttt{v148a} $n=111$; \texttt{v150b} $n=110$; \texttt{v142a} $n=111$; \texttt{v133s-65/35} $n=110$; \texttt{v143a} $n=111$ (GZ5).}
+\label{tab:scaling}
+\scriptsize
+\setlength{\tabcolsep}{4.5pt}
+\resizebox{\textwidth}{!}{%
+\begin{tabular}{@{}l r r l c c c c c@{}}
+\toprule
+\textbf{Architecture (Base)} & \textbf{Total} & \textbf{Active} & \textbf{Run / Method} & \textbf{Live GZ5} & \textbf{CGG GZ5} & \textbf{EvFact} & \textbf{EvMech} & \textbf{Len} \\
+\midrule
+\texttt{Qwen3.5-4B} (local pilot) & 4.0B & 4.0B & \texttt{v3} local SFT ($n=5$) & 20.0\% {\tiny(1/5)} & --- & --- {\tiny(0/5 joint)} & --- & --- \\
+\texttt{Qwen4-35B-A3B} (MoE) & 35.0B & 3.0B & \texttt{v189c} No-Think SMPO & 82.1\% & 66.7\% & \textbf{60.4\%} & 91.9\% & 1.05$\times$ \\
+\texttt{Qwen4-35B-A3B} (MoE) & 35.0B & 3.0B & \texttt{v193c} (\texttt{final}) \texttt{<think>} & 83.9\% & 75.8\% & \textbf{57.8\%} & 91.7\% & 1.21$\times$ \\
+\texttt{GLM-4.5-Air-Base} (MoE) & 110.5B & 12.0B & \texttt{v148a} SimPO & 87.5\% & 81.8\% & \textbf{22.5\%} & 83.8\% & 1.13$\times$ \\
+\texttt{GLM-4.5-Air-Base} (MoE) & 110.5B & 12.0B & \texttt{v150b} KL-DPO & 70.5\% & 42.4\% & \textbf{57.3\%} & 86.4\% & 1.15$\times$ \\
+\midrule
+\texttt{Mistral-Small-24B-Base} & 24.0B & 24.0B & \texttt{v142a} EOS-SimPO & 67.0\% & 45.5\% & 72.1\% & 85.6\% & 1.09$\times$ \\
+\texttt{Qwen3.8-27B} (Post-Tr.) & 27.0B & 27.0B & \texttt{v133s-65/35} Soup & 80.4\% & 66.7\% & 71.8\% & 94.6\% & 1.02$\times$ \\
+\texttt{Meta-Llama-3.1-70B} & 70.0B & 70.0B & \texttt{v143a} Pure SFT & 11.7\% & 6.1\% & 90.2\% & 95.5\% & 1.02$\times$ \\
+\texttt{Meta-Llama-3.1-70B} & 70.0B & 70.0B & \texttt{v147b} Entropy Distill & 79.5\% & 63.6\% & 64.3\% & 91.1\% & 1.24$\times$ \\
+\midrule
+\textbf{\texttt{Mistral-Large-2411}} & \textbf{122.6B} & \textbf{122.6B} & \textbf{\texttt{v160a} Surgical KL-DPO} & \textbf{83.0\%} & \textbf{72.7\%} & \textbf{83.9\%} & \textbf{89.3\%} & 1.15$\times$ \\
+\textbf{\texttt{Mistral-Large-2411}} & \textbf{122.6B} & \textbf{122.6B} & \textbf{\texttt{v191s1} Clean-Basin Soup} & \textbf{79.5\%} & 60.6\% & \textbf{85.7\%} & \textbf{94.6\%} & 1.09$\times$ \\
+\textbf{\texttt{Mistral-Large-2411}} & \textbf{122.6B} & \textbf{122.6B} & \textbf{\texttt{v195b} Constrained GRPO} & \textbf{79.5\%} & 66.7\% & \textbf{87.5\%} & \textbf{92.9\%} & 1.09$\times$ \\
+\bottomrule
+\end{tabular}%
+}
+\end{table}
+
+The decisive test contrasting \emph{total} versus \emph{active} capacity came from two sparse MoE architectures. First, \texttt{GLM-4.5-Air-Base} (110.5B total parameters, 12B active, 128 routed experts frozen under attention+shared-expert LoRA) reached 87.5\% live GZ5 and 81.8\% unseen CGG in a single 18-minute SimPO round (\texttt{v148a})---$3\times$ faster than 70B dense---yet collapsed to 22.5\% \texttt{EvFact} as unanchored SimPO blurred cross-attention to the source draft. Switching to exact reference-anchored KL-DPO (\texttt{v150b}) recovered +34.8~pp \texttt{EvFact}, yet still stalled at 57.3\% \texttt{EvFact} at 70.5\% GZ5---trailing 24B dense (\texttt{v142a}: 72.1\%) despite $4.6\times$ more total weights. Second, clean-room Apache-2.0 \texttt{Qwen4-35B-A3B} (3B active) hit 96.7\% \texttt{stu30} and 82.1\% \texttt{All-112} live GZ5 under no-think SMPO (\texttt{v189c}), yet capped at 60.4\% \texttt{All-112} \texttt{EvFact}. Even adding trained source-grounded \texttt{<think>} planning chains and live-audited fact-contrastive SMPO (\texttt{v193c}) lifted \texttt{stu30} \texttt{EvFact} from 60.0\% to 70.0\% (+10~pp on \texttt{ck130}), but left \texttt{All-112} \texttt{EvFact} stuck at 57.8--60.4\% (60.4\% on \texttt{ck130}, 57.8\% on \texttt{final}) with $1.20$--$1.21\times$ length ratio on \texttt{All-112} ($1.30$--$1.54\times$ bloat across the \texttt{student\_docs\_30} sweep). Scaling active capacity $10.2\times$ to 122.6B all-active dense \texttt{Mistral-Large-2411} (all 616 attention and MLP modules trainable) immediately eliminated KL-DPO factual collapse: \texttt{v151a/b} \emph{increased} both \texttt{EvFact} (86.5\% $\to$ 88.3\%) and \texttt{EvMech} (84.7\% $\to$ 91.0--96.4\%) with 5/5 \texttt{quality\_eval} on all six tested configs, culminating in 87.5\% \texttt{All-112} \texttt{EvFact} (\texttt{v195b}) and 96.3\% Matched-27 \texttt{EvFact} (\texttt{v160a}). Mechanistically, maintaining exact entity, numeric, and negation bindings while simultaneously suppressing low-perplexity token templates across 350-word documents acts as a high-bandwidth per-token working-memory bottleneck that scales with active dense FLOPs rather than sparse capacity.
+
+\subsection{Independent Third-Party External Validation (\texorpdfstring{\texttt{HumanizerEval}}{HumanizerEval}: 24 Tools, 7 Detectors)}
+\label{sec:external_eval}
+Author-conducted evaluations face two inherent validity threats: selection bias on internal prompt suites and narrow detector coverage (here, GPTZero~5.0b and Pangram~4.1). To test external generalization under strictly adversarial, independent conditions, we analyze the public December~19, 2026 \texttt{HumanizerEval} benchmark operated by commercial competitor StealthGPT Labs [43]. StealthGPT Labs evaluated our live production single-pass quantized deployment (\texttt{v195b-nvfp4-ptq}, publicly released as \texttt{EcoHuman-1} and served verbatim through EcoGPT's website \texttt{Instant} mode; Section~\ref{sec:quant}) on the exact 50 frozen unseen English passages used across 23 competing commercial humanizers (mean 518.3 words, median 517.5, range 455--588; 25,915 source words crossing 5 frontier source LLMs---\texttt{GPT-6.1 Sol}, \texttt{Claude Sonnet 5.5}, \texttt{Gemini 4 Argon}, \texttt{Grok 4.7}, \texttt{DeepSeek V4.1 Flash}---with 10 genres, one passage per cell; 1,200 total rewrites, 8,400 detector verdicts, and 3,600 three-judge quality reports). Every public score table and text commitment is SHA-256 verified against the benchmark's published \texttt{release-manifest.json} (\texttt{2026-12-19-ecogpt-comparison}).
+
+Each rewrite was scored by \textbf{seven live commercial detectors} with weighted strict-human pass points---Pangram~4.1 (30\%), GPTZero~5.0b \texttt{2026-11-04-base} (25\%), Originality.ai~5.0 (20\%), Copyleaks~v11.0 Extra Sensitive (15\%), Winston~AI~5.3 ($\ge 80$ Human Score, 5\%), ZeroGPT (4\%), and WasItAIGenerated \texttt{tropa-3} (1\%)---and by a \textbf{three-judge frontier panel} (\texttt{GPT-6.2 Sol}, \texttt{Claude Opus 5.5}, \texttt{Gemini 4 Carbon}) taking per-metric medians across eight weighted writing-quality dimensions (Readability 25\%, Meaning 20\%, Structure 15\%, Factual consistency 10\%, Completeness 10\%, Grammar \& syntax 10\%, Hallucination-free 5\%, Stance preservation 5\%), combined into a Base Overall Score ($0.70 \times \text{Bypass} + 0.30 \times \text{Quality}$; the top three finalists split an additional 5-point blind-preference pool). Figure~\ref{fig:humanizereval} and Table~\ref{tab:humanizereval} synthesize the exact verified results across all 24 tools.
+
+\begin{figure}[htbp]
+\centering
+\includegraphics[width=\textwidth,height=0.68\textheight,keepaspectratio]{figures/fig_9_humanizereval_external.pdf}
+\caption{Independent competitor-run external validation on \texttt{HumanizerEval} (December~19, 2026; 24 humanizers, 50 unseen 518-word texts, 7 detectors, 3 frontier LLM judges [43]), evaluating our quantized single-pass production release (\texttt{v195b-nvfp4-ptq} / \texttt{EcoHuman-1}, listed on the leaderboard as \texttt{EcoGPT Humanizer}). \textbf{Panel~A:} Quality--Bypass Pareto frontier across all 24 tools: our release is the sole open-weights model on the leaderboard, occupies the 4-point strict Pareto frontier alongside \texttt{Phrasly Ultra}, \texttt{DeftWriting}, and \texttt{Ink}, and strictly dominates 17/23 closed commercial tools on both axes simultaneously. \textbf{Panel~B:} In-loop (2) vs.\ zero-shot unseen (5) detector pass rates showing 100\% Copyleaks, 98\% Winston, 78\% WasItAI, and 68\% ZeroGPT transfer alongside the 44\% unseen Originality.ai~5.0 generalization gap. \textbf{Panel~C:} Eight-metric median quality profile (\#1 readability, tied \#1 factual consistency, +42--50~pp grammar over \texttt{Emulate} and \texttt{StealthGPT Super}). \textbf{Panel~D:} Ten-genre breakdown independently replicating sharp domain asymmetry (Academic+Science 20/20 PG+GZ and 16/20 Originality vs.\ Business+Personal 10/20 and 1/20, Fisher $p=2.21\times 10^{-6}$).}
+\label{fig:humanizereval}
+\end{figure}
+
+\begin{table}[htbp]
+\centering
+\caption{Independent third-party \texttt{HumanizerEval} leaderboard (December~19, 2026; $n=50$ unseen 518-word passages, SHA-256 verified against \texttt{release-manifest.json} [43]). Shows the top six overall humanizers plus the two non-bypassing quality-frontier endpoints (\texttt{DeftWriting}, \texttt{Ink}). Only four tools lie on the strict Quality--Bypass Pareto frontier ($\dagger$). Our production checkpoint (\texttt{v195b-nvfp4-ptq} / \texttt{EcoHuman-1}, evaluated as \texttt{EcoGPT Humanizer}) is the sole open-weights system among all 24 tools and achieves the highest writing quality among all 17 tools exceeding 20\% bypass, exact 1.00$\times$ median length preservation (mean 1.04$\times$), and 0/50 Winston paraphrase flags.}
+\label{tab:humanizereval}
+\scriptsize
+\setlength{\tabcolsep}{3.0pt}
+\resizebox{\textwidth}{!}{%
+\begin{tabular}{@{}r l c c c | c c c c c c c | c c | c c c c@{}}
+\toprule
+\textbf{Rk} & \textbf{System (24 Total)} & \textbf{Base} & \textbf{Byp\%} & \textbf{Qual} & \textbf{PG41} & \textbf{GZ5} & \textbf{Orig5} & \textbf{Copy} & \textbf{Win} & \textbf{ZGPT} & \textbf{WIA} & \textbf{PG+GZ} & \textbf{All-7} & \textbf{Read} & \textbf{Fact} & \textbf{Gram} & \textbf{Len} \\
+\midrule
+1 & \texttt{Phrasly Ultra}$^\dagger$ (paid) & 91.26 & 98.68 & 73.94 & 98 & 100 & 100 & 100 & 96 & 94 & 72 & 49/50 & 33/50 & 73.2 & 90.0 & 70.0 & 1.13$\times$ \\
+2 & \texttt{WriteHuman} (paid) & 80.56 & 88.30 & 62.50 & 98 & 90 & 62 & 100 & 100 & 78 & 88 & 44/50 & 19/50 & 68.4 & 80.0 & 24.0 & 1.03$\times$ \\
+3 & \texttt{StealthGPT Super} (paid) & 79.80 & 88.04 & 60.58 & 96 & 88 & 70 & 100 & 98 & 62 & 86 & 42/50 & 20/50 & 60.4 & 90.0 & 22.0 & 1.08$\times$ \\
+\textbf{4} & \textbf{\texttt{v195b-NVFP4} (\texttt{EcoGPT})$^{\star\dagger}$} & \textbf{77.80} & \textbf{79.00} & \textbf{75.00} & \textbf{86} & \textbf{84} & \textbf{44} & \textbf{100} & \textbf{98} & \textbf{68} & \textbf{78} & \textbf{39/50} & \textbf{16/50} & \textbf{75.6} & \textbf{98.0} & \textbf{72.0} & \textbf{1.00$\times$} \\
+5 & \texttt{Rephrasy} (paid) & 76.72 & 84.38 & 58.86 & 98 & 98 & 34 & 100 & 98 & 76 & 74 & 49/50 & 14/50 & 60.8 & 76.0 & 8.0 & 1.08$\times$ \\
+6 & \texttt{Emulate} (paid) & 70.18 & 74.72 & 59.58 & 92 & 64 & 44 & 100 & 96 & 44 & 76 & 30/50 & 12/50 & 62.0 & 80.0 & 30.0 & 1.04$\times$ \\
+\midrule
+18 & \texttt{DeftWriting}$^\dagger$ (paid) & 34.00 & 15.80 & 76.46 & 2 & 14 & 0 & 60 & 44 & 12 & 2 & 0/50 & 0/50 & 71.6 & 96.0 & 76.0 & 1.19$\times$ \\
+22 & \texttt{Ink}$^\dagger$ (paid) & 26.54 & 3.70 & 79.82 & 0 & 0 & 0 & 22 & 8 & 0 & 0 & 0/50 & 0/50 & 74.8 & 98.0 & 66.0 & 1.03$\times$ \\
+\bottomrule
+\end{tabular}%
+}
+\end{table}
+
+Four substantive scientific conclusions follow from this independent external audit:
+\begin{enumerate}[leftmargin=1.5em,itemsep=2pt,topsep=2pt]
+  \item \textbf{External Replication of Our \texttt{emulate.so} Fidelity--Stealth Advantage:} On 50 completely unseen 518-word documents scored by three external frontier judges, quantized \texttt{v195b-nvfp4-ptq} beats commercial \texttt{Emulate} (\#6, 70.18) by \textbf{+7.62 base overall points} (38/50 paired wins, exact sign test $p=3.06\times 10^{-4}$) and \textbf{+15.42 writing quality points} (75.00 vs.\ 59.58; \textbf{48/50 paired wins}, $p=2.27\times 10^{-12}$), driven by decisive exact McNemar gains in \textbf{factual consistency} (49/50 = 98.0\% vs.\ 40/50 = 80.0\%, $p=3.91\times 10^{-3}$), \textbf{grammar \& syntax} (36/50 = 72.0\% vs.\ 15/50 = 30.0\%, $p=4.92\times 10^{-5}$), and \textbf{readability} (75.6 vs.\ 62.0). Simultaneously, \texttt{v195b-nvfp4-ptq} outperforms \texttt{Emulate} on \textbf{GPTZero~5.0b} (84.0\% vs.\ 64.0\%, McNemar $p=0.0129$), \textbf{Joint PG41+GZ5} (78.0\% vs.\ 60.0\%, $p=0.0352$), and \textbf{ZeroGPT} (68.0\% vs.\ 44.0\%, $p=7.54\times 10^{-3}$), while staying statistically tied on Pangram~4.1 (86.0\% vs.\ 92.0\%, $p=0.508$).
+  \item \textbf{Sole Open-Weights Model on the 24-Tool Quality--Bypass Pareto Frontier:} Across all 24 humanizers (23 closed paid SaaS products plus our open-weights $K=1$ release), only four tools are Pareto-optimal on $(\text{Bypass}, \text{Quality})$: \texttt{Phrasly Ultra} (98.68\% / 73.94), \texttt{v195b-nvfp4-ptq} (79.00\% / 75.00), and two non-bypassers (\texttt{DeftWriting} 15.80\% / 76.46; \texttt{Ink} 3.70\% / 79.82). Our model strictly Pareto-dominates \textbf{17 of 23 closed competitors} on both axes simultaneously, ranks \textbf{\#1 of 24 on readability} (75.6), \textbf{tied \#1 of 24 on factual consistency} (98.0\%), and \textbf{\#1 on overall writing quality among all 17 systems achieving $>20\%$ bypass}---beating \texttt{StealthGPT Super} (+14.42 quality, 45/50 wins, $p=4.21\times 10^{-9}$; +50.0~pp grammar, $p=2.24\times 10^{-5}$), \texttt{WriteHuman} (+12.50 quality, 40/49 wins, $p=9.26\times 10^{-6}$; +48.0~pp grammar, $p=8.43\times 10^{-6}$), and \texttt{Rephrasy} (+16.14 quality, 46/50 wins, $p=4.46\times 10^{-10}$; +64.0~pp grammar, $p=4.08\times 10^{-9}$) while edging \#1 \texttt{Phrasly Ultra} (75.00 vs.\ 73.94, $p=0.880$). Strikingly, on paired per-document Base Overall score, \texttt{v195b-nvfp4-ptq} wins \textbf{26/50} documents against \texttt{StealthGPT Super} (median diff $+0.60$, sign test $p=0.888$) and \textbf{28/50} against \texttt{WriteHuman} (median diff $+1.55$, $p=0.480$), while beating \texttt{Rephrasy} on \textbf{35/50} ($p=6.60\times 10^{-3}$).
+  \item \textbf{Zero-Shot Cross-Detector Transfer and the Unseen Originality.ai~5.0 Gap:} Although \texttt{v195b} was trained exclusively against Pangram~4.1 and GPTZero~5.0b, its single-pass outputs transfer zero-shot to \textbf{Copyleaks~v11.0} (50/50 = 100.0\%), \textbf{Winston~AI~5.3} (49/50 = 98.0\%, with 0/50 paraphrase detections), \textbf{WasItAIGenerated} (39/50 = 78.0\%), and \textbf{ZeroGPT} (34/50 = 68.0\%, ahead of \texttt{StealthGPT Super}'s 62.0\%). Conversely, \textbf{Originality.ai~5.0} (22/50 = 44.0\%; 16/50 pass all seven detectors) is the sole detector showing a statistically significant gap against \texttt{StealthGPT Super} (35/50 = 70.0\%, McNemar $p=4.43\times 10^{-3}$; all six other detectors $p \ge 0.180$) and drives the main deficit vs.\ \texttt{Phrasly Ultra} (50/50 = 100.0\%, $p=7.45\times 10^{-9}$). This exposes an actionable scientific boundary: optimizing exclusively on PG41+GZ5 generalizes cleanly across four unseen detectors, whereas Originality.ai~5.0 exploits partially orthogonal features that merit multi-detector defensive auditing in future work.
+  \item \textbf{Independent 10-Genre Replication Across Five Frontier Source LLMs:} Disaggregating the 50 passages by genre (Figure~\ref{fig:humanizereval}, Panel~D) independently confirms our internal domain-asymmetry finding (Section~\ref{sec:forensics}). Across all 20 \textbf{Academic \& Science} passages (\texttt{Research explainer}, \texttt{Science article}, \texttt{Technical explainer}, \texttt{Argumentative essay}), \texttt{v195b-nvfp4-ptq} clears \textbf{20/20 (100.0\%)} on \emph{five detectors simultaneously} (Pangram, GPTZero, Copyleaks, Winston, ZeroGPT), \textbf{16/20 (80.0\%)} on unseen Originality.ai~5.0, and \textbf{13/20 (65.0\%)} on all seven detectors (95.8\% weighted bypass; 78.8 quality; \texttt{Research explainer} hits 5/5 all-7 = 100.0\%). In contrast, across the 20 \textbf{Business \& Personal} passages (\texttt{Business case study}, \texttt{Workplace report}, \texttt{Reflective essay}, \texttt{Personal statement}), pass rates drop to 14/20 Pangram ($p=0.0202$), 12/20 GPTZero ($p=3.28\times 10^{-3}$), 10/20 PG+GZ ($p=4.36\times 10^{-4}$), 1/20 Originality~5.0 (two-sided Fisher $p=2.21\times 10^{-6}$), and 0/20 all-7 ($p=1.29\times 10^{-5}$), with \texttt{Personal statement} (42.8\% bypass) and \texttt{Workplace report} (59.6\%) accounting for the bulk of misses. Across source LLMs ($n=10$ each), performance stays stable on Claude Sonnet~5.5 (82.2\% bypass, 77.2 quality), Gemini~4 Argon (80.9\%, 77.8), GPT-6.1 Sol (80.1\%, 74.0), and DeepSeek~V4.1 Flash (79.8\%, 75.5), dipping modestly on Grok~4.7 (72.0\%, 70.5). Excluding the single benchmark-stopped 806-word export (\texttt{sample\_041}, scored unchanged by HumanizerEval) leaves all rankings and conclusions virtually identical ($n=49$: Base 77.53 vs.\ 77.80, Bypass 78.65\% vs.\ 79.00\%, Quality 74.90 vs.\ 75.00).
+\end{enumerate}
+
+\section{Mechanistic Alignment Pathologies and Controlled Remediations}
+\label{sec:pathologies}
+A central scientific output of running 195 controlled iterations is isolating four primary preference-optimization pathologies (Figure~\ref{fig:pathologies}), together with two early SFT/encoder failure modes documented in Table~\ref{tab:ablations} and two online-RL/EOS instabilities analyzed below.
+
+\begin{figure}[htbp]
+\centering
+\includegraphics[width=\textwidth,height=0.68\textheight,keepaspectratio]{figures/fig_3_alignment_pathologies.pdf}
+\caption{Four primary mechanistically isolated alignment pathologies and controlled fixes. \textbf{Panel~A:} Weak KL anchoring (\texttt{v156a}) triggers DPO likelihood displacement into archival \texttt{[sic]} brackets on 57/112 documents despite 0/1,207 brackets in chosen data; \texttt{v157a} (\texttt{br\_ul} + Sum-LP + $d_l$ guard) eliminates brackets to 0/112 ($p=1.4\times 10^{-17}$) and restores 96.4--98.2\% \texttt{EvMech}. \textbf{Panel~B:} Local-proxy Goodharting (\texttt{v101}, \texttt{v119b}) vs.\ live APIs and +24.3~pp CGG GZ5 jump from enforcing $\mathrm{rejected\_GZ\_human}=0$ (\texttt{v106a}$\to$\texttt{v107a}). \textbf{Panel~C:} Decoding-entropy sweep on frozen 70B weights (\texttt{v146a}). \textbf{Panel~D:} Single-preset (\texttt{mp030}) stacked-DPO collapse at Depth~9--10 (\texttt{v163b}, \texttt{v165a}: 53.3\% \texttt{EvFact}, 76.7\% GZ5) vs.\ pure-SFT reset (\texttt{v166-sft}), Depth~1 (\texttt{v166b}: 90.0\% \texttt{EvFact}, 100\% \texttt{EvMech}, 80.0\% GZ5), and Constrained-Gold GRPO (\texttt{v195b}).}
+\label{fig:pathologies}
+\end{figure}
+
+\begin{table}[htbp]
+\centering
+\caption{Controlled ablation ledger isolating four primary alignment pathologies and two early SFT/encoder failure modes across 195 training runs and their exact quantitative remediations.}
+\label{tab:ablations}
+\scriptsize
+\setlength{\tabcolsep}{4pt}
+\begin{tabularx}{\textwidth}{@{}l l >{\raggedright\arraybackslash}p{3.4cm} l >{\raggedright\arraybackslash}X@{}}
+\toprule
+\textbf{Pathology} & \textbf{Failure Run} & \textbf{Measured Failure} & \textbf{Fix Run} & \textbf{Mechanistic Root Cause \& Remediation Result} \\
+\midrule
+Lazy copy-through & \texttt{v4-sft} & 4-gram Jaccard 0.756; 0--3.6\% det & \texttt{v5-sft} & Filtering SFT pairs to 4-gram Jaccard $\le 0.16$ cut overlap to 0.08 and unlocked paraphrasing. \\
+Encoder-vs-LLM chasm & \texttt{v7-grandslam} & 86.7\% unseen6 vs 6.7\% 7B & \texttt{v14}--\texttt{v58} & 350M encoders fail to proxy 7B+ causal-LLM detectors (Pangram/Prism class). \\
+Local proxy Goodharting & \texttt{v101} / \texttt{v119b} & 95.5--97.3\% VF/Desk/Vang vs 39.4\% CGG GZ; 90.9\% VF vs 20.8\% PG41 & \texttt{v120}--\texttt{v160a} & Local proxies rewarded wall-of-text (\texttt{paras=1} in 30/33) and 4.7 parens/doc, triggering PG41 \texttt{hs}=0.40. \\
+Gradient cancellation & \texttt{v106a} & CGG GZ dropped 84.8\%$\to$51.5\% & \texttt{v107a} & 90.1\% (155/172) of sloppy \texttt{REJECTED} texts passed GZ5; enforcing $\mathrm{rej\_GZ}=0$ jumped CGG +24.3~pp (75.8\%). \\
+Likelihood displacement & \texttt{v156a} & 57/112 spurious brackets (0/1,207 in chosen); 69.7\% EvMech & \texttt{v157a/b} & $|d_l|=0.409$ + $100\times$ mean-LP surgical dilution; $d_l$ guard + Sum-LP + \texttt{br\_ul} cut brackets 57$\to$0 ($p=1.4\text{e-}17$), EvMech 96.4--98.2\%. \\
+DPO depth saturation & \texttt{v163b} / \texttt{v165a} & Morse/CJK loops; \texttt{stu30} EvFact 53.3\% at Depth~10 & \texttt{v166}$\to$\texttt{v195b} & Pure-SFT reset (Depth~10$\to$0) restored 100\% \texttt{stu30} EvMech; Depth~1 \texttt{v166b} hit 90\% EvFact; GRPO \texttt{v195b} hit 86.7\% Live Joint. \\
+\bottomrule
+\end{tabularx}
+\end{table}
+
+\textbf{DPO Likelihood Displacement and Surgical Gradient Dilution (\texttt{v152b $\to$ v157b}).} Perhaps our cleanest mechanistic discovery occurred between \texttt{v154} and \texttt{v157}. Across Rounds~2--4 of KL-DPO on 122.6B \texttt{Mistral-Large}, spurious editorial brackets---especially \texttt{[sic]}, \texttt{[typo in original]}, and nested copy-editor glosses (Table~\ref{tab:casestudies})---exploded from 5/112 documents (\texttt{v152b}) to 31/112 (\texttt{v154a}) and 36/112 (\texttt{v155a}). Our initial hypothesis blamed 2.9--4.1\% bracket contamination in chosen targets. To falsify this hypothesis, \texttt{v156a} restarted from clean \texttt{v152b} with \textbf{0/1,207 (0.0\%) chosen brackets} plus 55 anti-\texttt{[sic]} negatives---yet spurious brackets \emph{worsened} to \textbf{57/112 (50.9\%)} of documents (19 with explicit \texttt{[sic]} tags; \texttt{EvMech} crashing to 69.7\%). Crucially, the 55 bracket-free \texttt{v156a} outputs already passed \texttt{DualDet} at 87.3\% GZ5 and 90.9\% PG41, proving brackets were not required for stealth. Forensic inspection revealed the exact mathematical mechanism predicted by Razin et al.\ [21]: weak regularization ($\lambda_{\mathrm{KL}}=0.14$, $\gamma_l=0.5$, $\lambda_{\mathrm{sft}}=0.05$) let rejected log-likelihood drop to $|d_l|=0.409$ ($3.4\times |d_w|$), displacing probability mass onto archival bracket tokens in the base distribution, while mean-LP normalization diluted 1--3 token surgical anti-bracket pairs by $3/350 = 0.0086\times$. Applying Eqs.~\eqref{eq:pref}--\eqref{eq:brul} in \texttt{v157a/b} bounded $|d_l|\le 0.211$, drove $\mathcal{L}_{\mathrm{br}}$ from $1.0637\to 0.0002$, eliminated spurious brackets from 57/112 to \textbf{0/112} (exact McNemar $p=1.39\times 10^{-17}$; 0/672 across all six \texttt{v157} evaluations), lifted \texttt{EvMech} to 96.4--98.2\%, and maintained 0/112 brackets through \texttt{v160a}, \texttt{v162a}, \texttt{v191s1}, and \texttt{v195b}.
+
+\textbf{Two-Sided Online GRPO Collapse and EOS Spike.} Two further failure modes merit explicit documentation for practitioners. First, unconstrained online GRPO on sparse binary detector rewards (\texttt{v116}--\texttt{v131}) suffers a provable two-sided instability: when 70\% of steps yield 0/6 detector passes (\texttt{v116}) or when zero-drop penalties place faithful AI copies above sloppy human passes (\texttt{v131}), GRPO collapses straight back to literal AI copying (\texttt{ema\_gz} $\to$ 9--11\%); conversely, when strict lexicographic rewards place sloppy human passes above faithful AI copies (\texttt{v125a}, \texttt{v130a}), GRPO learns to delete names and headers (12/12 headers dropped). Skipping 0-gold groups and enforcing exact length-parity contrast groups (\texttt{v195b}) eliminates both collapse modes. Second, applying an unscaled EOS bonus ($w_{\mathrm{eos}}=0.25$) alongside mean-normalized body SFT ($w_{\mathrm{sft}}=0.35$) on 70B (\texttt{v144b}) gave the single \texttt{<|end\_of\_text|>} token a $250\times$ per-token gradient spike, causing clean premature termination after paragraph~2 (mean length ratio $0.735\times$, \texttt{EvFact} collapsing to 24\%). Replacing the EOS bonus with a KL-anchored EOS tether ($\lambda_{\mathrm{eos}}(\ell_\theta^{\mathrm{eos}}-\ell_{\mathrm{ref}}^{\mathrm{eos}})^2$, Eq.~\eqref{eq:reg}) restored full-document completion (+49~pp \texttt{EvFact} in \texttt{v145b}) and 30/30 clean endings on \texttt{prose\_public} (\texttt{v152a}).
+
+\section{Objective Error-Mode Anatomy, the Short-Passage Trap, and Forensic Case Studies}
+\label{sec:error_anatomy}
+Aggregate pass rates obscure \emph{how} models fail. Figure~\ref{fig:error_anatomy} and Table~\ref{tab:errortax} decompose every audited failure mode across scales and training regimes, alongside cross-suite length degradation.
+
+\begin{figure}[htbp]
+\centering
+\includegraphics[width=\textwidth,height=0.68\textheight,keepaspectratio]{figures/fig_4_error_anatomy.pdf}
+\caption{Objective failure-mode anatomy and the Short-Passage Benchmark Trap. \textbf{Panel~A:} Decomposing quote-verified \texttt{EvFact} failures, unsupported inventions (\texttt{ev\_inv}), and \texttt{EvMech} failures reveals an $11.0\times$ matched hallucination reduction on Matched-27 from commercial \texttt{emulate.so} (40.7\%, 11/27) down to 3.7\% (1/27) on 122.6B \texttt{v160a}/\texttt{v195b} (0/27 on \texttt{v191s1}), and a $3.3\times$ reduction on \texttt{All-112} from 3B-active MoEs (\texttt{v193c ck130} 26.1\%, \texttt{v189c} 22.5\%) down to 8.0\% (9/112) on \texttt{v191s1} and \texttt{v195b}, with length-drift failures reaching 0/112. \textbf{Panel~B:} Short 144.5-word public prose suites (\texttt{prose\_public}) mask catastrophic failure on longer drafts: \texttt{cadence-9b} drops from 86.7--90.0\% on \texttt{prose\_public} to 22.2--24.0\% on \texttt{work\_humanizer} ($-66$~pp; 25--27 GZ5-eligible items) and 3.0\% (1/33) on 303-word \texttt{frontier\_cgg\_30}, whereas all five 122.6B checkpoints clear 30/30 (100.0\%) \texttt{prose\_public} while holding 60.6--72.7\% on \texttt{frontier\_cgg\_30} (95.8\% across the 8 non-shortcut prose genres).}
+\label{fig:error_anatomy}
+\end{figure}
+
+\begin{table}[htbp]
+\centering
+\caption{Objective error-mode decomposition across \texttt{All-112} ($n=112$) and Matched-27 (\texttt{emulate.so}, $n=27$), plus cross-suite live GPTZero~5.0b pass rates exposing the Short-Passage Benchmark Trap (Panel~B). Programmatic failure counts report verbatim regex checks (\texttt{spurious\_br}, \texttt{g\_num} numeric mismatches, \texttt{dropEnt} dropped proper entities, \texttt{len\_drift} excessive expansion/shrinkage, \texttt{g\_neg} negation flips, \texttt{ph/URL} placeholder or URL loss; note that \texttt{certified\_112\_summary.json}'s raw ASCII terminal-punctuation regex flags 6--7 valid email sign-offs/closing curly quotes lacking \texttt{[.!?]}, whereas mid-sentence truncations are 0/112). In Panel~B, \texttt{cadence-9b} had 3 ($t=1.0$) and 1 ($t=0.9$) short business items marked GZ5-ineligible, giving denominators $n=25/27$ on \texttt{work\_humanizer} and $n=109/111$ on \texttt{All-112}.}
+\label{tab:errortax}
+\scriptsize
+\setlength{\tabcolsep}{3.9pt}
+\resizebox{\textwidth}{!}{%
+\begin{tabular}{@{}l c c c c c c c c c c@{}}
+\toprule
+\multicolumn{11}{@{}l}{\textbf{Panel A: Objective Error-Mode Decomposition (Lower Is Better; Audited Denominator $n_{\mathrm{ev}}$)}} \\
+\textbf{Model / Stage} & \textbf{$n_{\mathrm{ev}}$} & \textbf{EvFact Fail} & \textbf{Invented} & \textbf{EvMech Fail} & \textbf{Spur.\ Br.} & \textbf{\texttt{[sic]}} & \textbf{\texttt{g\_num}} & \textbf{\texttt{dropEnt}} & \textbf{\texttt{len\_drift}} & \textbf{\texttt{g\_neg} / \texttt{ph}} \\
+\midrule
+\texttt{emulate.so} (M27) & 27 & 55.6\% (15) & \textbf{40.7\%} (11) & 63.0\% (17) & --- & --- & --- & --- & --- & --- \\
+\texttt{v156a} (DPO disp.) & 109 & 22.9\% (25) & 16.5\% (18) & 30.3\% (33) & \textbf{57} & \textbf{19} & 40 & 15 & 6 & 3 / 3 \\
+\texttt{v157a} (Surg.\ DPO) & 112 & 20.5\% (23) & 10.7\% (12) & \textbf{3.6\%} (4) & \textbf{0} & \textbf{0} & 28 & 11 & 4 & 1 / 3 \\
+\texttt{v189c} (3B MoE) & 111 & 39.6\% (44) & 22.5\% (25) & 8.1\% (9) & 1 & 0 & 37 & 17 & 2 & 4 / 3 \\
+\texttt{v193c} (\texttt{ck130} \texttt{<think>}) & 111 & 39.6\% (44) & 26.1\% (29) & 9.0\% (10) & 1 & 0 & 36 & 16 & 9 & 2 / 5 \\
+\texttt{v160a} (123B DPO) & 112 & 16.1\% (18) & 10.7\% (12) & 10.7\% (12) & 0 & 0 & 34 & 13 & 8 & 3 / 3 \\
+\texttt{v162a} (123B PG80) & 111 & 27.0\% (30) & 16.2\% (18) & 8.1\% (9) & 0 & 0 & 29 & 12 & 7 & 3 / 3 \\
+\texttt{v191s1} (123B Soup) & 112 & 14.3\% (16) & \textbf{8.0\%} (9) & 5.4\% (6) & 0 & 0 & 23 & 16 & 3 & 3 / 4 \\
+\textbf{\texttt{v195b} (123B GRPO)} & \textbf{112} & \textbf{12.5\%} (14) & \textbf{8.0\%} (9) & 7.1\% (8) & \textbf{0} & \textbf{0} & \textbf{21} & \textbf{12} & \textbf{0} & \textbf{2} / 4 \\
+\texttt{v195b} (NVFP4-PTQ) & --- & --- & --- & --- & \textbf{0} & \textbf{0} & 24 & 16 & 1 & 3 / 4 \\
+\midrule
+\multicolumn{11}{@{}l}{\textbf{Panel B: Short-Passage vs.\ Long Multi-Provider Live GPTZero~5.0b Pass Rate (Short-Benchmark Trap)}} \\
+\textbf{Model} & \textbf{Params} & \multicolumn{2}{c}{\textbf{\texttt{prose\_public} (med 144.5w)}} & \multicolumn{2}{c}{\textbf{\texttt{work\_hum} (business)}} & \multicolumn{2}{c}{\textbf{\texttt{frontier\_cgg\_30} (303w)}} & \multicolumn{2}{c}{\textbf{Cliff (Prose$\to$CGG)}} & \textbf{All-112 GZ5} \\
+\midrule
+\texttt{cadence-9b} ($t=1.0$) & 9.0B & \multicolumn{2}{c}{27/30 (90.0\%)} & \multicolumn{2}{c}{6/25 (24.0\%)} & \multicolumn{2}{c}{\textbf{1/33 (3.0\%)}} & \multicolumn{2}{c}{\textbf{$-$87.0~pp}} & 34.9\% (38/109) \\
+\texttt{cadence-9b} ($t=0.9$) & 9.0B & \multicolumn{2}{c}{26/30 (86.7\%)} & \multicolumn{2}{c}{6/27 (22.2\%)} & \multicolumn{2}{c}{\textbf{1/33 (3.0\%)}} & \multicolumn{2}{c}{\textbf{$-$83.6~pp}} & 33.3\% (37/111) \\
+\texttt{v160a} (DPO) & 122.6B & \multicolumn{2}{c}{\textbf{30/30 (100.0\%)} {\tiny(PG 30/30)}} & \multicolumn{2}{c}{23/28 (82.1\%)} & \multicolumn{2}{c}{\textbf{24/33 (72.7\%)}} & \multicolumn{2}{c}{$-$27.3~pp} & \textbf{83.0\%} (93/112) \\
+\texttt{v162a} (PG80) & 122.6B & \multicolumn{2}{c}{\textbf{30/30 (100.0\%)} {\tiny(PG 30/30)}} & \multicolumn{2}{c}{22/28 (78.6\%)} & \multicolumn{2}{c}{23/33 (69.7\%)} & \multicolumn{2}{c}{$-$30.3~pp} & 81.3\% (91/112) \\
+\texttt{v191s1} (Soup) & 122.6B & \multicolumn{2}{c}{\textbf{30/30 (100.0\%)}} & \multicolumn{2}{c}{23/28 (82.1\%)} & \multicolumn{2}{c}{20/33 (60.6\%)} & \multicolumn{2}{c}{$-$39.4~pp} & 79.5\% (89/112) \\
+\texttt{v195b} (GRPO BF16) & 122.6B & \multicolumn{2}{c}{\textbf{30/30 (100.0\%)}} & \multicolumn{2}{c}{21/28 (75.0\%)} & \multicolumn{2}{c}{22/33 (66.7\%)} & \multicolumn{2}{c}{$-$33.3~pp} & 79.5\% (89/112) \\
+\texttt{v195b} (NVFP4-PTQ) & 122.6B & \multicolumn{2}{c}{\textbf{30/30 (100.0\%)}} & \multicolumn{2}{c}{23/28 (82.1\%)} & \multicolumn{2}{c}{20/33 (60.6\%)} & \multicolumn{2}{c}{$-$39.4~pp} & 80.4\% (90/112) \\
+\bottomrule
+\end{tabular}%
+}
+\end{table}
+
+Three structural insights emerge from Table~\ref{tab:errortax}. First, \textbf{hallucination suppression tracks active-parameter density and on-policy zero-drop filtering}: on the exact Matched-27 items, \texttt{emulate.so} invents unsupported claims on 40.7\% (11/27) of documents, whereas 122.6B \texttt{v160a} (\texttt{mp030}) and \texttt{v195b} cut Matched-27 inventions $11.0\times$ to \textbf{3.7\% (1/27)} and \texttt{v191s1} eliminates them completely (\textbf{0/27}). Across the full 5-suite \texttt{All-112} benchmark, 3B-active MoEs invent facts on 22.5\% (\texttt{v189c}) to 26.1\% (\texttt{v193c} \texttt{ck130} \texttt{<think>}), 122.6B KL-DPO (\texttt{v160a}) cuts inventions to 10.7\% (12/112), and zero-drop Constrained-Gold GRPO (\texttt{v195b}) and clean-basin souping (\texttt{v191s1}) push inventions down to \textbf{8.0\% (9/112)}---a $3.3\times$ reduction vs.\ 3B \texttt{<think>} MoEs on the exact same suite---while shrinking programmatic numeric mismatches (\texttt{g\_num}) from 40 (\texttt{v156a}) and 34 (\texttt{v160a}) down to 21 (\texttt{v195b}) and eliminating length-drift failures from 8 (\texttt{v160a}) to \textbf{0/112} (\texttt{v195b}). Second, \textbf{short-passage benchmarks severely overstate small-model viability}: on 144.5-word \texttt{prose\_public}, 9B \texttt{cadence-9b} posts an apparently competitive 86.7--90.0\% live GZ5 pass rate (and public 27B prose checkpoints similarly target short 150-word suites), yet loses 66~pp on business communications (22.2--24.0\%) and collapses to \textbf{1/33 (3.0\%)} on 303-word multi-provider \texttt{frontier\_cgg\_30}. Because causal-LLM detectors accumulate log-likelihood evidence linearly with document length, short 150-word benchmarks cannot distinguish genuine stylistic naturalness from short-window noise. By contrast, all five 122.6B checkpoints achieve a perfect 30/30 (100.0\%) on \texttt{prose\_public} (with \texttt{v160a}/\texttt{v162a} also clearing 30/30 live Pangram~4.1) while sustaining 60.6--72.7\% on \texttt{frontier\_cgg\_30} (and 95.8\% across non-shortcut prose genres, Section~\ref{sec:forensics}).
+
+Table~\ref{tab:casestudies} grounds these statistics in five verbatim, sanitized forensic case studies drawn directly from our frozen synthetic and public evaluation suites.
+
+\begin{table}[htbp]
+\centering
+\caption{Verbatim forensic case-study ledger drawn directly from frozen synthetic/public evaluation suites (\texttt{work\_humanizer} and \texttt{frontier\_cgg\_30}). Every quote is reproduced character-for-character from archived evaluation JSONL files, illustrating \texttt{emulate.so} hallucination/mechanics failures vs.\ \texttt{v160a} preservation (Cases 1--3) and DPO likelihood-displacement \texttt{[sic]} spillover in \texttt{v156a} vs.\ total cure in \texttt{v157a} (Cases 4--5).}
+\label{tab:casestudies}
+\scriptsize
+\setlength{\tabcolsep}{4pt}
+\begin{tabularx}{\textwidth}{@{}l >{\raggedright\arraybackslash}p{4.8cm} >{\raggedright\arraybackslash}X@{}}
+\toprule
+\textbf{Benchmark ID} & \textbf{Failure Mode (\texttt{emulate.so} / \texttt{v156a})} & \textbf{Cured Output (\texttt{v160a} / \texttt{v157a})} \\
+\midrule
+\texttt{wh-holdout5-02} & \textbf{\texttt{emulate.so}:} Emits doubled greeting (\texttt{"Hi Priya, Hi there!"}), invents \texttt{"our sustainable, high quality and beautiful inserts"}, writes \texttt{"made from mushroom (Mycelium)."} ending a question with a period, and alters \texttt{5,000} to \texttt{5000}. & \textbf{\texttt{v160a}:} Retains \texttt{Subject: Mycelium inserts for Hearth \& Wick}, \texttt{Priya}, \texttt{5,000 inserts per month}, \texttt{samples at no charge}, and preserves the legitimate \texttt{[Your name]} bracket verbatim under Eq.~\eqref{eq:brul}. \\
+\midrule
+\texttt{wh-main-16} & \textbf{\texttt{emulate.so}:} Deletes concrete source imagery (\texttt{"straightening the lab stools, checking the taps, wiping down a bench that was already clean"}) and invents clich\'es (\texttt{"whether with a bang or with a whimper"}, \texttt{"now I was finally leaving"}). & \textbf{\texttt{v160a}:} Preserves \texttt{Lakeview High}, \texttt{31 years of teaching chemistry}, and all three concrete actions (\texttt{"straightening lab stools, giving the taps one last check, wiping off an already clean lab bench"}) with zero inventions. \\
+\midrule
+\texttt{wh-holdout5-07} & \textbf{\texttt{emulate.so}:} Drops sentence-ending period (\texttt{"aren't for everyone An average funeral"}), splits \texttt{"pre paid"} unhyphenated four times, and invents \texttt{"so by rights a pre paid funeral plan should cover all of this"}. & \textbf{\texttt{v160a}:} Preserves \texttt{Norfolk}, \texttt{\pounds 4,200}, and exact nuance (\texttt{"it won't suit everyone... it may not include everything (for example, flowers, food and drink, a venue etc)"}). \\
+\midrule
+\texttt{cgg-acad-01} (Claude) & \textbf{\texttt{v156a} (12 spurious brackets):} Injects \texttt{[times the resistance]}, \texttt{[insulation of the]}, \texttt{[e.g., Xiangjiaba to Shanghai, about 2000 km, 7\% loss]}, \texttt{[insulated gate bipolar transistor]}, and three \texttt{[sic]} tags despite 0/1,207 chosen brackets. & \textbf{\texttt{v157a} (0 brackets):} Completely eliminates all 12 editorial brackets and \texttt{[sic]} insertions while maintaining full HVDC technical accuracy and commercial stealth. \\
+\midrule
+\texttt{cgg-opin-03} (Gemini) & \textbf{\texttt{v156a} (9 spurious brackets):} Injects nested hallucinatory copy-editor notes: \texttt{[sic]}, \texttt{[this is a typo in the original, "ticketing" is intended]}, \texttt{[sic [should be "Internet"]}, and \texttt{[this hyphen is missing in the original]}. & \textbf{\texttt{v157a} (0 brackets):} Emits clean, fluent opinion prose with 0 spurious brackets, confirming Eq.~\eqref{eq:brul} + asymmetric $d_l$ guarding cures displacement completely. \\
+\bottomrule
+\end{tabularx}
+\end{table}
+
+\section{Commercial Detector Forensics: Bimodality, Shortcuts, and 11-Genre Asymmetry}
+\label{sec:forensics}
+Why did unguided RL rollouts across seven consecutive runs (\texttt{v125}--\texttt{v128}) drop 100\% of \texttt{MEMO} headers and specific proper names (\texttt{Meridian Circuits}, \texttt{Kestrel Electronics}, \texttt{Willow Street}) even under explicit entity-preservation rewards, and why did live-detector GRPO stall on 70\% of batches? Combining large-scale telemetry across 105,959 live commercial API evaluations, controlled $N=1$ minimal-pair interventions, and a complete 11-genre \texttt{frontier\_cgg\_30} transfer audit exposes two foundational properties of commercial detectors (Figure~\ref{fig:shortcuts} and Table~\ref{tab:cgg11}).
+
+\begin{figure}[htbp]
+\centering
+\includegraphics[width=\textwidth,height=0.68\textheight,keepaspectratio]{figures/fig_5_detector_shortcuts.pdf}
+\caption{Commercial detector forensics across 105,959 live API calls, $N=1$ causal probes, and all 11 \texttt{frontier\_cgg\_30} genres. \textbf{Panel~A:} Extreme U-shaped bimodality in live GPTZero~5.0b ($n=104{,}615$; 89.0\% in extreme tails, only 11.0\% in $[0.05,0.95]$) and Pangram~4.1 ($n=1{,}344$; 94.3\% tails, 5.7\% middle). \textbf{Panel~B:} $N=1$ minimal-pair causal perturbations ($p_{\mathrm{human}}$: post-2021 dates 94.4\%$\to$0.0\% and 5-line \texttt{MEMO} header 93.0\%$\to$0.0\% in GPTZero~5.0b while Pangram~4.1 stays 100.0\% invariant) alongside archived observational pass rates ($n=226, 238$) and OOD paragraph stitching ($n=13$). \textbf{Panel~C:} 11-genre \texttt{frontier\_cgg\_30} audit of \texttt{v160a} showing 8/9 GPTZero misses concentrating in \texttt{journalism}, \texttt{work\_doc}, and \texttt{work\_email} (11.1\% vs.\ 95.8\% across the 8 prose genres, Fisher $p=5.6\times 10^{-6}$). \textbf{Panel~D:} Pure single-checkpoint suite and Claude/OpenAI/Gemini transfer breakdown.}
+\label{fig:shortcuts}
+\end{figure}
+
+\subsection{Extreme Score Bimodality Across 105,959 Live Commercial Evaluations}
+Auditing the empirical score distributions of all $105{,}959$ valid eligible API evaluations in our SHA-256 cache (excluding 134 valid-but-ineligible GPTZero calls from the 106,093 valid cache entries; Figure~\ref{fig:shortcuts}, Panel~A) reveals extreme U-shaped saturation on both commercial platforms. Across $n=104{,}615$ valid eligible GPTZero~5.0b evaluations, \textbf{31.11\%} (32,545) collapse below $p_{\mathrm{human}} < 0.05$ (virtually all at exact $0.000$), \textbf{57.85\%} (60,517) saturate above $0.95$ (51.32\% above $0.99$; 22.10\% at exact $1.000$), and only \textbf{11.04\%} fall anywhere inside the intermediate $[0.05, 0.95]$ band (\textbf{88.96\%} in the extreme tails; 82.43\% outside $[0.01, 0.99]$). Disaggregating by GPTZero model snapshot exposes an important API post-processing artifact behind the left tail: across the primary \texttt{2026-11-04-base} snapshot ($n=103{,}814$), GPTZero floors \textbf{95.1\% (31,824/33,476)} of \texttt{ai}-classified documents plus 542 \texttt{mixed} documents ($32{,}366$ total) to exact $p_{\mathrm{human}} = 0.0$ and emits \textbf{zero} values anywhere in $(0,\, 0.3309)$ (minimum positive $0.3310$), whereas the smaller \texttt{2026-11-25-multilingual} snapshot ($n=359$) emits smooth sub-$0.05$ probabilities down to $0.0025$. Live Pangram~4.1 ($n=1{,}344$ valid evaluations) is even sharper: \textbf{11.90\%} fall below $0.05$, \textbf{82.37\%} exceed $0.95$ (82.29\% above $0.99$; 81.40\% at exact $1.000$), and just \textbf{5.73\%} occupy $[0.05, 0.95]$ (\textbf{94.27\%} in the extreme tails). Independent audit of all 1,200 rewrites in \texttt{HumanizerEval} [43] replicates this step-function geometry across five of seven commercial detectors---Copyleaks (94.75\% outside $[0.05,0.95]$), Pangram~4.1 (88.00\%), GPTZero~5.0b (82.17\%), Winston~AI~5.3 (80.00\%), and ZeroGPT (73.67\%)---whereas Originality.ai~5.0 (31.25\%) and WasItAIGenerated (19.00\%) retain more graded interior probabilities. This sharp step-function geometry---compounded by GPTZero's post-processing zero-floor---explains a critical empirical puzzle from Section~\ref{sec:pathologies}: optimizing directly against live commercial probabilities supplies virtually zero smooth shaping gradient between mediocre and near-passing rewrites, trapping naive online GRPO in zero-reward batches and necessitating continuous-logit distillation (\texttt{DualDet-v3}) plus gold-filtered contrastive groups.
+
+\subsection{Causal \texorpdfstring{$N=1$}{N=1} Shortcut Probes and 11-Genre \texorpdfstring{\texttt{frontier\_cgg\_30}}{frontier\_cgg\_30} Proof}
+To establish shortcut causality directly, we performed controlled $N=1$ minimal-pair text interventions on verified rewrites and corroborated them against $n=22{,}210$ archived live GPTZero calls (Figure~\ref{fig:shortcuts}, Panel~B). Taking a verified rewritten journalism draft from \texttt{v129a} and changing \emph{only} its calendar years from \texttt{2018/2019} to \texttt{2021/2022} flipped live GPTZero~5.0b $p_{\mathrm{human}}$ from \textbf{0.944 Human} to \textbf{0.000 AI} (and identically 0.000 AI for \texttt{2024/2025}). Likewise, taking a 0.93-Human work-memo body and restoring its 5-line \texttt{MEMO/To/From/Date/Re} header together with LLM-clich\'e fictional names (\texttt{Meridian Circuits}, \texttt{Kestrel Electronics}) collapsed GPTZero~5.0b $p_{\mathrm{human}}$ from \textbf{0.930 Human} to \textbf{0.000 AI}, whereas preserving non-clich\'e character names (\texttt{Oliver}, \texttt{Winston}, \texttt{Luna}: 0.9987 Human) and quoted dialogue (0.9998 Human) had zero adverse effect. Observational mining across 22,210 archived live GPTZero calls corroborated these probes at scale: documents containing \texttt{Subject:} lines passed at 34.5\% (78/226), \texttt{2022}--\texttt{2026} dates at 12.6\% (30/238), \texttt{MEMO} headers at 6.5\% (2/31), and \texttt{Meridian+Kestrel} at 0.0\% (0/34). Strikingly, \textbf{live Pangram~4.1 was 100.0\% invariant} to both the \texttt{2021/2022} date swap and the full 5-line \texttt{MEMO} + \texttt{Meridian/Kestrel} header (\texttt{fraction\_human}=1.000, \texttt{humanizer\_score}=0.000). Conversely, paragraph-by-paragraph stitching with out-of-distribution \texttt{MUST KEEP:} checklists ($n=13$) failed \emph{both} detectors (0/13 GPTZero; 2/13 Pangram with \texttt{humanizer\_score}=0.86--1.00), confirming that window-level commercial detectors penalize inter-paragraph stylistic discontinuities.
+
+\begin{table}[htbp]
+\centering
+\caption{Complete 11-genre decomposition of \texttt{frontier\_cgg\_30} ($n=33$; 3 drafts per genre: 1 Claude, 1 OpenAI, 1 Gemini). Across all four 122.6B checkpoints, live GPTZero~5.0b misses concentrate overwhelmingly in the three shortcut-affected genres marked with $\star$ (\texttt{journalism}, \texttt{work\_doc}, \texttt{work\_email}), yielding highly significant two-sided Fisher's exact tests between the 8 prose genres ($n=24$) and 3 shortcut genres ($n=9$). Meanwhile, \texttt{v191s1} and \texttt{v195b} preserve 77.8--88.9\% factual accuracy even on the shortcut genres, refusing to delete headers or post-2021 dates to game GPTZero.}
+\label{tab:cgg11}
+\scriptsize
+\setlength{\tabcolsep}{4.0pt}
+\resizebox{\textwidth}{!}{%
+\begin{tabular}{@{}l c c c c | c c | c c | c@{}}
+\toprule
+ & \multicolumn{4}{c|}{\textbf{\texttt{v160a} (KL-DPO Champ)}} & \multicolumn{2}{c|}{\textbf{\texttt{v191s1} (Soup)}} & \multicolumn{2}{c|}{\textbf{\texttt{v195b} (GRPO BF16)}} & \textbf{\texttt{v195b} (NVFP4)} \\
+\textbf{CGG Genre ($n=3$ each)} & \textbf{Live GZ5} & \textbf{Live PG41} & \textbf{EvFact} & \textbf{All-4} & \textbf{Live GZ5} & \textbf{EvFact} & \textbf{Live GZ5} & \textbf{EvFact} & \textbf{Live GZ5} \\
+\midrule
+\texttt{academic\_essay} & 3/3 & 3/3 & 3/3 & 3/3 & 2/3 & 3/3 & 3/3 & 3/3 & 2/3 \\
+\texttt{blog\_post} & 3/3 & 3/3 & 3/3 & 3/3 & 3/3 & 3/3 & 3/3 & 3/3 & 3/3 \\
+\texttt{howto\_guide} & 3/3 & 2/3 & 3/3 & 2/3 & 3/3 & 3/3 & 3/3 & 3/3 & 3/3 \\
+\texttt{linkedin\_newsletter} & 3/3 & 3/3 & 2/3 & 2/3 & 2/3 & 2/3 & 2/3 & 3/3 & 3/3 \\
+\texttt{opinion\_essay} & 3/3 & 3/3 & 3/3 & 3/3 & 2/3 & 2/3 & 3/3 & 2/3 & 3/3 \\
+\texttt{personal\_essay} & 3/3 & 3/3 & 1/3 & 1/3 & 2/3 & 0/3 & 2/3 & 3/3 & 2/3 \\
+\texttt{product\_review\_explainer} & 3/3 & 3/3 & 3/3 & 3/3 & 2/3 & 3/3 & 3/3 & 3/3 & 3/3 \\
+\texttt{fiction} & 2/3 & 3/3 & 1/3 & 1/3 & 1/3 & 2/3 & 2/3 & 1/3 & 1/3 \\
+\midrule
+\textbf{Prose-8 Subtotal ($n=24$)} & \textbf{23/24 (95.8\%)} & \textbf{23/24 (95.8\%)} & 19/24 (79.2\%) & 18/24 (75.0\%) & 18/24 (75.0\%) & 18/24 (75.0\%) & \textbf{21/24 (87.5\%)} & \textbf{21/24 (87.5\%)} & 20/24 (83.3\%) \\
+\midrule
+\texttt{journalism} $\star$ & 1/3 & 3/3 & 0/3 & 0/3 & 1/3 & 2/3 & 1/3 & 1/3 & 0/3 \\
+\texttt{work\_doc} $\star$ & 0/3 & 1/3 & 2/3 & 0/3 & 0/3 & 3/3 & 0/3 & 3/3 & 0/3 \\
+\texttt{work\_email} $\star$ & 0/3 & 1/3 & 2/3 & 0/3 & 1/3 & 3/3 & 0/3 & 3/3 & 0/3 \\
+\midrule
+\textbf{Shortcut-3 Subtotal ($n=9$)} & \textbf{1/9 (11.1\%)} & \textbf{5/9 (55.6\%)} & 4/9 (44.4\%) & 0/9 (0.0\%) & 2/9 (22.2\%) & \textbf{8/9 (88.9\%)} & 1/9 (11.1\%) & \textbf{7/9 (77.8\%)} & 0/9 (0.0\%) \\
+\textbf{Fisher $p$ (Prose-8 vs.\ Short-3)} & \textbf{$5.63\times 10^{-6}$} & $0.0133$ & --- & --- & $0.0135$ & --- & \textbf{$9.55\times 10^{-5}$} & --- & \textbf{$1.85\times 10^{-5}$} \\
+\bottomrule
+\end{tabular}%
+}
+\end{table}
+
+Table~\ref{tab:cgg11} and Figure~\ref{fig:shortcuts} (Panel~C) provide decisive corpus-level confirmation of the shortcut hypothesis across all 11 genres of \texttt{frontier\_cgg\_30}. On the 8 non-shortcut prose genres ($n=24$), \texttt{v160a} achieves \textbf{23/24 (95.8\%)} on live GPTZero~5.0b (3/3 on seven of eight genres) and \textbf{23/24 (95.8\%)} on live Pangram~4.1 (22/24 = 91.7\% Live Joint; 18/24 = 75.0\% All-4 Joint). Yet on the 3 shortcut-affected genres (\texttt{journalism} containing post-2021 dates, plus \texttt{work\_doc} and \texttt{work\_email} containing structured headers/clich\'e corporate identifiers; $n=9$), \texttt{v160a}'s GPTZero~5.0b pass rate plunges to \textbf{1/9 (11.1\%)} (two-sided Fisher $p = 5.63\times 10^{-6}$), accounting for \textbf{8/9 (88.9\%)} of \texttt{v160a}'s entire CGG GPTZero error budget, while live Pangram~4.1 still clears 5/9 (55.6\%, including 3/3 on \texttt{journalism}). Identical statistical cliffs recur on \texttt{v195b} BF16 (21/24 = 87.5\% vs.\ 1/9 = 11.1\%, Fisher $p=9.55\times 10^{-5}$), \texttt{v195b} NVFP4-PTQ (20/24 = 83.3\% vs.\ 0/9 = 0.0\%, $p=1.85\times 10^{-5}$), and \texttt{v191s1} (18/24 = 75.0\% vs.\ 2/9 = 22.2\%, $p=0.0135$). Crucially, whereas \texttt{v160a} dropped facts on 5/9 shortcut-genre drafts (44.4\% \texttt{EvFact}), \texttt{v191s1} and \texttt{v195b} preserve 8/9 (88.9\%) and 7/9 (77.8\%) \texttt{EvFact} on those exact genres (and 21/24 = 87.5\% on Prose-8 for \texttt{v195b}), proving that faithfulness-locked GRPO refuses to fabricate earlier dates or delete memo headers merely to game GPTZero's shortcuts.
+
+\subsection{Clean Pretrained Base Bakeoff (\texorpdfstring{\texttt{v15-bakeoff}}{v15-bakeoff}) and Cross-Provider Transfer}
+Confirming and extending Xu et al.\ [14] and Dhingra and Pruthi [15], a controlled zero-training bakeoff across 58 combined \texttt{prose\_public} + \texttt{work\_humanizer} items comparing three pure pretrained Apache-2.0 base models against two cross-family 7B causal-LLM detectors (\texttt{Falcon-7B} and \texttt{Qwen2.5-7B} Prism-clones) showed stark pretraining-corpus divergence: \texttt{allenai/OLMo-2-0325-32B} passed strict $\min(\text{Falcon},\text{Qwen})$ at 34.5\% on raw continuations and 15.5\% on 2-shot rewrites (Binoculars pass@90 = 36.2\%), outperforming both \texttt{allenai/Olmo-3-1125-32B} (13.8\% / 6.9\%, likely reflecting synthetic mid-training templates) and \texttt{Mistral-Small-24B-Base-2501} (15.5\% / 5.2\%). Across providers, Figure~\ref{fig:shortcuts} (Panel~D) confirms that our final 122.6B models generalize cleanly across unseen Claude, OpenAI, and Gemini drafts without overfitting a single source LLM.
+
+\section{Defensive Co-Evolution: \texorpdfstring{\texttt{DualDet-v3}}{DualDet-v3} Scaling and Commercial Morph Prism Head-to-Head}
+\label{sec:dualdet}
+Evaluating adversarial rewriting alongside open, verifiable defensive detection allows both sides of the authenticity boundary to be measured under identical splits. Commercial detectors are closed, rate-limited, paid, and---as Section~\ref{sec:forensics} shows---prone to undocumented shortcuts. Conversely, our early \texttt{DualDet-v1-4B} surrogate suffered from $+4.3$ to $+10.0$~pp optimism bias on unseen generators and an Expected Calibration Error (ECE) of 0.0968 on classroom text.
+
+\subsection{Leakage-Controlled \texorpdfstring{\texttt{DualDet-v3}}{DualDet-v3} Scaling (\texorpdfstring{4B $\to$ 9B $\to$ 27B}{4B to 9B to 27B}) and Per-Head Calibration}
+We designed and scaled \textbf{\texttt{DualDet-v3}}, an open-weights multi-head detector (publicly released at 9B as \texttt{EcoSlop-9B} under the EcoGPT Attribution License~v1.0) built on Apache-2.0 \texttt{Qwen3.5/3.8} backbones (\texttt{Qwen3.5-4B}, \texttt{Qwen3.5-9B}, \texttt{Qwen3.8-27B}) with LoRA ($r=32$; $r=64$ for \texttt{9B-PGPlus}), sequence length 1,536, and \texttt{MultiScalePool}---concatenating gated-attention pooling, masked mean pooling, and last-token representation through LayerNorm and an MLP projection into three joint heads:
+\begin{itemize}[leftmargin=1.5em,itemsep=2pt,topsep=2pt]
+  \item \textbf{\texttt{head\_gz5}} (binary logit $s_{\mathrm{gz5}}$ trained on 45,000 stratified live GPTZero~5.0b labels: 27,146 human / 17,854 AI);
+  \item \textbf{\texttt{head\_pg41}} (binary logit $s_{\mathrm{pg41}}$ trained on 3,236 examples: 1,536 live Pangram~4.1 $\ge 80\%$ labels---1,190 local plus 346 auxiliary---together with 750 disjoint pre-2022 human and 950 raw AI anchors);
+  \item \textbf{\texttt{head\_origin}} (3-class origin classifier trained on 12,000 balanced texts: 4,000 Pre-2022 Human, 4,000 Raw Frontier AI, and 4,000 Humanized AI---explicitly targeting adversarial paraphrases).
+\end{itemize}
+Hard programmatic assertions in \texttt{build\_dualdet\_v3\_dataset.py} and \texttt{train\_dualdet\_v3.py} enforced a transparent two-tier leakage barrier: \textbf{0\% output-text SHA-256 hash overlap} and \textbf{100\% generator holdout} globally for \texttt{v191s1}, \texttt{v194b}, \texttt{v195b}, and \texttt{emulate.so}, combined with \textbf{0\% prompt-key and 10-gram overlap} on the strictly prompt-disjoint validation splits ($n=32{,}682$ GZ5, including $n=505$ unseen-generator rows, and $n=754$ Unseen-Both PG41). The remaining $445$ GZ5 and $58$ PG41 held-out-generator rows rewrite train-seen prompts via unseen architectures; verifying both tiers separately directly rules out prompt-memorization inflation, as \texttt{DualDet-v3-9B} scores \emph{higher} on strictly prompt-disjoint unseen-generator GZ5 (\textbf{0.9572}, $n=505$) than on shared-prompt unseen-generator GZ5 (0.9406, $n=445$), matches full GZ5 on strictly prompt-disjoint items (0.9469 vs.\ 0.9470), and achieves 0.8549 on strictly prompt-disjoint Unseen-Both PG41 ($n=754$). For classroom detection (500 unseen pre-2022 English human vs.\ 500 unseen raw frontier AI), the fused logit combines $s_{\mathrm{fused}} = 0.5\,s_{\mathrm{origin}} + 0.25\,s_{\mathrm{gz5}} + 0.25\,s_{\mathrm{pg41}}$ where $s_{\mathrm{origin}} = z_0 - \log(e^{z_1} + e^{z_2})$.
+
+\begin{figure}[htbp]
+\centering
+\includegraphics[width=\textwidth,height=0.68\textheight,keepaspectratio]{figures/fig_6_dualdet_v3_scaling.pdf}
+\caption{\texttt{DualDet-v3} leakage-controlled detector scaling (4B $\to$ 9B $\to$ 27B) on held-out prompts and unseen generators. \textbf{Panel~A:} Empirical ROC curves on full held-out GZ5 ($n=33{,}127$) and Classroom ($n=1{,}000$). \textbf{Panel~B:} Exact DeLong 95\% CI scaling profile showing \texttt{v3-9B} as the single-model Pareto optimum. \textbf{Panel~C:} Classroom AI recall at 1\% human FPR rises from 89.4\% to 99.4--99.8\% while fused OOF Platt ECE drops $15.4\times$ (9.68\% $\to$ 0.63\%, improving over every individual head). \textbf{Panel~D:} Platt-calibrated ($p\ge 0.5$) unseen-generator pass-rate calibration showing \texttt{v3-9B} eliminating \texttt{v1-4B}'s $+4.3$--$10.0$~pp optimism bias.}
+\label{fig:dualdet}
+\end{figure}
+
+\begin{table}[htbp]
+\centering
+\caption{Leakage-controlled \texttt{DualDet-v3} scaling across Apache-2.0 \texttt{Qwen3.5/3.8} backbones, per-head classroom decomposition (\texttt{v3-9B}), and ensembles, computed directly from held-out logit arrays with exact DeLong 95\% CIs (all $\Delta$ AUC values reported in text are computed from unrounded AUCs). Unseen-Gen GZ5 evaluates 100\%-held-out \texttt{v191s1}, \texttt{v194b}, \texttt{v195b}, and \texttt{emulate.so} ($n=950$; strictly prompt-disjoint $n=505$ achieves 0.9572 for \texttt{v3-9B}). Unseen-Both PG41 excludes \texttt{ood\_diverse\_18} and \texttt{prose\_public} ($n=812$; strictly prompt-disjoint $n=754$ achieves 0.8549; full $n=1{,}209$ reaches 0.9030).}
+\label{tab:dualdet}
+\scriptsize
+\setlength{\tabcolsep}{4.0pt}
+\resizebox{\textwidth}{!}{%
+\begin{tabular}{@{}l c c c c c c c@{}}
+\toprule
+\textbf{Model / Head (Open-Weights)} & \textbf{GZ5 Full} & \textbf{GZ5 Rec} & \textbf{GZ5 Unseen} & \textbf{PG41 Unseen} & \textbf{PG41 \texttt{stu30}} & \textbf{Classroom} & \textbf{Cls Rec@1\%} \\
+ & \textbf{AUC ($n=33{,}127$)} & \textbf{@5\% FPR} & \textbf{($n=950$)} & \textbf{($n=812$)} & \textbf{($n=132$)} & \textbf{AUC ($n=1\text{k}$)} & \textbf{(OOF ECE)} \\
+\midrule
+\texttt{DualDet-v1-4B} (base) & 0.9205 {\tiny[.917,.924]} & 66.7\% & 0.9161 {\tiny[.893,.939]} & 0.8214 {\tiny[.784,.859]} & 0.7890 & 0.9713 & 89.4\% {\tiny(0.0968)} \\
+\texttt{DualDet-v3-4B} ($r=32$) & 0.9425 {\tiny[.940,.945]} & 72.4\% & 0.9494 {\tiny[.933,.966]} & 0.8436 {\tiny[.808,.879]} & 0.8524 & 0.9991 & 98.8\% {\tiny(0.0095)} \\
+\textbf{\texttt{DualDet-v3-9B} ($\star$)} & \textbf{0.9470} {\tiny[.945,.949]} & \textbf{74.2\%} & 0.9523 {\tiny[.935,.970]} & 0.8604 {\tiny[.827,.894]} & \textbf{0.8845} & \textbf{0.9996} & \textbf{99.4\%} {\tiny(\textbf{0.0063})} \\
+\quad $\hookrightarrow$ \texttt{origin\_head} alone & --- & --- & --- & --- & --- & 0.9992 & 98.8\% {\tiny(0.0176)} \\
+\quad $\hookrightarrow$ \texttt{gz5\_head} alone & --- & --- & --- & --- & --- & 0.9980 & 99.0\% {\tiny(0.0138)} \\
+\quad $\hookrightarrow$ \texttt{pg41\_head} alone & --- & --- & --- & --- & --- & 0.9997 & 99.6\% {\tiny(0.0085)} \\
+\texttt{DualDet-v3-9B-PG+} ($r=64$) & 0.9437 {\tiny[.941,.946]} & 72.9\% & 0.9476 {\tiny[.930,.965]} & 0.8624 {\tiny[.830,.895]} & 0.8519 & 0.9996 & \textbf{99.8\%} {\tiny(0.0070)} \\
+\texttt{DualDet-v3-27B} ($r=32$) & 0.9449 {\tiny[.942,.947]} & 74.2\% & \textbf{0.9575} {\tiny[.941,.974]} & 0.8368 {\tiny[.801,.873]} & 0.8356 & 0.9996 & 98.8\% {\tiny(0.0073)} \\
+\midrule
+\texttt{9B + 9B-PG+} (Dual-LoRA) & 0.9472 {\tiny[.945,.950]} & 74.0\% & 0.9518 {\tiny[.935,.969]} & \textbf{0.8652} {\tiny[.832,.898]} & 0.8817 & 0.9997 & 99.6\% {\tiny(---)} \\
+\textbf{\texttt{9B + 27B} Ensemble} & \textbf{0.9503} {\tiny[.948,.953]} & \textbf{76.1\%} & \textbf{0.9583} {\tiny[.942,.975]} & 0.8528 {\tiny[.818,.888]} & 0.8784 & \textbf{0.9999} & 99.6\% {\tiny(---)} \\
+\bottomrule
+\end{tabular}%
+}
+\end{table}
+
+Exact paired DeLong tests confirm every scaling milestone in Figure~\ref{fig:dualdet} and Table~\ref{tab:dualdet}. Single-model \textbf{\texttt{DualDet-v3-9B}} significantly outperforms \texttt{v1-4B} on GZ5 Full (+0.0264 AUC, 95\% CI [0.0241, 0.0288], $z=22.17$, $p=6.63\times 10^{-109}$), Unseen-Gen GZ5 (+0.0362, $z=3.25$, $p=1.14\times 10^{-3}$), Unseen-Both PG41 (+0.0390, $z=2.70$, $p=6.92\times 10^{-3}$), \texttt{stu30} PG41 (+0.0955, $z=2.35$, $p=0.0187$), and Classroom (+0.0284, $z=4.91$, $p=8.92\times 10^{-7}$). Crucially, multi-head fusion yields strictly superior calibration over every individual head on \texttt{v3-9B} Classroom ($n=1{,}000$): OOF Platt ECE drops from 0.0176 (\texttt{origin\_head}), 0.0138 (\texttt{gz5\_head}), and 0.0085 (\texttt{pg41\_head}) down to \textbf{0.0063} (\texttt{fused\_head}, 99.1\% calibrated OOF accuracy, $15.4\times$ below \texttt{v1-4B}'s 0.0968). Moreover, \texttt{v3-9B} significantly beats \texttt{v3-4B} on GZ5 Full (+0.0044, $z=6.63$, $p=3.47\times 10^{-11}$) and Unseen-Both PG41 (+0.0168, $z=2.75$, $p=6.05\times 10^{-3}$), and beats the $3\times$ larger \texttt{v3-27B} alone on GZ5 Full (+0.0021, $z=3.01$, $p=2.63\times 10^{-3}$) and Unseen-Both PG41 (+0.0236, $z=3.41$, $p=6.43\times 10^{-4}$), because 27B slightly overfits the 3,236-sample PG41 head while excelling on unseen-generator GZ5 (0.9575). Ensembling \texttt{9B+27B} lifts GZ5 Full to 0.9503 ($z=9.21$, $p=3.40\times 10^{-20}$) and Classroom AUC to 0.9999. On unseen-generator OOF Platt pass-rate calibration ($p_{\mathrm{Platt}} \ge 0.5$, Figure~\ref{fig:dualdet}, Panel~D), \texttt{DualDet-v3-9B} tracks actual commercial APIs within $\le 2.2$~pp across all four held-out GZ5 generators (\texttt{emulate.so}: 77.8\% vs.\ 77.8\% exact, AUC 1.0000; \texttt{v194b}: 81.3\% vs.\ 81.3\%; \texttt{v195b}: 80.5\% vs.\ 81.0\%; \texttt{v191s1}: 78.4\% vs.\ 80.5\%, $+2.16$~pp), tracks \texttt{v195b} \texttt{stu30} PG41 identically (90.0\% vs.\ 90.0\%, AUC 0.9259), and reduces \texttt{v191s1} \texttt{stu30} PG41 bias from $+10.0$~pp (\texttt{v1-4B}) down to $+3.3$~pp (86.7\% vs.\ 90.0\%, AUC 0.7019).
+
+\subsection{Head-to-Head Against Commercial Morph Prism (\texorpdfstring{\texttt{prism-text}}{prism-text}), GPTZero~5.0b, and Pangram~4.1 (\texorpdfstring{$n=257$}{n=257})}
+To benchmark our open-weights detector directly against a live state-of-the-art commercial detection API beyond GPTZero and Pangram, we assembled a strictly held-out 257-document test set (0\% hash/text/generator overlap with \texttt{DualDet-v3} training; zero API errors): 100 unseen pre-2022 English human documents, 100 unseen raw frontier AI documents (with a 96-item clean sensitivity split excluding 4 \texttt{raw\_ai:v180\_inst\_sft} drafts on which both detectors scored 3/4), and 57 unseen adversarially humanized texts (all 27 \texttt{emulate.so} outputs from Matched-27 + all 30 \texttt{v195b} outputs from \texttt{student\_docs\_30}). Every document was scored identically by the paid live Morph Prism API (\texttt{prism-text}, December~2026) and by open-weights \texttt{DualDet-v3-9B} using its frozen two-head OOF Platt production calibration (Eq.~\eqref{eq:dd_pai}):
+\begin{equation}
+p_{\mathrm{ai}}^{\mathrm{DualDet}}(x) = 1 - \min\!\Big(\sigma(0.69712\,s_{\mathrm{gz5}} + 0.40658),\; \sigma(0.37976\,s_{\mathrm{pg41}} + 0.21353)\Big).
+\label{eq:dd_pai}
+\end{equation}
+Note that Eq.~\eqref{eq:dd_pai} intentionally omits \texttt{head\_origin} to preserve exact parity with frozen two-head production serving and commercial detector API semantics; this makes \texttt{DualDet-v3-9B}'s margin on \texttt{humanized\_57} conservative, since \texttt{head\_origin} directly targets humanized AI (Section~\ref{sec:quant}). Figure~\ref{fig:prism} and Table~\ref{tab:prism} report the complete paired DeLong ROC inference, fixed-FPR operating points, exact McNemar tests, score-collapse scatter, and measured latency CDF.
+
+\begin{figure}[htbp]
+\centering
+\includegraphics[width=\textwidth,height=0.68\textheight,keepaspectratio]{figures/fig_7_prism_head_to_head.pdf}
+\caption{Head-to-head evaluation of open-weights \texttt{DualDet-v3-9B} against paid commercial Morph Prism (\texttt{prism-text}), live GPTZero~5.0b, and live Pangram~4.1 on $n=257$ strictly held-out documents (0 API errors). \textbf{Panel~A:} Empirical ROC curves showing \texttt{DualDet-v3-9B} leading by +0.0535 AUC overall ($p=1.04\times 10^{-3}$), +0.1461 on \texttt{Humanized-57} ($p=5.73\times 10^{-4}$), and +0.2368 on \texttt{v195b-30} ($p=3.36\times 10^{-5}$). \textbf{Panel~B:} Paired operating-point recall and exact McNemar $p$-values across Classroom and Humanized splits (noting live GZ5 catches 8/57 = 14.0\% and live PG41 catches 4/57 = 7.0\% on the exact same 57 humanized texts). \textbf{Panel~C:} Log-scale score scatter on \texttt{Humanized-57} exposing Morph Prism's severe low-tail collapse (31/57 $<10^{-3}$; 15/57 exact $0.0000$) vs.\ \texttt{DualDet-v3-9B} (only 3/57 $<10^{-2}$). \textbf{Panel~D:} Measured per-document latency CDF: \texttt{DualDet-v3-9B} FP8 runs $18.8\times$ faster batched (16.4~ms) and $4.6\times$ faster at bs=1 (67.2~ms) than Morph Prism's 307.5~ms API median (p95 504.1~ms) at \$0/call.}
+\label{fig:prism}
+\end{figure}
+
+\begin{table}[htbp]
+\centering
+\caption{Paired head-to-head comparison of open-weights \texttt{DualDet-v3-9B} vs.\ paid commercial Morph Prism (\texttt{prism-text}) across all six slices of the strictly held-out $n=257$ benchmark (0 API errors). All AUCs use exact Sun--Xu paired DeLong inference (all $\Delta$ AUC values are computed from unrounded AUCs); all operating-point differences use exact two-sided unadjusted McNemar tests (fixed-FPR thresholds are calibrated in-sample on the 100 held-out human texts). $^\ddagger$Strict 0\% FPR recall on \texttt{humanized\_57} is governed by a single shared human outlier (\texttt{owt:0:7475}); see text. Panel~B compares all four detectors on the exact same 57 unseen humanized texts; Live Pangram~4.1 uses strict $\ge 80\%$ human (at standard $\ge 50\%$, recall is 2/30 = 6.7\% on \texttt{v195b\_30} and 3/57 = 5.3\% on \texttt{Humanized-57}).}
+\label{tab:prism}
+\scriptsize
+\setlength{\tabcolsep}{3.4pt}
+\resizebox{\textwidth}{!}{%
+\begin{tabular}{@{}l c c c c c c c@{}}
+\toprule
+\multicolumn{8}{@{}l}{\textbf{Panel A: Paired ROC-AUC (DeLong) and Operating-Point AI Recall (\texttt{DualDet-v3-9B} vs.\ Morph Prism)}} \\
+\textbf{Slice ($n_{\mathrm{ai}}/n_{\mathrm{hum}}$)} & \textbf{DD-v3-9B AUC} & \textbf{Prism AUC} & \textbf{$\Delta$ AUC ($p_{\mathrm{DeLong}}$)} & \textbf{@0.5 (0\% FPR)} & \textbf{@0\% FPR$^\ddagger$} & \textbf{@1\% FPR} & \textbf{@5\% FPR} \\
+\midrule
+\texttt{classroom\_200} (100/100) & 0.9998 {\tiny[.999,1.0]} & 0.9990 {\tiny[.998,1.0]} & $+0.0008$ {\tiny($p=0.231$)} & \textbf{97.0}/90.0\% {\tiny($p=.039$)} & 98.0/95.0\% & \textbf{100.0}/96.0\% & 100/100\% \\
+\texttt{clean\_196} (96/100) & 0.9998 {\tiny[.999,1.0]} & 0.9992 {\tiny[.998,1.0]} & $+0.0006$ {\tiny($p=0.290$)} & \textbf{97.9}/90.6\% {\tiny($p=.039$)} & 97.9/95.8\% & \textbf{100.0}/96.9\% & 100/100\% \\
+\textbf{\texttt{humanized\_57}} (57/100) & \textbf{0.9506} {\tiny[.913,.989]} & 0.8046 {\tiny[.730,.879]} & \textbf{$+0.1461$ {\tiny($p=5.7\text{e-}4$)}} & 19.3/12.3\% {\tiny($p=.424$)} & 19.3/\textbf{42.1\%} {\tiny($p=4.4\text{e-}3$)} & \textbf{61.4}/45.6\% {\tiny($p=.049$)} & \textbf{87.7}/56.1\% {\tiny($p=1.2\text{e-}4$)} \\
+\quad $\hookrightarrow$ \texttt{emulate\_27} (27/100) & 0.9111 {\tiny[.840,.982]} & 0.8659 {\tiny[.778,.954]} & $+0.0452$ {\tiny($p=0.419$)} & 22.2/7.4\% {\tiny($p=.219$)} & 22.2/44.4\% & 59.3/44.4\% & 74.1/55.6\% \\
+\quad $\hookrightarrow$ \texttt{v195b\_30} (30/100) & \textbf{0.9862} {\tiny[.968,1.0]} & 0.7493 {\tiny[.637,.862]} & \textbf{$+0.2368$ {\tiny($p=3.4\text{e-}5$)}} & 16.7/16.7\% {\tiny($p=1.0$)} & 16.7/40.0\% & 63.3/46.7\% & \textbf{100.0}/56.7\% {\tiny($p=2.4\text{e-}4$)} \\
+\textbf{\texttt{overall\_257}} (157/100) & \textbf{0.9819} {\tiny[.968,.996]} & 0.9284 {\tiny[.898,.959]} & \textbf{$+0.0535$ {\tiny($p=1.0\text{e-}3$)}} & \textbf{68.8}/61.8\% {\tiny($p=.035$)} & 69.4/75.8\% & \textbf{86.0}/77.7\% {\tiny($p=7.2\text{e-}3$)} & \textbf{95.5}/84.1\% {\tiny($p=1.2\text{e-}4$)} \\
+\bottomrule
+\end{tabular}%
+}
+
+\vspace{5pt}
+\resizebox{\textwidth}{!}{%
+\begin{tabular}{@{}l l l c c c c c@{}}
+\toprule
+\multicolumn{8}{@{}l}{\textbf{Panel B: Four-Detector Recall on Exact Same 57 Unseen Humanized Texts (27 \texttt{emulate.so} + 30 \texttt{v195b}) + Latency/Cost}} \\
+\textbf{Detector} & \textbf{License} & \textbf{Operating Point} & \textbf{\texttt{emul\_27}} & \textbf{\texttt{v195b\_30}} & \textbf{\texttt{Humanized-57}} & \textbf{Latency (ms/doc)} & \textbf{Cost} \\
+\midrule
+Live Pangram~4.1 & Closed API & Strict ($\mathrm{hum}<0.80$ or flag) & 1/27 (3.7\%) & 3/30 (10.0\%) & 4/57 (7.0\%) & Paid API & Paid \\
+Live GPTZero~5.0b & Closed API & Default (\texttt{class!=human}) & 6/27 (22.2\%) & 2/30 (6.7\%) & 8/57 (14.0\%) & Paid API & Paid \\
+Morph Prism (\texttt{prism-text}) & Closed API & Default ($p>0.5$) / @1\% / @5\% & 2 / 12 / 15 & 5 / 14 / 17 & 7 (12.3\%) / 26 (45.6\%) / 32 (56.1\%) & 307.5 p50 (504.1 p95) & Paid \\
+\textbf{\texttt{DualDet-v3-9B} ($\star$)} & \textbf{Attribution~v1.0} & \textbf{Default ($p>0.5$) / @1\% / @5\%} & \textbf{6 / 16 / 20} & \textbf{5 / 19 / 30} & \textbf{11 (19.3\%) / 35 (61.4\%) / 50 (87.7\%)} & \textbf{16.4 bs16 / 67.2 bs1} & \textbf{\$0} \\
+\bottomrule
+\end{tabular}%
+}
+\end{table}
+
+Four high-impact findings emerge from Table~\ref{tab:prism} and Figure~\ref{fig:prism}. First, on standard unperturbed classroom detection (\texttt{classroom\_200}), both detectors achieve near-perfect ranking (0.9998 vs.\ 0.9990, DeLong $p=0.231$), yet \texttt{DualDet-v3-9B} yields significantly better out-of-the-box calibration at the default $p>0.5$ threshold (0\% human FPR): \textbf{97.0\% (97/100) vs.\ 90.0\% (90/100)}, exact McNemar $p=0.0391$ (8 vs.\ 1), identical on the Clean-196 sensitivity split (97.9\% vs.\ 90.6\%, $p=0.0391$), and reaches \textbf{100.0\% (100/100)} vs.\ 96.0\% at 1\% FPR.
+
+Second, on unseen adversarially humanized text (\texttt{humanized\_57}), the gap widens dramatically: \texttt{DualDet-v3-9B} outperforms Morph Prism by \textbf{+0.1461 ROC-AUC} (0.9506 [0.9126, 0.9886] vs.\ 0.8046 [0.7298, 0.8794], DeLong $z=3.444$, $p=5.73\times 10^{-4}$), driven by a massive \textbf{+0.2368 AUC} margin on \texttt{v195b-30} (0.9862 vs.\ 0.7493, $z=4.147$, $p=3.36\times 10^{-5}$) alongside a +0.0452 lead on \texttt{emulate\_27} (0.9111 vs.\ 0.8659, $p=0.419$). At calibrated operating points, \texttt{DualDet-v3-9B} catches \textbf{61.4\% (35/57) vs.\ 45.6\% (26/57)} at 1\% FPR (McNemar $p=0.0490$, 13 vs.\ 4), \textbf{80.7\% (46/57) vs.\ 45.6\% (26/57)} at 2\% FPR ($p=3.59\times 10^{-5}$), and \textbf{87.7\% (50/57) vs.\ 56.1\% (32/57)} at 5\% FPR ($p=1.21\times 10^{-4}$, 20 vs.\ 2), including \textbf{30/30 (100.0\%)} vs.\ 17/30 (56.7\%, $p=2.44\times 10^{-4}$) on \texttt{v195b-30}. Across all four detectors on these exact 57 humanized documents (Panel~B), live Pangram~4.1 catches just 4/57 (7.0\% at strict $\ge 80\%$; 3/57 = 5.3\% at standard $\ge 50\%$), paid Morph Prism default catches 7/57 (12.3\%), live GPTZero~5.0b catches 8/57 (14.0\%), and open \texttt{DualDet-v3-9B} catches 11/57 (19.3\%) at default $p>0.5$, 35/57 (61.4\%) at 1\% FPR, and 50/57 (87.7\%) at 5\% FPR. Note that fixed-FPR thresholds are calibrated in-sample on the 100 held-out human documents and Table~\ref{tab:prism} reports unadjusted exact $p$-values: all headline AUC and 2--5\%-FPR wins ($p \le 1.04\times 10^{-3}$) survive strict Bonferroni/Holm adjustment across all tested slices, whereas the 1\%-FPR humanized contrast ($p=0.0490$) is borderline prior to multiplicity correction.
+
+Third, forensic inspection of the score distribution (Figure~\ref{fig:prism}, Panel~C) explains \emph{both} the single operating point where Prism edges ahead (\texttt{@0\% FPR}$^\ddagger$) and why Prism collapses everywhere else. Remarkably, both detectors rank the exact same single human document (\texttt{owt:0:7475}, 113 words) as their highest-scoring human outlier (\texttt{DualDet} $p_{\mathrm{ai}}=0.4564$ vs.\ 2nd-highest human $0.0572$; \texttt{Prism} $p_{\mathrm{ai}}=0.0016$ vs.\ 2nd-highest $0.0011$). Because that one outlier pushes \texttt{DualDet}'s strict 0\%-FPR threshold up to $\tau > 0.4564$ while Prism's threshold sits at $\tau > 0.0016$, Prism recalls 24/57 (42.1\%) vs.\ \texttt{DualDet}'s 11/57 (19.3\%, $p=0.0044$) at strict 0\% FPR. Yet permitting just \emph{one} human false positive (1\% FPR, $\tau > 0.0572$) immediately flips the advantage to \texttt{DualDet} (61.4\% vs.\ 45.6\%, $p=0.0490$), because Morph Prism exhibits catastrophic \textbf{score collapse} on adversarial rewrites: Prism crushes \textbf{15/57 (26.3\%)} of humanized texts to exact $0.0000$, \textbf{31/57 (54.4\%)} below $0.001$, and \textbf{37/57 (64.9\%)} below $0.01$ (compared with only 3/57 = 5.3\% below $0.01$ for \texttt{DualDet}). Consequently, by 5\% FPR, Prism's threshold hits $\tau > 0.0003$---right at its 4-decimal API quantization floor---capping recall at 56.1\%, whereas \texttt{DualDet} retains smooth, well-separated logit resolution all the way to 87.7\% (100\% on \texttt{v195b-30}). Concrete blind-spot examples illustrate this separation: on \texttt{wh-holdout5-02} (\texttt{emulate.so}, 79w), Prism outputs $p_{\mathrm{ai}}=0.0053$ while \texttt{DualDet} flags $0.9484$; on \texttt{wh-main-01-linkedin-post} (\texttt{emulate.so}, 168w), Prism outputs exact $0.0000$ while \texttt{DualDet} flags $0.8758$; on \texttt{stu-29-short-ans-mitosis} (\texttt{v195b}, 194w), Prism outputs $0.0000$ while \texttt{DualDet} flags $0.5798$; and on \texttt{stu-25-refl-group-project} (\texttt{v195b}, 257w)---which evades \emph{both} live GPTZero~5.0b and live Pangram~4.1---Prism outputs exact $0.0000$ while \texttt{DualDet-v3-9B} still flags $0.5286$.
+
+Fourth, across all 257 live API calls (Figure~\ref{fig:prism}, Panel~D), Morph Prism's round-trip latency has median \textbf{307.5~ms}, mean \textbf{343.1~ms}, p95 \textbf{504.1~ms}, and range 184.2--910.5~ms on a paid metered endpoint. Self-hosted open-weights \texttt{DualDet-v3-9B} in selective FP8 W8A16 (Section~\ref{sec:quant}) runs in \textbf{16.4~ms/doc} batched ($18.75\times$ faster than Prism p50) and \textbf{67.2~ms/doc} at batch size 1 ($4.58\times$ faster) in 9.41~GB weights (13.28~GB peak VRAM) at \$0 marginal API cost.
+
+\section{Mixed-Precision Quantization, Production Systems Engineering, and Open-Weights Release}
+\label{sec:quant}
+\subsection{Blackwell B300 Mixed-Precision Quantization and Single-GPU Co-Location}
+Serving a 122.6B BF16 rewriter (228.38~GiB / 245.22~GB weights, requiring $2\times$ 268~GB GPUs) alongside an 18.9~GB peak-VRAM BF16 detector (15.03~GB text-only weights) is prohibitively expensive in production. We therefore conducted a unified mixed-precision quantization bakeoff on NVIDIA Blackwell B300 hardware using selective boundary- and attention-layer precision protection (following microscaling FP4/FP8 and selective dynamic-quantization principles [32, 33, 35]); throughout this section, checkpoint disk footprints for 122.6B \texttt{v195b} are reported in binary GiB (with decimal GB in text) matching \texttt{vLLM} [42] telemetry, while \texttt{torchao} GPU weight footprints for \texttt{DualDet-v3-9B} are reported in decimal GB matching PyTorch CUDA memory telemetry.
+
+For \textbf{122.6B \texttt{v195b}} (\texttt{llm-compressor} + \texttt{vLLM~0.29.0}, served at tensor-parallel size 1), we constructed a strictly zero-leakage calibration set of 192 domain-exact samples from \texttt{v195} GRPO training rollouts (0\% overlap with \texttt{All-112} or \texttt{student\_docs\_30}) and benchmarked four compression schemes against BF16: (i) \texttt{FP8\_BLOCK} ($128\times 128$ block weights, BF16 \texttt{lm\_head}); (ii) \texttt{NVFP4-PTQ Hybrid} (middle MLPs layers 2--83 in NVFP4 with \texttt{group\_size=16} and \texttt{float8\_e4m3fn} scales, all self-attention projections \texttt{q/k/v/o} and boundary MLPs layers 0, 1, 84--87 in \texttt{FP8\_DYNAMIC}, \texttt{lm\_head} in BF16); (iii) \texttt{Mixed NVFP4/FP8} with AWQ (\texttt{duo\_scaling="both"}) + GPTQ Hessian compensation; and (iv) \texttt{All-NVFP4} AWQ+GPTQ across all non-boundary linears. For \textbf{\texttt{DualDet-v3-9B}} (\texttt{torchao}), we first folded all 248 LoRA linear layers into the BF16 backbone and pruned the unused 3.5~GB vision tower ($18\to 15.03$~GB text-only weights), then evaluated five selective schemes keeping boundary layers $\{0,1,30,31\}$, small GatedDeltaNet scalar gates (\texttt{in\_proj\_a}, \texttt{in\_proj\_b}; $<0.02\%$ of weights), embeddings, norms, \texttt{MultiScalePool}, and all three MLP heads strictly in BF16/FP32.
+
+\begin{figure}[htbp]
+\centering
+\includegraphics[width=\textwidth,height=0.68\textheight,keepaspectratio]{figures/fig_8_blackwell_quantization.pdf}
+\caption{Blackwell B300 mixed-precision quantization bakeoff, single-GPU co-location, and live serving telemetry. \textbf{Panel~A:} Selective \texttt{NVFP4-PTQ Hybrid} compresses 122.6B \texttt{v195b} $2.87\times$ to 79.64~GiB (85.51~GB, fitting \texttt{mig:4g.135gb} with 55~GiB KV cache), runs at 486.0~tok/s ($1.74\times$ faster than FP8), and matches/beats BF16 on \texttt{All-112} live GZ5 (80.4\% vs.\ 79.5\%, McNemar $p=1.0$) and \texttt{DualDet} Joint (92 vs.\ 91/112). \textbf{Panel~B:} Selective \texttt{fp8\_wo\_sel} compresses \texttt{DualDet-v3-9B} weights by 37.4\% ($1.60\times$) to 9.41~GB (13.28~GB peak VRAM) with 0.0001 AUC delta and exact 99.2\% merged Classroom Recall@1\% FPR. \textbf{Bottom:} Both models co-locate on one B300 GPU with \texttt{2g.67gb} free alongside verified $n=373$ live production telemetry.}
+\label{fig:quant}
+\end{figure}
+
+\begin{table}[htbp]
+\centering
+\caption{Blackwell B300 quantization bakeoff for both 122.6B \texttt{v195b} (Panel~A; live GZ5 verified on \texttt{All-112}, Matched-27, and \texttt{stu30}; 0 word-loops and 0 mid-sentence truncations across all quantized runs) and merged text-only \texttt{DualDet-v3-9B} (Panel~B; evaluated on stratified 4,000-row GZ5 val, $n=812$ Unseen-Both PG41, and $n=1{,}000$ Classroom 500v500).}
+\label{tab:quant}
+\scriptsize
+\setlength{\tabcolsep}{4.2pt}
+\resizebox{\textwidth}{!}{%
+\begin{tabular}{@{}l r c r c c c c@{}}
+\toprule
+\multicolumn{8}{@{}l}{\textbf{Panel A: 122.6B \texttt{v195b} Humanizer Quantization (\texttt{vLLM} TP=1 on Blackwell B300)}} \\
+\textbf{Variant} & \textbf{Size (GiB)} & \textbf{MIG / GPU} & \textbf{Speed} & \textbf{Live GZ5 (112)} & \textbf{DD-v3 (112 J)} & \textbf{RegMech / sp2} & \textbf{\texttt{stu30} GZ5} \\
+\midrule
+\texttt{bf16} (ref) & 228.38 & \texttt{gpu:2} & --- & 79.5\% (89/112) & 91/112 {\tiny(+2.88/+6.45)} & 89.3\% / \textbf{61.6\%} & 93.3\% (28/30) \\
+\texttt{fp8\_block} & 114.96 & \texttt{gpu:1} & 279.5 tok/s & 79.5\% (89/112) & 88/112 {\tiny(+2.79/+6.27)} & \textbf{93.8\%} / 57.1\% & 83.3\% (25/30) \\
+\textbf{\texttt{nvfp4\_ptq} ($\star$)} & \textbf{79.64} & \textbf{\texttt{mig:4g.135gb}} & \textbf{486.0 tok/s} & \textbf{80.4\%} (90/112) & \textbf{92/112} {\tiny(\textbf{+2.98/+6.74})} & 91.1\% / 58.9\% & 80.0\% (24/30) \\
+\texttt{mixed\_nvfp4\_fp8} & 79.64 & \texttt{mig:4g.135gb} & 494.2 tok/s & 76.8\% (86/112) & 89/112 {\tiny(+2.69/+6.21)} & 92.9\% / 58.0\% & 80.0\% (24/30) \\
+\texttt{nvfp4\_awq\_gptq} & 69.02 & \texttt{mig:4g.135gb} & \textbf{587.1 tok/s} & 76.8\% (86/112) & 90/112 {\tiny(+2.76/+6.21)} & 89.3\% / 58.0\% & 86.7\% (26/30) \\
+\midrule
+\multicolumn{8}{@{}l}{\textbf{Panel B: \texttt{DualDet-v3-9B} Selective-Precision Quantization (\texttt{torchao} on Blackwell B300)}} \\
+\textbf{Scheme} & \textbf{Wts / Peak} & \textbf{bs1 / bs16} & \textbf{GZ5 Strat} & \textbf{PG41 Unseen} & \textbf{PG \texttt{stu30}} & \textbf{Classroom (Rec@1\%)} & \textbf{MAE (GZ/PG)} \\
+\midrule
+\texttt{bf16} (merged) & 15.03 / 18.91 GB & 64.6 / 15.8 ms & 0.9501 & 0.8604 & 0.8864 & 0.9987 (99.2\%) & 0.000 / 0.000 \\
+\textbf{\texttt{fp8\_wo\_sel} ($\star$)} & \textbf{9.41 / 13.28 GB} & 67.2 / 16.4 ms & \textbf{0.9500} & \textbf{0.8622} & \textbf{0.8864} & \textbf{0.9986 (99.2\%)} & \textbf{0.079 / 0.133} \\
+\texttt{fp8\_dynamic\_sel} & 9.40 / 13.28 GB & 81.2 / 17.5 ms & 0.9498 & 0.8604 & 0.8840 & 0.9987 (99.2\%) & 0.118 / 0.158 \\
+\texttt{mixed\_fp8\_nvfp4} & 7.69 / 11.57 GB & 78.9 / 16.6 ms & 0.9485 & 0.8596 & 0.8798 & 0.9986 (\textbf{99.4\%}) & 0.343 / 0.458 \\
+\texttt{nvfp4\_w4a4\_sel} & \textbf{6.98 / 10.85 GB} & \textbf{62.3 / 14.1 ms} & 0.9462 & \textbf{0.8631} & 0.8859 & 0.9987 (99.0\%) & 0.711 / 0.899 \\
+\texttt{nvfp4\_w4a16\_sel} & 6.98 / 10.85 GB & 190.7 / 24.7 ms & 0.9485 & 0.8581 & 0.8798 & --- & 0.412 / 0.549 \\
+\bottomrule
+\end{tabular}%
+}
+\end{table}
+
+Table~\ref{tab:quant} and Figure~\ref{fig:quant} highlight two surprising systems findings. First, on 122.6B \texttt{v195b}, simple domain-calibrated \texttt{NVFP4-PTQ Hybrid} outperformed heavier AWQ+GPTQ Hessian smoothing (\texttt{mixed\_nvfp4\_fp8}: 86 vs.\ 90/112 live GZ5; 89 vs.\ 92/112 \texttt{DualDet} Joint) and achieved statistical parity with---and slight numerical improvement over---BF16 on \texttt{All-112} (90/112 = 80.4\% vs.\ 89/112 = 79.5\%, exact McNemar $p=1.0$; Matched-27 22/27 = 81.5\% vs.\ 20/27 = 74.1\%; \texttt{DualDet} mean logits $+2.98/+6.74$ vs.\ $+2.88/+6.45$) at $2.87\times$ smaller memory (79.64~GiB / 85.51~GB vs.\ 228.38~GiB / 245.22~GB) and 486.0~tok/s ($1.74\times$ faster than \texttt{FP8\_BLOCK}). We hypothesize that AWQ/GPTQ's weight-smoothing objective slightly dampens the calibrated high-entropy tail learned during GRPO, whereas pure microscaling NVFP4 PTQ with FP8 attention/boundary protection preserves logit entropy intact. Second, on \texttt{DualDet-v3-9B} (where folding 248 FP32 LoRA adapters into BF16 and batching under the standalone quantization harness yields a 0.9987 / 99.2\% merged BF16 classroom baseline vs.\ 0.9996 / 99.4\% unmerged LoRA in Table~\ref{tab:dualdet}), protecting boundary layers and GatedDeltaNet scalar gates renders \texttt{fp8\_wo\_sel} (W8A16) virtually indistinguishable from merged BF16 (0.9500 vs.\ 0.9501 stratified GZ5 AUC; 0.8622 vs.\ 0.8604 Unseen-Both PG41 AUC; exact 99.2\% Classroom Recall@1\% FPR; 0.079 GZ5 logit MAE) while cutting weight memory by 37.4\% (15.03 $\to$ 9.41~GB; peak VRAM 18.91 $\to$ 13.28~GB, fitting \texttt{mig:1g.34gb}). Together, \texttt{v195b-nvfp4-ptq} (\texttt{4g.135gb}) and \texttt{DualDet-v3-9B fp8\_wo\_sel} (\texttt{1g.34gb}) co-locate on a \textbf{single Blackwell B300 GPU} while keeping a \texttt{2g.67gb} slice completely free.
+
+\subsection{Production Systems Engineering, Live Serving Telemetry (\texorpdfstring{$n=373$}{n=373}), and Public Open-Weights Release}
+Moving both co-evolved models from offline benchmarks into live multi-tenant production uncovered three concrete systems lessons rarely documented in research papers:
+
+\begin{enumerate}[leftmargin=1.5em,itemsep=2pt,topsep=2pt]
+  \item \textbf{Zero-Host-RAM \texttt{torch.device("meta")} Streaming CUDA Loader:} Standard Hugging Face model instantiation allocates an FP32 CPU skeleton ($\approx 32$~GB host RAM for a 9B backbone) before copying shards to GPU, immediately triggering container OOM kills on memory-tight 24~GiB MIG slices. In our standalone \texttt{detector.py}, we instantiate \texttt{Qwen3\_5TextModel} inside \texttt{with torch.device("meta"):} (0~B host RAM), materialize non-persistent \texttt{rotary\_emb} buffers directly on CUDA, stream safetensors shards straight to CUDA with \texttt{load\_state\_dict(..., strict=False, assign=True)}, assert zero missing, unexpected, or stray \texttt{meta} tensors, and run \texttt{torchao} selective FP8 quantization in-place---eliminating host-RAM spikes entirely.
+  \item \textbf{The Origin-vs-Surrogate Semantics Paradox:} Deploying \texttt{DualDet-v3-9B} to score live \texttt{v195b-nvfp4} outputs revealed an illuminating multi-head divergence. On live humanized rewrites, \texttt{head\_origin} simultaneously classifies the rewrite as \texttt{humanized\_ai} ($\approx 99\%$, giving $p_{\mathrm{origin\_human}} \approx 1\%$) while \texttt{head\_gz5} ($\approx 98\%$) and \texttt{head\_pg41} ($\approx 97\%$) certify that it will pass commercial detectors as Human. Naive deployments that average all three heads into a single user-facing score conflate two distinct scientific questions; production pipelines must therefore decouple \emph{adversarial origin forensics} (\texttt{head\_origin}) from \emph{commercial detector pass-rate estimation} ($p_{\mathrm{human}} = \min(p_{\mathrm{gz5}}, p_{\mathrm{pg41}})$).
+  \item \textbf{Whole-Document $K=1$ Chunking, Host Weight Caching, Warm-EMA Qualification, and Live Telemetry ($n=373$):} In live serving (\texttt{v195b-nvfp4} via \texttt{vLLM}), documents up to \texttt{1,200} words run in a single whole-document $K=1$ pass (with paragraph- and sentence-boundary fallback chunking up to \texttt{4,000} words / max 8 chunks), while host-level persistent weight caching (\texttt{/cache/weights}) eliminates $\approx$10-minute cold object-storage re-downloads across pod restarts. Across $n=373$ live production requests ($\ge 100$ chars, December~2026), \textbf{98.7\% (368/373)} completed in a single pass, with output-to-input word-length ratio \textbf{p50 = 1.02$\times$} (IQR \texttt{0.93--1.12$\times$}, p10--p90 \texttt{0.83--1.25$\times$}) and end-to-end latency \textbf{p50 = 7.5~s}, \textbf{p90 = 27.3~s}. On the detector service, priming replicas via single-concurrency warm-EMA qualification (\texttt{QUALIFY\_CONCURRENCY=1}) prevents cold kernel-compilation tail spikes from falsely disqualifying healthy containers, while capping pre-/post-rewrite detector annotation at a best-effort 4,000~ms deadline and quarantining transient proxy faults prevents slow annotation calls from cascading into rewrite timeouts---stabilizing live end-to-end \texttt{DualDet-v3-9B} serving EMA at \textbf{516--560~ms} (steady-state GPU service p50 \textbf{661~ms}, range 416--865~ms under multi-tenant network + tokenization overhead atop the 16.4--67.2~ms GPU forward pass).
+\end{enumerate}
+
+To maximize scientific reproducibility and defensive symmetry, both production-certified artifacts have been publicly released on Hugging Face:
+\begin{itemize}[leftmargin=1.5em,itemsep=2pt,topsep=2pt]
+  \item \textbf{\texttt{DualDet-v3-9B} / \texttt{EcoSlop-9B} (EcoGPT Attribution License~v1.0):} \url{https://huggingface.co/ecogpt/dualdet-v3-9b} --- 587~MB single-file safetensors archive (248 rank-32 LoRA layers + \texttt{MultiScalePool} + 3 MLP heads, permitting commercial and non-commercial use with attribution, adapting Apache-2.0 \texttt{Qwen/Qwen3.5-9B-Base}), OOF Platt calibration \texttt{meta.json}, and standalone \texttt{detector.py} with selective FP8 W8A16 quantization (9.41~GB weights, 13.28~GB peak VRAM).
+  \item \textbf{\texttt{Humanizer-v195b-NVFP4} / \texttt{EcoHuman-1} (Mistral Research License):} \url{https://huggingface.co/ecogpt/humanizer-v195b-nvfp4} --- 79.64~GiB (85.51~GB) \texttt{compressed-tensors} NVFP4+FP8 hybrid checkpoint shipping a matching \texttt{chat\_template.jinja} (\texttt{INST\_PARA}) for direct single-GPU Blackwell \texttt{vLLM} \texttt{/v1/chat/completions} serving.
+\end{itemize}
+
+\section{Limitations and Artifact Licensing}
+\textbf{Methodological Limitations.} Six limitations bound interpretation of our results. First, live commercial detectors (GPTZero~5.0b, Pangram~4.1, and Morph Prism) are proprietary, non-stationary APIs whose weights and thresholds evolve over time; all live measurements reflect their December~2026 snapshots. Second, in the Morph Prism head-to-head ($n=257$), Prism returns probabilities rounded to 4 decimal places (limiting fine-grained low-tail separation below $10^{-4}$), fixed-FPR thresholds are calibrated in-sample on the 100 held-out human documents (making the 1\%-FPR humanized $p=0.0490$ borderline under multiplicity, though all headline $p\le 1.0\times 10^{-3}$ contrasts survive strict Holm--Bonferroni correction), strict 0\%-FPR recall on \texttt{humanized\_57} is sensitive to a single human outlier (\texttt{owt:0:7475}), and 4 of 100 \texttt{classroom\_200} AI items come from \texttt{raw\_ai:v180\_inst\_sft} (though excluding them in \texttt{clean\_196} leaves all AUCs and McNemar $p=0.0391$ unchanged). Third, while \texttt{v195b-nvfp4-ptq} matched BF16 on \texttt{All-112} live GZ5 (90/112 vs.\ 89/112) and \texttt{DualDet-v3-9B} Joint (92/112 vs.\ 91/112), neither live Pangram~4.1 API calls nor quote-verified \texttt{openai/gpt-4.1} \texttt{EvFact}/\texttt{EvMech} audits were re-executed on quantized \texttt{v195b} variants (relying on calibrated \texttt{DualDet-v3-9B}, which holds 0.9259 AUC and 90.0\% vs.\ 90.0\% exact pass-rate calibration on \texttt{v195b} \texttt{stu30}, plus programmatic \texttt{RegMech}/\texttt{g\_num}/\texttt{dropEnt} checks, now independently corroborated on 50 unseen 518-word texts by \texttt{HumanizerEval}'s 7-detector and 3-judge panel), and quantized \texttt{v195b-nvfp4-ptq} dipped modestly on \texttt{student\_docs\_30} live GZ5 (24/30 vs.\ 28/30 BF16; 25/30 on \texttt{fp8\_block}), motivating dual archiving of both \texttt{nvfp4\_ptq} and \texttt{fp8\_block}. Fourth, quote-verified \texttt{openai/gpt-4.1} auditing eliminates copy-editor hallucinations and self-preference style drift, yet subtle rhetorical tone shifts or domain-expert nuances ultimately benefit from blind human review. Fifth, our \texttt{DualDet-v3} Classroom split evaluates pre-2022 English human texts against raw frontier AI texts; non-native English writing [8], mixed human--AI co-authored drafts, and non-English domains warrant dedicated future stress testing. Sixth, the external \texttt{HumanizerEval} benchmark [43] (Section~\ref{sec:external_eval}) is operated by a commercial competitor (StealthGPT Labs), evaluates our production checkpoint through EcoGPT's live website \texttt{Instant} mode (verified verbatim single-pass \texttt{v195b-nvfp4-ptq}), includes one operator-stopped 806-word export (\texttt{sample\_041}; excluding it shifts Base Overall slightly from 77.80 to 77.53 without altering rank or Pareto status), withholds raw source and rewrite texts behind SHA-256 commitments to deter contamination, and uses a strict zero-unsupported-additions binary \texttt{Hallucinations} rubric on which 20 of 24 tools score 0--4\% even when \texttt{Factual consistency} reaches 90--98\%.
+
+\textbf{Artifact Licensing.} Our 122.6B rewriter checkpoints (\texttt{EcoHuman-1}) derive from \texttt{Mistral-Large-\allowbreak Instruct-2411} and are governed by the Mistral Research License (MRL-0.1, non-commercial research use unless separately licensed), whereas \texttt{DualDet-v3-9B} (\texttt{EcoSlop-9B}) is released under the EcoGPT Attribution License~v1.0 (permitting commercial and non-commercial use with mandatory attribution, adapting Apache-2.0 \texttt{Qwen/\allowbreak Qwen3.5-9B-Base}). Both artifacts, frozen canonical metrics, and vector figure generation scripts are publicly archived for independent verification.
+
+\section{Conclusion}
+Across 195 iterations, 106,093 valid live GPTZero/Pangram evaluations, 257 strictly held-out live Morph Prism comparisons, 59,822 quote-verified audits, 373 live production requests, and an independent competitor-run 24-tool, 7-detector external audit (\texttt{HumanizerEval}, 1,200 rewrites [43]), we demonstrated that the Fidelity--Stealth Trilemma in AI text rewriting and detection is neither an irreducible ceiling nor solvable by small models or naive RL. Factual preservation under high-entropy stylistic rewriting obeys an active-parameter capacity law separating 3B--12B-active sparse MoEs ($\le 60.4\%$ \texttt{EvFact}) from 122.6B all-active dense models (83.9--87.5\% \texttt{All-112} \texttt{EvFact}; cutting Matched-27 hallucinations $11.0\times$ from 40.7\% to 3.7\% and \texttt{All-112} to 8.0\%, $3.3\times$ below 3B \texttt{<think>} MoEs; 96.3\% Matched-27 facts, outperforming commercial \texttt{emulate.so} by $3.4\times$ on primary All-4 Joint quality and $4.0\times$ under exploratory decoding), while exposing an $-87.0$~pp short-vs-long collapse in 9B baselines. Achieving this frontier required diagnosing and mathematically curing four primary preference-optimization pathologies---most notably DPO likelihood displacement into editorial \texttt{[sic]} brackets, eliminated from 57/112 to 0/112 ($p=1.39\times 10^{-17}$) via asymmetric $d_l$-guarded KL anchoring, un-normalized sum-logprob surgical pairs, and conditional token unlikelihood. On independent third-party evaluation (\texttt{HumanizerEval}), our quantized single-pass production checkpoint (\texttt{v195b-nvfp4-ptq} / \texttt{EcoHuman-1}) is the sole open-weights model among 24 tools, ranks \#4/24 overall (77.80) and \#1 on quality among all 17 tools exceeding 20\% bypass (75.00; \#1 readability, tied \#1 factual consistency, exact 1.00$\times$ median length), sits on the 4-point Pareto frontier while dominating 17/23 closed competitors, replicates our paired advantage over \texttt{Emulate} (+15.42 quality, $p=2.27\times 10^{-12}$), and transfers zero-shot to Copyleaks (100\%), Winston (98\%), WasItAI (78\%), and ZeroGPT (68\%) while pinpointing unseen Originality.ai~5.0 (44\%) and Business/Personal genre asymmetry (Fisher $p=2.21\times 10^{-6}$) as open research targets. Simultaneously, auditing 105,959 live calls exposed extreme tail bimodality (89.0\% GZ5 / 94.3\% PG41, replicated on \texttt{HumanizerEval}), while $N=1$ causal probes and an 11-genre CGG matrix (Fisher $p=5.63\times 10^{-6}$) isolated temporal and memo-header shortcuts in GPTZero~5.0b absent from Pangram~4.1. On defense, our publicly released open-weights \texttt{DualDet-v3-9B} (\texttt{EcoSlop-9B}) detector reached 0.9470 GZ5 AUC, 99.4\% classroom recall at 1\% FPR ($15.4\times$ lower ECE), and decisively outperformed paid Morph Prism on unseen humanized text (+0.1461 AUC, $p=5.73\times 10^{-4}$; 87.7\% vs.\ 56.1\% recall at 5\% FPR, $p=1.21\times 10^{-4}$) at $18.8\times$ lower batched latency. Finally, domain-calibrated selective NVFP4-PTQ ($2.87\times$ smaller) and selective FP8 W8A16 ($1.60\times$ smaller) co-locate both open-weight artifacts on a single Blackwell B300 GPU---providing a rigorous, reproducible blueprint for transparent research across both sides of the AI text authenticity boundary.
+
+% --- REFERENCES ---
+\section*{References}
+\begin{enumerate}[label={[\arabic*]},leftmargin=2.2em,itemsep=1.4pt,topsep=3pt]
+\small
+\item E.\ Mitchell, Y.\ Lee, A.\ Khazatsky, C.\ D.\ Manning, and C.\ Finn. DetectGPT: Zero-Shot Machine-Generated Text Detection using Probability Curvature. \textit{ICML}, 2023. arXiv:2301.11305.
+\item G.\ Bao, Y.\ Zhao, Z.\ Teng, L.\ Yang, and Y.\ Zhang. Fast-DetectGPT: Efficient Zero-Shot Detection of Machine-Generated Text via Conditional Probability Curvature. \textit{ICLR}, 2024. arXiv:2310.05130.
+\item A.\ Hans, A.\ Schwarzschild, V.\ Cherepanova, H.\ Kazemi, A.\ Saha, M.\ Goldblum, J.\ Geiping, and T.\ Goldstein. Spotting LLMs With Binoculars: Zero-Shot Detection of Machine-Generated Text. \textit{ICML}, 2024. arXiv:2401.12070.
+\item X.\ Hu, P.-Y.\ Chen, and T.-Y.\ Ho. RADAR: Robust AI-Text Detection via Adversarial Learning. \textit{NeurIPS}, 2023. arXiv:2307.03838.
+\item L.\ Dugan, A.\ Hwang, F.\ Trhl\'ik, J.\ M.\ Ludan, A.\ Zhu, H.\ Xu, D.\ Ippolito, and C.\ Callison-Burch. RAID: A Shared Benchmark for Robust Evaluation of Machine-Generated Text Detectors. \textit{ACL}, 2024. arXiv:2405.07940.
+\item B.\ Emi and M.\ Spero. Technical Report on the Pangram AI-Generated Text Classifier. \textit{arXiv preprint}, 2024. arXiv:2402.14873.
+\item B.\ Glickenhaus, K.\ Thai, J.\ Russell, E.\ Masrour, Y.\ Han, M.\ Spero, and B.\ Emi. Pangram 4 Technical Report. \textit{arXiv preprint}, 2026. arXiv:2607.27183.
+\item W.\ Liang, M.\ Yuksekgonul, Y.\ Mao, E.\ Wu, and J.\ Zou. GPT detectors are biased against non-native English writers. \textit{Patterns}, 4(7):100779, 2023. arXiv:2304.02819.
+\item A.\ Desai, D.\ B\"ol\"oni-Turgut, T.\ Brassington, M.\ Choi, J.\ Russell, R.\ Rajendhran, B.\ Emi, H.\ Gonen, H.\ Daum\'e~III, J.\ Wieting, M.\ Karpinska, and M.\ Iyyer. Frontier models need only one text to unmask its human or AI author. \textit{arXiv preprint}, 2026. arXiv:2611.26216.
+\item K.\ Krishna, Y.\ Song, M.\ Karpinska, J.\ Wieting, and M.\ Iyyer. Paraphrasing evades detectors of AI-generated text, but retrieval is an effective defense. \textit{NeurIPS}, 2023. arXiv:2303.13408.
+\item V.\ S.\ Sadasivan, A.\ Kumar, S.\ Balasubramanian, W.\ Wang, and S.\ Feizi. Can AI-Generated Text be Reliably Detected? \textit{TMLR}, 2025. arXiv:2303.11156.
+\item J.\ Kirchenbauer, J.\ Geiping, Y.\ Wen, J.\ Katz, I.\ Miers, and T.\ Goldstein. A Watermark for Large Language Models. \textit{ICML}, 2023. arXiv:2301.10226.
+\item I.\ David and A.\ Gervais. AuthorMist: Evading AI Text Detectors with Reinforcement Learning. \textit{arXiv preprint}, 2025. arXiv:2503.08716.
+\item Y.\ E.\ Xu, Z.\ Zhong, A.\ Raghunathan, F.\ Fang, and J.\ Z.\ Kolter. Base Models Look Human To AI Detectors. \textit{arXiv preprint}, 2026. arXiv:2605.19516.
+\item B.\ Dhingra and D.\ Pruthi. Agents Can Use Base Models to Evade AI Detection. \textit{arXiv preprint}, 2026. arXiv:2609.31876.
+\item A.\ Anand, J.\ Singh, Z.\ Sun, D.\ Hakkani-T\"ur, and N.\ Feamster. Measuring, Localizing, and Reducing the AI-Like Writing Style of Post-Trained LLMs. \textit{arXiv preprint}, 2026. arXiv:2605.30526.
+\item C.\ Creanga and L.\ Dinu. Ontological Instability and Statistical Amplification: The Paradox of ``Humanizing'' LLM-Generated Text. \textit{arXiv preprint}, 2026. arXiv:2610.03110.
+\item A.\ Tommasel and J.\ M.\ Rodr\'iguez. Residuals of Humanity: AI Detection Evasion via GRPO Fine-Tuning. \textit{CLEF ELOQUENT Lab}, 2026. arXiv:2609.22221.
+\item R.\ Rafailov, A.\ Sharma, E.\ Mitchell, S.\ Ermon, C.\ D.\ Manning, and C.\ Finn. Direct Preference Optimization: Your Language Model is Secretly a Reward Model. \textit{NeurIPS}, 2023. arXiv:2305.18290.
+\item Y.\ Meng, M.\ Xia, and D.\ Chen. SimPO: Simple Preference Optimization with a Reference-Free Reward. \textit{NeurIPS}, 2024. arXiv:2405.14734.
+\item N.\ Razin, S.\ Malladi, A.\ Bhaskar, D.\ Chen, S.\ Arora, and B.\ Hanin. Unintentional Unalignment: Likelihood Displacement in Direct Preference Optimization. \textit{ICLR}, 2025. arXiv:2410.08847.
+\item S.\ Welleck, I.\ Kulikov, S.\ Roller, E.\ Dinan, K.\ Cho, and J.\ Weston. Neural Text Generation with Unlikelihood Training. \textit{ICLR}, 2020. arXiv:1908.04319.
+\item Z.\ Shao, P.\ Wang, Q.\ Zhu, R.\ Xu, J.\ Song, M.\ Zhang, Y.\ K.\ Li, Y.\ Wu, and D.\ Guo. DeepSeekMath: Pushing the Limits of Mathematical Reasoning in Open Language Models. \textit{arXiv preprint}, 2024. arXiv:2402.03300.
+\item A.\ Singh, J.\ D.\ Co-Reyes, R.\ Agarwal, A.\ Anand, P.\ Patil, X.\ Garcia, P.\ J.\ Liu, J.\ Harrison, J.\ Lee, K.\ Xu, A.\ Parisi, A.\ Kumar, A.\ Alemi, A.\ Rizkowsky, A.\ Nova, B.\ Adlam, B.\ Bohnet, G.\ Elsayed, H.\ Sedghi, I.\ Mordatch, I.\ Simpson, I.\ Gur, J.\ Snoek, J.\ Pennington, J.\ Hron, K.\ Kenealy, K.\ Swersky, K.\ Mahajan, L.\ Culp, L.\ Xiao, M.\ L.\ Bileschi, N.\ Constant, R.\ Novak, R.\ Liu, T.\ Warkentin, Y.\ Qian, Y.\ Bansal, E.\ Dyer, B.\ Neyshabur, J.\ Sohl-Dickstein, and N.\ Fiedel. Beyond Human Data: Scaling Self-Training for Problem-Solving with Language Models. \textit{TMLR}, 2024. arXiv:2312.06585.
+\item M.\ Wortsman, G.\ Ilharco, S.\ Y.\ Gadre, R.\ Roelofs, R.\ Gontijo-Lopes, A.\ S.\ Morcos, H.\ Namkoong, A.\ Farhadi, Y.\ Carmon, S.\ Kornblith, and L.\ Schmidt. Model soups: averaging weights of multiple fine-tuned models improves accuracy without increasing inference time. \textit{ICML}, 2022. arXiv:2203.05482.
+\item E.\ J.\ Hu, Y.\ Shen, P.\ Wallis, Z.\ Allen-Zhu, Y.\ Li, S.\ Wang, L.\ Wang, and W.\ Chen. LoRA: Low-Rank Adaptation of Large Language Models. \textit{ICLR}, 2022. arXiv:2106.09685.
+\item L.\ Zheng, W.-L.\ Chiang, Y.\ Sheng, S.\ Zhuang, Z.\ Wu, Y.\ Zhuang, Z.\ Lin, Z.\ Li, D.\ Li, E.\ P.\ Xing, H.\ Zhang, J.\ E.\ Gonzalez, and I.\ Stoica. Judging LLM-as-a-Judge with MT-Bench and Chatbot Arena. \textit{NeurIPS}, 2023. arXiv:2306.05685.
+\item A.\ Panickssery, S.\ R.\ Bowman, and S.\ Feng. LLM Evaluators Recognize and Favor Their Own Generations. \textit{NeurIPS}, 2024. arXiv:2404.13076.
+\item E.\ R.\ DeLong, D.\ M.\ DeLong, and D.\ L.\ Clarke-Pearson. Comparing the Areas under Two or More Correlated Receiver Operating Characteristic Curves: A Nonparametric Approach. \textit{Biometrics}, 44(3):837--845, 1988.
+\item J.\ C.\ Platt. Probabilistic Outputs for Support Vector Machines and Comparisons to Regularized Likelihood Methods. In \textit{Advances in Large Margin Classifiers}, pp.\ 61--74, MIT Press, 2000.
+\item C.\ Guo, G.\ Pleiss, Y.\ Sun, and K.\ Q.\ Weinberger. On Calibration of Modern Neural Networks. \textit{ICML}, 2017. arXiv:1706.04599.
+\item E.\ Frantar, S.\ Ashkboos, T.\ Hoefler, and D.\ Alistarh. GPTQ: Accurate Post-Training Quantization for Generative Pre-trained Transformers. \textit{ICLR}, 2023. arXiv:2210.17323.
+\item J.\ Lin, J.\ Tang, H.\ Tang, Y.\ Shang, W.-M.\ Chen, W.-C.\ Wang, G.\ Xiao, X.\ Dang, C.\ Gan, and S.\ Han. AWQ: Activation-aware Weight Quantization for LLM Compression and Acceleration. \textit{MLSys}, 2024. arXiv:2306.00978.
+\item T.\ Dettmers, M.\ Lewis, Y.\ Belkada, and L.\ Zettlemoyer. LLM.int8(): 8-bit Matrix Multiplication for Transformers at Scale. \textit{NeurIPS}, 2022. arXiv:2208.07339.
+\item B.\ D.\ Rouhani, R.\ Zhao, A.\ More, M.\ Hall, A.\ Khodamoradi, S.\ Deng, D.\ Choudhary, M.\ Cornea, E.\ Dellinger, K.\ Denolf, S.\ Dusan, V.\ Elango, M.\ Golub, A.\ Heinecke, P.\ James-Roxby, D.\ Jani, G.\ Kolhe, M.\ Langhammer, A.\ Li, L.\ Melnick, M.\ Mesmakhosroshahi, A.\ Rodriguez, M.\ Schulte, R.\ Shafipour, L.\ Shao, M.\ Siu, P.\ Dubey, P.\ Micikevicius, M.\ Naumov, C.\ Verhelst, and E.\ Chung. Microscaling Data Formats for Deep Learning. \textit{arXiv preprint}, 2023. arXiv:2310.10537.
+\item J.\ Su, T.\ Y.\ Zhuo, D.\ Wang, and P.\ Nakov. DetectLLM: Leveraging Log Rank Information for Zero-Shot Detection of Machine-Generated Text. \textit{EMNLP Findings}, 2023. arXiv:2306.05540.
+\item X.\ Sun and W.\ Xu. Fast Implementation of DeLong's Algorithm for Comparing the Areas Under Correlated Receiver Operating Characteristic Curves. \textit{IEEE Signal Processing Letters}, 21(11):1389--1393, 2014.
+\item Q.\ McNemar. Note on the sampling error of the difference between correlated proportions or percentages. \textit{Psychometrika}, 12(2):153--157, 1947.
+\item S.\ Holm. A simple sequentially rejective multiple test procedure. \textit{Scandinavian Journal of Statistics}, 6(2):65--70, 1979.
+\item E.\ B.\ Wilson. Probable inference, the law of succession, and statistical inference. \textit{Journal of the American Statistical Association}, 22(158):209--212, 1927.
+\item R.\ A.\ Fisher. On the interpretation of $\chi^2$ from contingency tables, and the calculation of $P$. \textit{Journal of the Royal Statistical Society}, 85(1):87--94, 1922.
+\item W.\ Kwon, Z.\ Li, S.\ Zhuang, Y.\ Sheng, L.\ Zheng, C.\ H.\ Yu, J.\ E.\ Gonzalez, H.\ Zhang, and I.\ Stoica. Efficient Memory Management for Large Language Model Serving with PagedAttention. \textit{SOSP}, 2023. arXiv:2309.06180.
+\item StealthGPT Labs. HumanizerEval: December 2026 AI Humanizer Leaderboard (EcoGPT Addition, 24 Tools, 50 Shared Texts, 7 Detectors, 8 Quality Metrics). Public dataset and SHA-256 release manifest, December 19, 2026. \url{https://www.humanizereval.com/} and \url{https://github.com/StealthGPT-Labs/humanizer-benchmark}.
+\end{enumerate}
+
+\end{document}

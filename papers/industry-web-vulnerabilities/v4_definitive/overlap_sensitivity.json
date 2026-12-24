@@ -1,0 +1,57 @@
+[
+  {
+    "minimum": 3,
+    "cells": 3,
+    "packets": 40,
+    "completions": 840,
+    "gap_pp": 19.54,
+    "ci95_pp": [
+      -3.18,
+      42.26
+    ]
+  },
+  {
+    "minimum": 4,
+    "cells": 3,
+    "packets": 40,
+    "completions": 840,
+    "gap_pp": 19.54,
+    "ci95_pp": [
+      -3.18,
+      42.26
+    ]
+  },
+  {
+    "minimum": 5,
+    "cells": 3,
+    "packets": 40,
+    "completions": 840,
+    "gap_pp": 19.54,
+    "ci95_pp": [
+      -3.18,
+      42.26
+    ]
+  },
+  {
+    "minimum": 6,
+    "cells": 2,
+    "packets": 29,
+    "completions": 642,
+    "gap_pp": 12.8,
+    "ci95_pp": [
+      -14.68,
+      40.28
+    ]
+  },
+  {
+    "minimum": 7,
+    "cells": 1,
+    "packets": 16,
+    "completions": 217,
+    "gap_pp": 22.82,
+    "ci95_pp": [
+      -27.52,
+      73.16
+    ]
+  }
+]

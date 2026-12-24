@@ -1,0 +1,34 @@
+{
+  "lead_completions": 4488,
+  "audit_packets": 240,
+  "original_rate": 0.4396167557932264,
+  "reviewer_a": {
+    "estimate": 0.421537,
+    "ci95_linearized": [
+      0.404474,
+      0.438599
+    ]
+  },
+  "reviewer_b": {
+    "estimate": 0.350942,
+    "ci95_linearized": [
+      0.317396,
+      0.384489
+    ]
+  },
+  "adjudicated": {
+    "estimate": 0.35508,
+    "ci95_linearized": [
+      0.321745,
+      0.388415
+    ]
+  },
+  "paired_a_minus_b": {
+    "estimate": 0.070594,
+    "ci95_linearized": [
+      0.040277,
+      0.100911
+    ]
+  },
+  "n_reviewers_disagree": 21
+}

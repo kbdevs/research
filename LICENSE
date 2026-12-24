@@ -1,0 +1,48 @@
+# Licensing Summary
+
+This public companion repository covers three distinct artifact classes with separate licenses:
+
+## 1. Manuscripts, Abstracts, Figures, and Documentation — CC BY 4.0
+
+All research manuscripts (`.pdf`, `.tex`, `manuscript.md`, `paper.json`), 1-page abstracts,
+vector/raster figures (`figures/`), codebooks, aggregate result tables (`*.json`), and
+documentation in this repository are licensed under the **Creative Commons Attribution 4.0
+International License (CC BY 4.0)**.
+
+Full license text: https://creativecommons.org/licenses/by/4.0/legalcode
+
+## 2. Analysis, Figure-Generation, and Build Scripts — MIT License
+
+Copyright (c) 2026 Karsten Palmer and Nickita Khylkouski
+
+Permission is hereby granted, free of charge, to any person obtaining a copy
+of this software and associated documentation files (the "Software"), to deal
+in the Software without restriction, including without limitation the rights
+to use, copy, modify, merge, publish, distribute, sublicense, and/or sell
+copies of the Software, and to permit persons to whom the Software is
+furnished to do so, subject to the following conditions:
+
+The above copyright notice and this permission notice shall be included in all
+copies or substantial portions of the Software.
+
+THE SOFTWARE IS PROVIDED "AS IS", WITHOUT WARRANTY OF ANY KIND, EXPRESS OR
+IMPLIED, INCLUDING BUT NOT LIMITED TO THE WARRANTIES OF MERCHANTABILITY,
+FITNESS FOR A PARTICULAR PURPOSE AND NONINFRINGEMENT. IN NO EVENT SHALL THE
+AUTHORS OR COPYRIGHT HOLDERS BE LIABLE FOR ANY CLAIM, DAMAGES OR OTHER
+LIABILITY, WHETHER IN AN ACTION OF CONTRACT, TORT OR OTHERWISE, ARISING FROM,
+OUT OF OR IN CONNECTION WITH THE SOFTWARE OR THE USE OR OTHER DEALINGS IN THE
+SOFTWARE.
+
+## 3. External Open-Weights Model Releases (Hosted on Hugging Face)
+
+Model weights referenced by Paper #4 are hosted externally on Hugging Face and are governed
+by their respective model licenses (not MIT or CC BY 4.0):
+
+- **EcoHuman-1 (`ecogpt/humanizer-v195b-nvfp4`):** Derived from `Mistral-Large-Instruct-2411`
+  (122.6B dense) and strictly governed by the **Mistral Research License (MRL-0.1)** —
+  non-commercial research use only unless separately licensed by Mistral AI.
+- **EcoSlop-9B / DualDet-v3-9B (`ecogpt/dualdet-v3-9b`):** Released under the **EcoGPT
+  Attribution License v1.0** (permitting commercial and non-commercial use with mandatory
+  attribution; adapts Apache-2.0 `Qwen/Qwen3.5-9B-Base`, and is NOT licensed under pure
+  Apache-2.0). See the `LICENSE` file in https://huggingface.co/ecogpt/dualdet-v3-9b for
+  complete terms.

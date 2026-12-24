@@ -1,0 +1,81 @@
+cff-version: 1.2.0
+title: "Research Papers: Web Security Measurement, Pharmacoepidemiology, and Adversarial AI-Text Detection (2026 Companion Release)"
+message: "If you use these manuscripts, figures, or replication scripts, please cite the relevant paper(s) listed below."
+type: dataset
+authors:
+  - family-names: Palmer
+    given-names: Karsten
+    email: me@karstenpalmer.com
+    affiliation: "EcoGPT Research / Peak Security"
+  - family-names: Khylkouski
+    given-names: Nickita
+    email: nickitakhy@gmail.com
+    affiliation: "Peak Security"
+date-released: "2026-12-24"
+version: "2026.12-v3.1"
+repository-code: "https://github.com/kbdevs/research"
+license: CC-BY-4.0
+keywords:
+  - cybersecurity measurement
+  - SOC 2 Type II
+  - vulnerability disclosure
+  - drug repurposing
+  - pharmacoepidemiology
+  - AI text detection
+  - adversarial style transfer
+  - preference optimization
+  - NVFP4 quantization
+references:
+  - type: article
+    title: "Does a Public Trust-Center SOC 2 Type II Claim Predict Fewer Web Vulnerabilities or Stronger Disclosure Intake?"
+    authors:
+      - family-names: Palmer
+        given-names: Karsten
+        email: me@karstenpalmer.com
+      - family-names: Khylkouski
+        given-names: Nickita
+        email: nickitakhy@gmail.com
+    year: 2026
+    month: 12
+    doi: "10.5281/zenodo.25583081"
+    url: "https://doi.org/10.5281/zenodo.25583081"
+    notes: "Zenodo Preprint (V3, 17 pages, 6 figures, 29 references)"
+  - type: article
+    title: "Comparing Industries in Automated Web Security Assessments: Measurement, Standardization, and Blinded Archive Audit"
+    authors:
+      - family-names: Khylkouski
+        given-names: Nickita
+        email: nickitakhy@gmail.com
+      - family-names: Palmer
+        given-names: Karsten
+        email: me@karstenpalmer.com
+    year: 2026
+    month: 12
+    doi: "10.5281/zenodo.25583092"
+    url: "https://doi.org/10.5281/zenodo.25583092"
+    notes: "Zenodo Preprint (V4, 14 pages, 4 figures, 24 references)"
+  - type: article
+    title: "Can Patient Reviews Predict New Uses for Existing Drugs? A Temporal Benchmark Across 397,223 Deduplicated Multi-Platform Medication Reviews"
+    authors:
+      - family-names: Palmer
+        given-names: Karsten
+        email: me@karstenpalmer.com
+      - family-names: Khylkouski
+        given-names: Nickita
+        email: nickitakhy@gmail.com
+    year: 2026
+    month: 12
+    doi: "10.5281/zenodo.25583094"
+    url: "https://doi.org/10.5281/zenodo.25583094"
+    notes: "Zenodo Preprint (V2, 19 pages, 6 figures, 32 references)"
+  - type: article
+    title: "Co-Evolution of Fidelity-Preserving Adversarial Style Transfer and Multi-Head AI Text Detection: Scaling Laws, Alignment Pathologies, Commercial Forensics, and Mixed-Precision Deployment"
+    authors:
+      - family-names: Palmer
+        given-names: Karsten
+        email: me@karstenpalmer.com
+    year: 2026
+    month: 12
+    doi: "10.5281/zenodo.25583100"
+    url: "https://doi.org/10.5281/zenodo.25583100"
+    notes: "Zenodo Preprint (V3, 38 pages, 9 figures, 12 tables, 43 references); open weights EcoHuman-1 (https://huggingface.co/ecogpt/humanizer-v195b-nvfp4, MRL-0.1) and EcoSlop-9B (https://huggingface.co/ecogpt/dualdet-v3-9b, EcoGPT Attribution License v1.0)"

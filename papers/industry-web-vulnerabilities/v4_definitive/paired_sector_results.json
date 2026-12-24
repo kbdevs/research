@@ -1,0 +1,75 @@
+{
+  "common_cells": [
+    [
+      "account_portal_saas",
+      "self_registration_trial"
+    ],
+    [
+      "multi_surface",
+      "unauthenticated_only"
+    ],
+    [
+      "public_api_backend",
+      "unauthenticated_only"
+    ]
+  ],
+  "trace_label_agreement": {
+    "packets": 40,
+    "same_surface": 24,
+    "same_access": 36,
+    "same_joint_cell": 24
+  },
+  "frame_n": {
+    "finance": 1224,
+    "real_estate_hospitality": 274
+  },
+  "overlap_frame_n": {
+    "real_estate_hospitality": 162,
+    "finance": 678
+  },
+  "overlap_audit_n": {
+    "real_estate_hospitality": 20,
+    "finance": 20
+  },
+  "overlap_frame_reported_hc": {
+    "finance": 242,
+    "real_estate_hospitality": 89
+  },
+  "frame_standardized_report_rates": {
+    "finance": 0.369167898712457,
+    "real_estate_hospitality": 0.4942884351861777
+  },
+  "report": {
+    "rates": {
+      "real_estate_hospitality": 0.4897674038189054,
+      "finance": 0.39029005859269367
+    },
+    "gap_pp": 9.947734522621172,
+    "conditional_ci95_pp": [
+      -11.851795347693598,
+      31.747264392935936
+    ]
+  },
+  "supported": {
+    "rates": {
+      "real_estate_hospitality": 0.46661030952654536,
+      "finance": 0.27120018252647665
+    },
+    "gap_pp": 19.54101270000687,
+    "conditional_ci95_pp": [
+      -3.1753894738080324,
+      42.25741487382177
+    ]
+  },
+  "paired_change": {
+    "rates": {
+      "real_estate_hospitality": -0.02315709429236,
+      "finance": -0.119089876066217
+    },
+    "gap_pp": 9.5932781773857,
+    "conditional_ci95_pp": [
+      -2.59385099640061,
+      21.78040735117201
+    ]
+  }
+}

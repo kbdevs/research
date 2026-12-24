@@ -1,0 +1,5287 @@
+{
+  "schema_version": "v3_adversarial_remediated",
+  "generated_at_utc": "2026-12-05T04:38:58Z",
+  "privacy_guarantee": "Aggregate-only, strict k>=5 enforced on denominators AND event numerators; zero company names, domains, hosts, family IDs, or run IDs.",
+  "population_ledger": {
+    "total_peak_reports": 25485,
+    "total_automated_runs": 24201,
+    "imported_reports_excluded": 1277,
+    "recon_runs_excluded": 7,
+    "oct_nov_automated_runs": 10977,
+    "nov_2026_runs": 6224,
+    "nov_2026_unique_apex": 6165,
+    "oct_2026_runs": 4753,
+    "oct_2026_unique_apex": 4236,
+    "external_families_total": 5673,
+    "external_stages": {
+      "waiting_for_response": 2314,
+      "in_conversation": 745,
+      "researching_contacts": 2433,
+      "closed": 181
+    },
+    "external_contacted_unique_apex": 3237,
+    "external_engaged_unique_apex": 924,
+    "external_waiting_unique_apex": 2313,
+    "external_overlap_with_runs": 5552,
+    "passive_audited_total": 4435,
+    "wildcards_union_total": 522,
+    "wildcards_pooled_findings": 319,
+    "wildcards_reclassified_union": 324,
+    "wildcards_reclassified_pooled": 209,
+    "onetrust_cookie_excluded_union": 35,
+    "onetrust_cookie_excluded_pooled": 20,
+    "nov_findings_audited": 1800,
+    "oct_ood_audited": 898,
+    "pooled_findings_audited": 2698,
+    "handling_audited": 2024,
+    "handling_engaged_audited": 924,
+    "handling_waiting_audited": 1100,
+    "handling_latency_observed": 551,
+    "handling_engaged_missing_email_latency": 373,
+    "handling_reply_count_median": 2,
+    "handling_reply_count_max": 37,
+    "handling_max_observed_latency_h": 811.3,
+    "bounties_total_records": 157,
+    "bounties_unique_companies": 138,
+    "agreements_total_records": 16,
+    "ipw_waiting_weight": 2.1027,
+    "ipw_engaged_weight": 1.0
+  },
+  "findings_nov": {
+    "n_total": 1800,
+    "overall_hc_rate": 0.4456,
+    "overall_any_rate": 0.61,
+    "type2_vs_other_soc2_pp": -5.23,
+    "type2_vs_other_soc2_p": 0.31486,
+    "tiers": [
+      {
+        "tier": "no_soc2",
+        "label": "No public SOC 2 claim",
+        "n": 1314,
+        "hc_k": 607,
+        "hc_rate": 0.4619,
+        "hc_ci95": [
+          0.4351,
+          0.489
+        ],
+        "delta_vs_none_pp": 0.0,
+        "p_vs_none": null,
+        "crit_rate": 0.1941,
+        "any_rate": 0.6263,
+        "any_ci95": [
+          0.5998,
+          0.6521
+        ],
+        "mean_findings": 1.16,
+        "reachable_n": 1230,
+        "reachable_hc_rate": 0.4626,
+        "median_sub24": 2.0,
+        "median_sub24_ex_trust": 2.0,
+        "k5_numerator_suppressed": false,
+        "q_bh_vs_none": null
+      },
+      {
+        "tier": "soc2_generic_or_trust_only",
+        "label": "Generic SOC 2 / trust portal",
+        "n": 307,
+        "hc_k": 130,
+        "hc_rate": 0.4235,
+        "hc_ci95": [
+          0.3695,
+          0.4793
+        ],
+        "delta_vs_none_pp": -3.85,
+        "p_vs_none": 0.22718,
+        "crit_rate": 0.1922,
+        "any_rate": 0.5831,
+        "any_ci95": [
+          0.5272,
+          0.6369
+        ],
+        "mean_findings": 1.06,
+        "reachable_n": 292,
+        "reachable_hc_rate": 0.4212,
+        "median_sub24": 5.0,
+        "median_sub24_ex_trust": 3.0,
+        "k5_numerator_suppressed": false,
+        "q_bh_vs_none": 0.27628
+      },
+      {
+        "tier": "soc2_type2_unscoped_or_marketing",
+        "label": "Marketing SOC 2 Type II",
+        "n": 31,
+        "hc_k": 11,
+        "hc_rate": 0.3548,
+        "hc_ci95": [
+          0.2112,
+          0.5305
+        ],
+        "delta_vs_none_pp": -10.71,
+        "p_vs_none": 0.27628,
+        "crit_rate": 0.0968,
+        "any_rate": 0.6129,
+        "any_ci95": [
+          0.4382,
+          0.7627
+        ],
+        "mean_findings": 1.03,
+        "reachable_n": 31,
+        "reachable_hc_rate": 0.3548,
+        "median_sub24": 3.0,
+        "median_sub24_ex_trust": 3.0,
+        "k5_numerator_suppressed": false,
+        "q_bh_vs_none": 0.27628
+      },
+      {
+        "tier": "soc2_type2_scope_covered",
+        "label": "Trust-center SOC 2 Type II",
+        "n": 148,
+        "hc_k": 54,
+        "hc_rate": 0.3649,
+        "hc_ci95": [
+          0.2916,
+          0.4449
+        ],
+        "delta_vs_none_pp": -9.71,
+        "p_vs_none": 0.02916,
+        "crit_rate": 0.1419,
+        "any_rate": 0.5203,
+        "any_ci95": [
+          0.4403,
+          0.5992
+        ],
+        "mean_findings": 0.94,
+        "reachable_n": 146,
+        "reachable_hc_rate": 0.363,
+        "median_sub24": 4.0,
+        "median_sub24_ex_trust": 4.0,
+        "k5_numerator_suppressed": false,
+        "q_bh_vs_none": 0.08748
+      }
+    ]
+  },
+  "findings_oct_ood": {
+    "n_total": 898,
+    "overall_hc_rate": 0.3842,
+    "overall_any_rate": 0.5134,
+    "type2_vs_other_soc2_pp": -1.01,
+    "type2_vs_other_soc2_p": 1.0,
+    "tiers": [
+      {
+        "tier": "no_soc2",
+        "label": "No public SOC 2 claim",
+        "n": 766,
+        "hc_k": 288,
+        "hc_rate": 0.376,
+        "hc_ci95": [
+          0.3424,
+          0.4108
+        ],
+        "delta_vs_none_pp": 0.0,
+        "p_vs_none": null,
+        "crit_rate": 0.1932,
+        "any_rate": 0.5091,
+        "any_ci95": [
+          0.4738,
+          0.5444
+        ],
+        "mean_findings": 0.81,
+        "reachable_n": 695,
+        "reachable_hc_rate": 0.3799,
+        "median_sub24": 2.0,
+        "median_sub24_ex_trust": 1.0,
+        "k5_numerator_suppressed": false,
+        "q_bh_vs_none": null
+      },
+      {
+        "tier": "soc2_generic_or_trust_only",
+        "label": "Generic SOC 2 / trust portal",
+        "n": 94,
+        "hc_k": 41,
+        "hc_rate": 0.4362,
+        "hc_ci95": [
+          0.3404,
+          0.537
+        ],
+        "delta_vs_none_pp": 6.02,
+        "p_vs_none": 0.2627,
+        "crit_rate": 0.234,
+        "any_rate": 0.5426,
+        "any_ci95": [
+          0.4422,
+          0.6396
+        ],
+        "mean_findings": 1.01,
+        "reachable_n": 89,
+        "reachable_hc_rate": 0.4494,
+        "median_sub24": 5.0,
+        "median_sub24_ex_trust": 4.0,
+        "k5_numerator_suppressed": false,
+        "q_bh_vs_none": 0.78809
+      },
+      {
+        "tier": "soc2_type2_unscoped_or_marketing",
+        "label": "Marketing SOC 2 Type II",
+        "n": 5,
+        "hc_k": null,
+        "hc_rate": 0.4,
+        "hc_ci95": [
+          0.1176,
+          0.7693
+        ],
+        "delta_vs_none_pp": 2.4,
+        "p_vs_none": 1.0,
+        "crit_rate": 0.2,
+        "any_rate": 0.4,
+        "any_ci95": [
+          0.1176,
+          0.7693
+        ],
+        "mean_findings": 0.8,
+        "reachable_n": 5,
+        "reachable_hc_rate": 0.4,
+        "median_sub24": 4.0,
+        "median_sub24_ex_trust": 4.0,
+        "k5_numerator_suppressed": true,
+        "q_bh_vs_none": 1.0
+      },
+      {
+        "tier": "soc2_type2_scope_covered",
+        "label": "Trust-center SOC 2 Type II",
+        "n": 33,
+        "hc_k": 14,
+        "hc_rate": 0.4242,
+        "hc_ci95": [
+          0.2724,
+          0.5919
+        ],
+        "delta_vs_none_pp": 4.83,
+        "p_vs_none": 0.58618,
+        "crit_rate": 0.1818,
+        "any_rate": 0.5455,
+        "any_ci95": [
+          0.3799,
+          0.7016
+        ],
+        "mean_findings": 0.76,
+        "reachable_n": 33,
+        "reachable_hc_rate": 0.4242,
+        "median_sub24": 4.0,
+        "median_sub24_ex_trust": 3.0,
+        "k5_numerator_suppressed": false,
+        "q_bh_vs_none": 0.87928
+      }
+    ]
+  },
+  "findings_pooled": {
+    "n_total": 2698,
+    "overall_hc_rate": 0.4251,
+    "overall_any_rate": 0.5778,
+    "type2_vs_other_soc2_pp": -4.54,
+    "type2_vs_other_soc2_p": 0.32289,
+    "tiers": [
+      {
+        "tier": "no_soc2",
+        "label": "No public SOC 2 claim",
+        "n": 2080,
+        "hc_k": 895,
+        "hc_rate": 0.4303,
+        "hc_ci95": [
+          0.4092,
+          0.4517
+        ],
+        "delta_vs_none_pp": 0.0,
+        "p_vs_none": null,
+        "crit_rate": 0.1938,
+        "any_rate": 0.5832,
+        "any_ci95": [
+          0.5619,
+          0.6042
+        ],
+        "mean_findings": 1.04,
+        "reachable_n": 1925,
+        "reachable_hc_rate": 0.4327,
+        "median_sub24": 2.0,
+        "median_sub24_ex_trust": 2.0,
+        "k5_numerator_suppressed": false,
+        "q_bh_vs_none": null
+      },
+      {
+        "tier": "soc2_generic_or_trust_only",
+        "label": "Generic SOC 2 / trust portal",
+        "n": 401,
+        "hc_k": 171,
+        "hc_rate": 0.4264,
+        "hc_ci95": [
+          0.379,
+          0.4753
+        ],
+        "delta_vs_none_pp": -0.39,
+        "p_vs_none": 0.91232,
+        "crit_rate": 0.202,
+        "any_rate": 0.5736,
+        "any_ci95": [
+          0.5247,
+          0.621
+        ],
+        "mean_findings": 1.05,
+        "reachable_n": 381,
+        "reachable_hc_rate": 0.4278,
+        "median_sub24": 5.0,
+        "median_sub24_ex_trust": 3.0,
+        "k5_numerator_suppressed": false,
+        "q_bh_vs_none": 0.91232
+      },
+      {
+        "tier": "soc2_type2_unscoped_or_marketing",
+        "label": "Marketing SOC 2 Type II",
+        "n": 36,
+        "hc_k": 13,
+        "hc_rate": 0.3611,
+        "hc_ci95": [
+          0.2248,
+          0.5242
+        ],
+        "delta_vs_none_pp": -6.92,
+        "p_vs_none": 0.49774,
+        "crit_rate": 0.1111,
+        "any_rate": 0.5833,
+        "any_ci95": [
+          0.422,
+          0.7286
+        ],
+        "mean_findings": 1.0,
+        "reachable_n": 36,
+        "reachable_hc_rate": 0.3611,
+        "median_sub24": 3.0,
+        "median_sub24_ex_trust": 3.0,
+        "k5_numerator_suppressed": false,
+        "q_bh_vs_none": 0.74662
+      },
+      {
+        "tier": "soc2_type2_scope_covered",
+        "label": "Trust-center SOC 2 Type II",
+        "n": 181,
+        "hc_k": 68,
+        "hc_rate": 0.3757,
+        "hc_ci95": [
+          0.3084,
+          0.4481
+        ],
+        "delta_vs_none_pp": -5.46,
+        "p_vs_none": 0.15916,
+        "crit_rate": 0.1492,
+        "any_rate": 0.5249,
+        "any_ci95": [
+          0.4524,
+          0.5963
+        ],
+        "mean_findings": 0.91,
+        "reachable_n": 179,
+        "reachable_hc_rate": 0.3743,
+        "median_sub24": 4.0,
+        "median_sub24_ex_trust": 3.0,
+        "k5_numerator_suppressed": false,
+        "q_bh_vs_none": 0.47748
+      }
+    ]
+  },
+  "vendors_pooled": [
+    {
+      "vendor": "no_trust_center",
+      "n": 2156,
+      "hc_k": 923,
+      "hc_rate": 0.4281,
+      "hc_ci95": [
+        0.4074,
+        0.4491
+      ],
+      "type2_share": 0.017,
+      "sec_txt_share": 0.034,
+      "median_sub24": 2.0,
+      "median_sub24_ex_trust": 2.0
+    },
+    {
+      "vendor": "custom_self_hosted",
+      "n": 240,
+      "hc_k": 118,
+      "hc_rate": 0.4917,
+      "hc_ci95": [
+        0.429,
+        0.5545
+      ],
+      "type2_share": 0.354,
+      "sec_txt_share": 0.1,
+      "median_sub24": 4.0,
+      "median_sub24_ex_trust": 3.0
+    },
+    {
+      "vendor": "vanta",
+      "n": 166,
+      "hc_k": 62,
+      "hc_rate": 0.3735,
+      "hc_ci95": [
+        0.3035,
+        0.4492
+      ],
+      "type2_share": 0.108,
+      "sec_txt_share": 0.145,
+      "median_sub24": 5.0,
+      "median_sub24_ex_trust": 3.0
+    },
+    {
+      "vendor": "safebase",
+      "n": 68,
+      "hc_k": 21,
+      "hc_rate": 0.3088,
+      "hc_ci95": [
+        0.2117,
+        0.4264
+      ],
+      "type2_share": 0.721,
+      "sec_txt_share": 0.103,
+      "median_sub24": 6.0,
+      "median_sub24_ex_trust": 4.0
+    },
+    {
+      "vendor": "drata",
+      "n": 36,
+      "hc_k": 16,
+      "hc_rate": 0.4444,
+      "hc_ci95": [
+        0.2954,
+        0.6042
+      ],
+      "type2_share": 0.472,
+      "sec_txt_share": 0.111,
+      "median_sub24": 6.0,
+      "median_sub24_ex_trust": 4.0
+    },
+    {
+      "vendor": "other_named_vendors",
+      "n": 32,
+      "hc_k": 7,
+      "hc_rate": 0.2188,
+      "hc_ci95": [
+        0.1102,
+        0.3875
+      ],
+      "type2_share": 0.375,
+      "sec_txt_share": 0.094,
+      "median_sub24": 4.5,
+      "median_sub24_ex_trust": 3.0
+    }
+  ],
+  "vendors_nov": [
+    {
+      "vendor": "no_trust_center",
+      "n": 1374,
+      "hc_k": 627,
+      "hc_rate": 0.4563,
+      "hc_ci95": [
+        0.4302,
+        0.4828
+      ],
+      "type2_share": 0.023,
+      "sec_txt_share": 0.039,
+      "median_sub24": 2.0,
+      "median_sub24_ex_trust": 2.0
+    },
+    {
+      "vendor": "custom_self_hosted",
+      "n": 185,
+      "hc_k": 92,
+      "hc_rate": 0.4973,
+      "hc_ci95": [
+        0.426,
+        0.5687
+      ],
+      "type2_share": 0.368,
+      "sec_txt_share": 0.092,
+      "median_sub24": 4.0,
+      "median_sub24_ex_trust": 3.5
+    },
+    {
+      "vendor": "vanta",
+      "n": 132,
+      "hc_k": 49,
+      "hc_rate": 0.3712,
+      "hc_ci95": [
+        0.2935,
+        0.4562
+      ],
+      "type2_share": 0.121,
+      "sec_txt_share": 0.167,
+      "median_sub24": 5.0,
+      "median_sub24_ex_trust": 3.0
+    },
+    {
+      "vendor": "safebase",
+      "n": 55,
+      "hc_k": 15,
+      "hc_rate": 0.2727,
+      "hc_ci95": [
+        0.1728,
+        0.4023
+      ],
+      "type2_share": 0.673,
+      "sec_txt_share": 0.109,
+      "median_sub24": 6.0,
+      "median_sub24_ex_trust": 4.0
+    },
+    {
+      "vendor": "drata",
+      "n": 27,
+      "hc_k": 12,
+      "hc_rate": 0.4444,
+      "hc_ci95": [
+        0.2759,
+        0.6269
+      ],
+      "type2_share": 0.556,
+      "sec_txt_share": 0.148,
+      "median_sub24": 5.5,
+      "median_sub24_ex_trust": 4.5
+    },
+    {
+      "vendor": "other_named_vendors",
+      "n": 27,
+      "hc_k": 7,
+      "hc_rate": 0.2593,
+      "hc_ci95": [
+        0.1317,
+        0.4468
+      ],
+      "type2_share": 0.444,
+      "sec_txt_share": 0.111,
+      "median_sub24": 5.0,
+      "median_sub24_ex_trust": 4.0
+    }
+  ],
+  "sprawl_spectrum": [
+    {
+      "bin": "0",
+      "n": 476,
+      "hc_rate": 0.3761,
+      "hc_ci95": [
+        0.3337,
+        0.4204
+      ],
+      "type2_share": 0.042,
+      "type2_n": 20,
+      "type2_hc_rate": 0.4
+    },
+    {
+      "bin": "1-2",
+      "n": 900,
+      "hc_rate": 0.4078,
+      "hc_ci95": [
+        0.3761,
+        0.4402
+      ],
+      "type2_share": 0.0478,
+      "type2_n": 43,
+      "type2_hc_rate": 0.3721
+    },
+    {
+      "bin": "3-5",
+      "n": 772,
+      "hc_rate": 0.4598,
+      "hc_ci95": [
+        0.425,
+        0.4951
+      ],
+      "type2_share": 0.0997,
+      "type2_n": 77,
+      "type2_hc_rate": 0.4026
+    },
+    {
+      "bin": "6+",
+      "n": 231,
+      "hc_rate": 0.4545,
+      "hc_ci95": [
+        0.3916,
+        0.519
+      ],
+      "type2_share": 0.0952,
+      "type2_n": 22,
+      "type2_hc_rate": 0.2727
+    }
+  ],
+  "ascertainment_check": {
+    "n_same_rows": 2698,
+    "ops_registry_vdp_note": {
+      "n_present": 267,
+      "rate_present": 0.9213,
+      "n_absent": 2431,
+      "rate_absent": 0.3706,
+      "diff_pp": 55.07,
+      "ci95_pp": [
+        51.32,
+        58.83
+      ],
+      "p": 0.0
+    },
+    "ops_registry_vdp_within_registry": {
+      "n_present": 267,
+      "rate_present": 0.9213,
+      "n_absent": 831,
+      "rate_absent": 0.9446,
+      "diff_pp": -2.33,
+      "ci95_pp": [
+        -5.91,
+        1.25
+      ],
+      "p": 0.185503
+    },
+    "ops_registry_any_family": {
+      "n_present": 1098,
+      "rate_present": 0.939,
+      "n_absent": 1600,
+      "rate_absent": 0.0725,
+      "diff_pp": 86.65,
+      "ci95_pp": [
+        84.75,
+        88.55
+      ],
+      "p": 0.0
+    },
+    "blind_public_security_txt": {
+      "n_present": 135,
+      "rate_present": 0.2741,
+      "n_absent": 2563,
+      "rate_absent": 0.4331,
+      "diff_pp": -15.9,
+      "ci95_pp": [
+        -23.67,
+        -8.14
+      ],
+      "p": 0.000233,
+      "q_bh": 0.00093
+    },
+    "blind_public_vdp_or_bounty": {
+      "n_present": 205,
+      "rate_present": 0.3268,
+      "n_absent": 2493,
+      "rate_absent": 0.4332,
+      "diff_pp": -10.64,
+      "ci95_pp": [
+        -17.35,
+        -3.93
+      ],
+      "p": 0.003219,
+      "q_bh": 0.00644
+    },
+    "blind_public_vdp_ex_sectxt": {
+      "n_present": 70,
+      "rate_present": 0.4286,
+      "n_absent": 2628,
+      "rate_absent": 0.425,
+      "diff_pp": 0.35,
+      "ci95_pp": [
+        -11.39,
+        12.1
+      ],
+      "p": 1.0
+    },
+    "blind_trust_center_type2": {
+      "n_present": 181,
+      "rate_present": 0.3757,
+      "n_absent": 2517,
+      "rate_absent": 0.4287,
+      "diff_pp": -5.3,
+      "ci95_pp": [
+        -12.62,
+        2.02
+      ],
+      "p": 0.185663,
+      "q_bh": 0.18566
+    },
+    "blind_named_trust_vendor": {
+      "n_present": 302,
+      "rate_present": 0.351,
+      "n_absent": 2396,
+      "rate_absent": 0.4345,
+      "diff_pp": -8.35,
+      "ci95_pp": [
+        -14.09,
+        -2.61
+      ],
+      "p": 0.006502,
+      "q_bh": 0.00867
+    },
+    "named_vendors_median_sub24": 5.0
+  },
+  "interaction_2x2": {
+    "n_non_wildcard": 2379,
+    "threshold_subdomains_ex_trust": 4,
+    "cells": {
+      "small_footprint__no_type2_tc": {
+        "n": 1613,
+        "hc_k": 658,
+        "hc_rate": 0.4079,
+        "hc_ci95": [
+          0.3842,
+          0.4321
+        ]
+      },
+      "small_footprint__type2_tc": {
+        "n": 84,
+        "hc_k": 30,
+        "hc_rate": 0.3571,
+        "hc_ci95": [
+          0.263,
+          0.4638
+        ]
+      },
+      "large_footprint__no_type2_tc": {
+        "n": 604,
+        "hc_k": 287,
+        "hc_rate": 0.4752,
+        "hc_ci95": [
+          0.4356,
+          0.515
+        ]
+      },
+      "large_footprint__type2_tc": {
+        "n": 78,
+        "hc_k": 31,
+        "hc_rate": 0.3974,
+        "hc_ci95": [
+          0.2961,
+          0.5084
+        ]
+      }
+    },
+    "ols_interaction": {
+      "intercept": {
+        "coef": 0.4252,
+        "pp": 42.52,
+        "se": 0.0147,
+        "ci95_pp": [
+          39.64,
+          45.39
+        ],
+        "p": 0.0
+      },
+      "large_footprint": {
+        "coef": 0.0632,
+        "pp": 6.32,
+        "se": 0.0238,
+        "ci95_pp": [
+          1.65,
+          11.0
+        ],
+        "p": 0.00797
+      },
+      "type2_tc": {
+        "coef": -0.0579,
+        "pp": -5.79,
+        "se": 0.0543,
+        "ci95_pp": [
+          -16.43,
+          4.85
+        ],
+        "p": 0.28626
+      },
+      "interaction_large_x_type2": {
+        "coef": -0.0264,
+        "pp": -2.64,
+        "se": 0.0801,
+        "ci95_pp": [
+          -18.34,
+          13.06
+        ],
+        "p": 0.74152
+      },
+      "is_oct_wave": {
+        "coef": -0.0474,
+        "pp": -4.74,
+        "se": 0.0216,
+        "ci95_pp": [
+          -8.96,
+          -0.51
+        ],
+        "p": 0.02806
+      }
+    },
+    "continuous_interaction": {
+      "intercept": {
+        "coef": 0.3852,
+        "pp": 38.52,
+        "se": 0.0212,
+        "ci95_pp": [
+          34.37,
+          42.67
+        ],
+        "p": 0.0
+      },
+      "log_sub24_ex_trust": {
+        "coef": 0.055,
+        "pp": 5.5,
+        "se": 0.0158,
+        "ci95_pp": [
+          2.4,
+          8.61
+        ],
+        "p": 0.00051
+      },
+      "type2_tc": {
+        "coef": 0.0374,
+        "pp": 3.74,
+        "se": 0.089,
+        "ci95_pp": [
+          -13.7,
+          21.18
+        ],
+        "p": 0.67424
+      },
+      "interaction_logfp_x_type2": {
+        "coef": -0.0846,
+        "pp": -8.46,
+        "se": 0.0619,
+        "ci95_pp": [
+          -20.59,
+          3.68
+        ],
+        "p": 0.17192
+      },
+      "is_oct_wave": {
+        "coef": -0.0447,
+        "pp": -4.47,
+        "se": 0.0216,
+        "ci95_pp": [
+          -8.7,
+          -0.23
+        ],
+        "p": 0.0386
+      }
+    }
+  },
+  "gelbach_findings": {
+    "n": 2698,
+    "n_boot": 500,
+    "beta_base_pp": -6.69,
+    "beta_base_ci95_pp": [
+      -13.47,
+      1.13
+    ],
+    "beta_full_pp": -0.63,
+    "beta_full_ci95_pp": [
+      -11.09,
+      8.36
+    ],
+    "total_explained_pp": -6.06,
+    "sum_deltas_pp": -6.06,
+    "share_explained_pct": 90.5,
+    "blocks": {
+      "surface_and_footprint": {
+        "delta_pp": 2.02,
+        "ci95_pp": [
+          0.48,
+          3.76
+        ],
+        "share_of_base_pct": -30.1
+      },
+      "http_dns_hygiene": {
+        "delta_pp": -2.35,
+        "ci95_pp": [
+          -4.56,
+          -0.41
+        ],
+        "share_of_base_pct": 35.2
+      },
+      "disclosure_readiness": {
+        "delta_pp": -1.82,
+        "ci95_pp": [
+          -3.76,
+          -0.16
+        ],
+        "share_of_base_pct": 27.3
+      },
+      "vendor_and_cert_stack": {
+        "delta_pp": -3.9,
+        "ci95_pp": [
+          -9.99,
+          2.16
+        ],
+        "share_of_base_pct": 58.3
+      }
+    },
+    "base_controls": [
+      "is_oct_wave",
+      "t_generic",
+      "t_type2_mkt"
+    ],
+    "block_variables": {
+      "surface_and_footprint": [
+        "log_sub24_ex_trust",
+        "has_nonprod",
+        "has_api_sub",
+        "has_sso_auth_sub",
+        "log_txt_saas",
+        "dns_wildcard"
+      ],
+      "http_dns_hygiene": [
+        "home_reachable",
+        "sec_header_count",
+        "has_hsts",
+        "has_csp",
+        "has_dmarc",
+        "has_caa",
+        "has_status_page",
+        "mx_ent_seg"
+      ],
+      "disclosure_readiness": [
+        "has_security_txt",
+        "has_vdp_ex_sectxt"
+      ],
+      "vendor_and_cert_stack": [
+        "has_named_vendor",
+        "has_iso27001",
+        "has_hipaa_or_pci"
+      ]
+    }
+  },
+  "lpm_nov": {
+    "M1_unadjusted": {
+      "intercept": {
+        "coef": 0.4619,
+        "pp": 46.19,
+        "se": 0.0138,
+        "ci95_pp": [
+          43.5,
+          48.89
+        ],
+        "p": 0.0
+      },
+      "t_type2_tc": {
+        "coef": -0.0971,
+        "pp": -9.71,
+        "se": 0.0419,
+        "ci95_pp": [
+          -17.93,
+          -1.49
+        ],
+        "p": 0.02062
+      },
+      "t_type2_mkt": {
+        "coef": -0.1071,
+        "pp": -10.71,
+        "se": 0.0871,
+        "ci95_pp": [
+          -27.79,
+          6.37
+        ],
+        "p": 0.21893
+      },
+      "t_generic": {
+        "coef": -0.0385,
+        "pp": -3.85,
+        "se": 0.0314,
+        "ci95_pp": [
+          -10.01,
+          2.31
+        ],
+        "p": 0.22036
+      }
+    },
+    "M2_hygiene_footprint": {
+      "intercept": {
+        "coef": 0.4346,
+        "pp": 43.46,
+        "se": 0.064,
+        "ci95_pp": [
+          30.91,
+          56.01
+        ],
+        "p": 0.0
+      },
+      "t_type2_tc": {
+        "coef": -0.0725,
+        "pp": -7.25,
+        "se": 0.0436,
+        "ci95_pp": [
+          -15.78,
+          1.29
+        ],
+        "p": 0.09615
+      },
+      "t_type2_mkt": {
+        "coef": -0.0735,
+        "pp": -7.35,
+        "se": 0.0894,
+        "ci95_pp": [
+          -24.87,
+          10.17
+        ],
+        "p": 0.41104
+      },
+      "t_generic": {
+        "coef": -0.0202,
+        "pp": -2.02,
+        "se": 0.0329,
+        "ci95_pp": [
+          -8.47,
+          4.43
+        ],
+        "p": 0.54007
+      },
+      "log_sub24_ex_trust": {
+        "coef": 0.0545,
+        "pp": 5.45,
+        "se": 0.03,
+        "ci95_pp": [
+          -0.43,
+          11.33
+        ],
+        "p": 0.06904
+      },
+      "has_nonprod": {
+        "coef": 0.0847,
+        "pp": 8.47,
+        "se": 0.0318,
+        "ci95_pp": [
+          2.24,
+          14.71
+        ],
+        "p": 0.00769
+      },
+      "has_api_sub": {
+        "coef": -0.0147,
+        "pp": -1.47,
+        "se": 0.032,
+        "ci95_pp": [
+          -7.75,
+          4.81
+        ],
+        "p": 0.64607
+      },
+      "has_sso_auth_sub": {
+        "coef": -0.0291,
+        "pp": -2.91,
+        "se": 0.0337,
+        "ci95_pp": [
+          -9.51,
+          3.7
+        ],
+        "p": 0.38858
+      },
+      "log_txt_saas": {
+        "coef": -0.0145,
+        "pp": -1.45,
+        "se": 0.0247,
+        "ci95_pp": [
+          -6.29,
+          3.39
+        ],
+        "p": 0.55804
+      },
+      "dns_wildcard": {
+        "coef": 0.1656,
+        "pp": 16.56,
+        "se": 0.0535,
+        "ci95_pp": [
+          6.08,
+          27.05
+        ],
+        "p": 0.00196
+      },
+      "home_reachable": {
+        "coef": 0.0367,
+        "pp": 3.67,
+        "se": 0.0524,
+        "ci95_pp": [
+          -6.59,
+          13.94
+        ],
+        "p": 0.48324
+      },
+      "sec_header_count": {
+        "coef": 0.0005,
+        "pp": 0.05,
+        "se": 0.0105,
+        "ci95_pp": [
+          -2.01,
+          2.1
+        ],
+        "p": 0.96341
+      },
+      "has_hsts": {
+        "coef": -0.0515,
+        "pp": -5.15,
+        "se": 0.0349,
+        "ci95_pp": [
+          -12.0,
+          1.7
+        ],
+        "p": 0.14049
+      },
+      "has_csp": {
+        "coef": -0.0387,
+        "pp": -3.87,
+        "se": 0.0347,
+        "ci95_pp": [
+          -10.66,
+          2.93
+        ],
+        "p": 0.26457
+      },
+      "has_dmarc": {
+        "coef": -0.0187,
+        "pp": -1.87,
+        "se": 0.0468,
+        "ci95_pp": [
+          -11.04,
+          7.3
+        ],
+        "p": 0.68901
+      },
+      "has_caa": {
+        "coef": -0.0486,
+        "pp": -4.86,
+        "se": 0.0354,
+        "ci95_pp": [
+          -11.8,
+          2.07
+        ],
+        "p": 0.16946
+      },
+      "has_status_page": {
+        "coef": -0.0484,
+        "pp": -4.84,
+        "se": 0.0324,
+        "ci95_pp": [
+          -11.19,
+          1.52
+        ],
+        "p": 0.13557
+      },
+      "mx_ent_seg": {
+        "coef": 0.063,
+        "pp": 6.3,
+        "se": 0.0344,
+        "ci95_pp": [
+          -0.44,
+          13.04
+        ],
+        "p": 0.06678
+      }
+    },
+    "M3_controls_ex_vendor": {
+      "intercept": {
+        "coef": 0.4279,
+        "pp": 42.79,
+        "se": 0.064,
+        "ci95_pp": [
+          30.23,
+          55.34
+        ],
+        "p": 0.0
+      },
+      "t_type2_tc": {
+        "coef": -0.0719,
+        "pp": -7.19,
+        "se": 0.0487,
+        "ci95_pp": [
+          -16.75,
+          2.36
+        ],
+        "p": 0.13994
+      },
+      "t_type2_mkt": {
+        "coef": -0.069,
+        "pp": -6.9,
+        "se": 0.0912,
+        "ci95_pp": [
+          -24.78,
+          10.98
+        ],
+        "p": 0.44917
+      },
+      "t_generic": {
+        "coef": -0.0162,
+        "pp": -1.62,
+        "se": 0.0333,
+        "ci95_pp": [
+          -8.16,
+          4.92
+        ],
+        "p": 0.62703
+      },
+      "log_sub24_ex_trust": {
+        "coef": 0.0564,
+        "pp": 5.64,
+        "se": 0.03,
+        "ci95_pp": [
+          -0.24,
+          11.51
+        ],
+        "p": 0.06006
+      },
+      "has_nonprod": {
+        "coef": 0.0801,
+        "pp": 8.01,
+        "se": 0.0319,
+        "ci95_pp": [
+          1.76,
+          14.26
+        ],
+        "p": 0.01195
+      },
+      "has_api_sub": {
+        "coef": -0.0147,
+        "pp": -1.47,
+        "se": 0.0321,
+        "ci95_pp": [
+          -7.76,
+          4.81
+        ],
+        "p": 0.64602
+      },
+      "has_sso_auth_sub": {
+        "coef": -0.0283,
+        "pp": -2.83,
+        "se": 0.0338,
+        "ci95_pp": [
+          -9.45,
+          3.79
+        ],
+        "p": 0.40161
+      },
+      "log_txt_saas": {
+        "coef": -0.0126,
+        "pp": -1.26,
+        "se": 0.0247,
+        "ci95_pp": [
+          -6.11,
+          3.59
+        ],
+        "p": 0.61048
+      },
+      "dns_wildcard": {
+        "coef": 0.1604,
+        "pp": 16.04,
+        "se": 0.0534,
+        "ci95_pp": [
+          5.58,
+          26.51
+        ],
+        "p": 0.00266
+      },
+      "home_reachable": {
+        "coef": 0.0392,
+        "pp": 3.92,
+        "se": 0.0523,
+        "ci95_pp": [
+          -6.33,
+          14.18
+        ],
+        "p": 0.45344
+      },
+      "sec_header_count": {
+        "coef": 0.0021,
+        "pp": 0.21,
+        "se": 0.0105,
+        "ci95_pp": [
+          -1.84,
+          2.27
+        ],
+        "p": 0.83824
+      },
+      "has_hsts": {
+        "coef": -0.053,
+        "pp": -5.3,
+        "se": 0.0349,
+        "ci95_pp": [
+          -12.14,
+          1.54
+        ],
+        "p": 0.12858
+      },
+      "has_csp": {
+        "coef": -0.0393,
+        "pp": -3.93,
+        "se": 0.0346,
+        "ci95_pp": [
+          -10.71,
+          2.85
+        ],
+        "p": 0.25574
+      },
+      "has_dmarc": {
+        "coef": -0.0173,
+        "pp": -1.73,
+        "se": 0.0468,
+        "ci95_pp": [
+          -10.89,
+          7.44
+        ],
+        "p": 0.71215
+      },
+      "has_caa": {
+        "coef": -0.0422,
+        "pp": -4.22,
+        "se": 0.0355,
+        "ci95_pp": [
+          -11.18,
+          2.73
+        ],
+        "p": 0.2341
+      },
+      "has_status_page": {
+        "coef": -0.041,
+        "pp": -4.1,
+        "se": 0.0325,
+        "ci95_pp": [
+          -10.48,
+          2.28
+        ],
+        "p": 0.20742
+      },
+      "mx_ent_seg": {
+        "coef": 0.0623,
+        "pp": 6.23,
+        "se": 0.0344,
+        "ci95_pp": [
+          -0.5,
+          12.96
+        ],
+        "p": 0.06982
+      },
+      "has_security_txt": {
+        "coef": -0.139,
+        "pp": -13.9,
+        "se": 0.0469,
+        "ci95_pp": [
+          -23.08,
+          -4.71
+        ],
+        "p": 0.00303
+      },
+      "has_vdp_ex_sectxt": {
+        "coef": 0.0579,
+        "pp": 5.79,
+        "se": 0.0688,
+        "ci95_pp": [
+          -7.69,
+          19.27
+        ],
+        "p": 0.39981
+      },
+      "has_iso27001": {
+        "coef": -0.0058,
+        "pp": -0.58,
+        "se": 0.0509,
+        "ci95_pp": [
+          -10.56,
+          9.4
+        ],
+        "p": 0.90916
+      },
+      "has_hipaa_or_pci": {
+        "coef": 0.0033,
+        "pp": 0.33,
+        "se": 0.0446,
+        "ci95_pp": [
+          -8.41,
+          9.08
+        ],
+        "p": 0.94061
+      }
+    },
+    "M4_full_gelbach_match": {
+      "intercept": {
+        "coef": 0.4248,
+        "pp": 42.48,
+        "se": 0.0638,
+        "ci95_pp": [
+          29.98,
+          54.99
+        ],
+        "p": 0.0
+      },
+      "t_type2_tc": {
+        "coef": -0.019,
+        "pp": -1.9,
+        "se": 0.0559,
+        "ci95_pp": [
+          -12.85,
+          9.05
+        ],
+        "p": 0.73378
+      },
+      "t_type2_mkt": {
+        "coef": -0.0692,
+        "pp": -6.92,
+        "se": 0.0913,
+        "ci95_pp": [
+          -24.82,
+          10.98
+        ],
+        "p": 0.44873
+      },
+      "t_generic": {
+        "coef": 0.0331,
+        "pp": 3.31,
+        "se": 0.0407,
+        "ci95_pp": [
+          -4.66,
+          11.28
+        ],
+        "p": 0.41613
+      },
+      "log_sub24_ex_trust": {
+        "coef": 0.0572,
+        "pp": 5.72,
+        "se": 0.03,
+        "ci95_pp": [
+          -0.15,
+          11.6
+        ],
+        "p": 0.05623
+      },
+      "has_nonprod": {
+        "coef": 0.0774,
+        "pp": 7.74,
+        "se": 0.032,
+        "ci95_pp": [
+          1.48,
+          14.01
+        ],
+        "p": 0.01543
+      },
+      "has_api_sub": {
+        "coef": -0.0177,
+        "pp": -1.77,
+        "se": 0.0321,
+        "ci95_pp": [
+          -8.07,
+          4.52
+        ],
+        "p": 0.58117
+      },
+      "has_sso_auth_sub": {
+        "coef": -0.0255,
+        "pp": -2.55,
+        "se": 0.0338,
+        "ci95_pp": [
+          -9.17,
+          4.08
+        ],
+        "p": 0.45155
+      },
+      "log_txt_saas": {
+        "coef": -0.0101,
+        "pp": -1.01,
+        "se": 0.0247,
+        "ci95_pp": [
+          -5.85,
+          3.84
+        ],
+        "p": 0.68361
+      },
+      "dns_wildcard": {
+        "coef": 0.146,
+        "pp": 14.6,
+        "se": 0.0536,
+        "ci95_pp": [
+          4.09,
+          25.11
+        ],
+        "p": 0.0065
+      },
+      "home_reachable": {
+        "coef": 0.039,
+        "pp": 3.9,
+        "se": 0.0521,
+        "ci95_pp": [
+          -6.32,
+          14.12
+        ],
+        "p": 0.45439
+      },
+      "sec_header_count": {
+        "coef": 0.0021,
+        "pp": 0.21,
+        "se": 0.0105,
+        "ci95_pp": [
+          -1.85,
+          2.26
+        ],
+        "p": 0.84325
+      },
+      "has_hsts": {
+        "coef": -0.0532,
+        "pp": -5.32,
+        "se": 0.0349,
+        "ci95_pp": [
+          -12.15,
+          1.52
+        ],
+        "p": 0.12741
+      },
+      "has_csp": {
+        "coef": -0.0393,
+        "pp": -3.93,
+        "se": 0.0347,
+        "ci95_pp": [
+          -10.73,
+          2.86
+        ],
+        "p": 0.25659
+      },
+      "has_dmarc": {
+        "coef": -0.0166,
+        "pp": -1.66,
+        "se": 0.0466,
+        "ci95_pp": [
+          -10.79,
+          7.46
+        ],
+        "p": 0.72124
+      },
+      "has_caa": {
+        "coef": -0.041,
+        "pp": -4.1,
+        "se": 0.0354,
+        "ci95_pp": [
+          -11.04,
+          2.83
+        ],
+        "p": 0.24586
+      },
+      "has_status_page": {
+        "coef": -0.0326,
+        "pp": -3.26,
+        "se": 0.0327,
+        "ci95_pp": [
+          -9.68,
+          3.16
+        ],
+        "p": 0.31957
+      },
+      "mx_ent_seg": {
+        "coef": 0.0602,
+        "pp": 6.02,
+        "se": 0.0343,
+        "ci95_pp": [
+          -0.7,
+          12.73
+        ],
+        "p": 0.07923
+      },
+      "has_security_txt": {
+        "coef": -0.1365,
+        "pp": -13.65,
+        "se": 0.0468,
+        "ci95_pp": [
+          -22.82,
+          -4.48
+        ],
+        "p": 0.00353
+      },
+      "has_vdp_ex_sectxt": {
+        "coef": 0.0371,
+        "pp": 3.71,
+        "se": 0.0688,
+        "ci95_pp": [
+          -9.77,
+          17.19
+        ],
+        "p": 0.58981
+      },
+      "has_iso27001": {
+        "coef": -0.0074,
+        "pp": -0.74,
+        "se": 0.0508,
+        "ci95_pp": [
+          -10.69,
+          9.22
+        ],
+        "p": 0.88452
+      },
+      "has_hipaa_or_pci": {
+        "coef": -0.0008,
+        "pp": -0.08,
+        "se": 0.0445,
+        "ci95_pp": [
+          -8.8,
+          8.65
+        ],
+        "p": 0.98597
+      },
+      "has_named_vendor": {
+        "coef": -0.0952,
+        "pp": -9.52,
+        "se": 0.0464,
+        "ci95_pp": [
+          -18.61,
+          -0.43
+        ],
+        "p": 0.04014
+      }
+    }
+  },
+  "lpm_pooled": {
+    "M1_unadjusted": {
+      "intercept": {
+        "coef": 0.4547,
+        "pp": 45.47,
+        "se": 0.0133,
+        "ci95_pp": [
+          42.86,
+          48.08
+        ],
+        "p": 0.0
+      },
+      "t_type2_tc": {
+        "coef": -0.0669,
+        "pp": -6.69,
+        "se": 0.038,
+        "ci95_pp": [
+          -14.14,
+          0.76
+        ],
+        "p": 0.07826
+      },
+      "t_type2_mkt": {
+        "coef": -0.0844,
+        "pp": -8.44,
+        "se": 0.0812,
+        "ci95_pp": [
+          -24.36,
+          7.48
+        ],
+        "p": 0.29897
+      },
+      "t_generic": {
+        "coef": -0.0127,
+        "pp": -1.27,
+        "se": 0.0272,
+        "ci95_pp": [
+          -6.61,
+          4.06
+        ],
+        "p": 0.64015
+      },
+      "is_oct_wave": {
+        "coef": -0.0662,
+        "pp": -6.62,
+        "se": 0.0203,
+        "ci95_pp": [
+          -10.6,
+          -2.64
+        ],
+        "p": 0.0011
+      }
+    },
+    "M2_hygiene_footprint": {
+      "intercept": {
+        "coef": 0.379,
+        "pp": 37.9,
+        "se": 0.0513,
+        "ci95_pp": [
+          27.86,
+          47.95
+        ],
+        "p": 0.0
+      },
+      "t_type2_tc": {
+        "coef": -0.0558,
+        "pp": -5.58,
+        "se": 0.0394,
+        "ci95_pp": [
+          -13.3,
+          2.15
+        ],
+        "p": 0.15733
+      },
+      "t_type2_mkt": {
+        "coef": -0.0685,
+        "pp": -6.85,
+        "se": 0.0825,
+        "ci95_pp": [
+          -23.02,
+          9.32
+        ],
+        "p": 0.40627
+      },
+      "t_generic": {
+        "coef": -0.0027,
+        "pp": -0.27,
+        "se": 0.0289,
+        "ci95_pp": [
+          -5.94,
+          5.41
+        ],
+        "p": 0.9267
+      },
+      "is_oct_wave": {
+        "coef": -0.0658,
+        "pp": -6.58,
+        "se": 0.0207,
+        "ci95_pp": [
+          -10.64,
+          -2.52
+        ],
+        "p": 0.00148
+      },
+      "log_sub24_ex_trust": {
+        "coef": 0.0629,
+        "pp": 6.29,
+        "se": 0.0241,
+        "ci95_pp": [
+          1.57,
+          11.0
+        ],
+        "p": 0.00899
+      },
+      "has_nonprod": {
+        "coef": 0.062,
+        "pp": 6.2,
+        "se": 0.0262,
+        "ci95_pp": [
+          1.06,
+          11.33
+        ],
+        "p": 0.01797
+      },
+      "has_api_sub": {
+        "coef": -0.0059,
+        "pp": -0.59,
+        "se": 0.0272,
+        "ci95_pp": [
+          -5.92,
+          4.75
+        ],
+        "p": 0.82941
+      },
+      "has_sso_auth_sub": {
+        "coef": -0.0421,
+        "pp": -4.21,
+        "se": 0.0286,
+        "ci95_pp": [
+          -9.81,
+          1.39
+        ],
+        "p": 0.14025
+      },
+      "log_txt_saas": {
+        "coef": 0.0055,
+        "pp": 0.55,
+        "se": 0.0197,
+        "ci95_pp": [
+          -3.3,
+          4.41
+        ],
+        "p": 0.77823
+      },
+      "dns_wildcard": {
+        "coef": 0.127,
+        "pp": 12.7,
+        "se": 0.0438,
+        "ci95_pp": [
+          4.12,
+          21.28
+        ],
+        "p": 0.00372
+      },
+      "home_reachable": {
+        "coef": 0.0547,
+        "pp": 5.47,
+        "se": 0.0396,
+        "ci95_pp": [
+          -2.3,
+          13.23
+        ],
+        "p": 0.16739
+      },
+      "sec_header_count": {
+        "coef": 0.0055,
+        "pp": 0.55,
+        "se": 0.0085,
+        "ci95_pp": [
+          -1.11,
+          2.21
+        ],
+        "p": 0.5177
+      },
+      "has_hsts": {
+        "coef": -0.0604,
+        "pp": -6.04,
+        "se": 0.0287,
+        "ci95_pp": [
+          -11.67,
+          -0.42
+        ],
+        "p": 0.03531
+      },
+      "has_csp": {
+        "coef": -0.0373,
+        "pp": -3.73,
+        "se": 0.0279,
+        "ci95_pp": [
+          -9.21,
+          1.75
+        ],
+        "p": 0.18225
+      },
+      "has_dmarc": {
+        "coef": -0.0048,
+        "pp": -0.48,
+        "se": 0.0382,
+        "ci95_pp": [
+          -7.97,
+          7.02
+        ],
+        "p": 0.90055
+      },
+      "has_caa": {
+        "coef": -0.06,
+        "pp": -6.0,
+        "se": 0.0297,
+        "ci95_pp": [
+          -11.81,
+          -0.19
+        ],
+        "p": 0.04307
+      },
+      "has_status_page": {
+        "coef": -0.0467,
+        "pp": -4.67,
+        "se": 0.0287,
+        "ci95_pp": [
+          -10.28,
+          0.95
+        ],
+        "p": 0.10347
+      },
+      "mx_ent_seg": {
+        "coef": 0.0134,
+        "pp": 1.34,
+        "se": 0.0251,
+        "ci95_pp": [
+          -3.58,
+          6.26
+        ],
+        "p": 0.59363
+      }
+    },
+    "M3_controls_ex_vendor": {
+      "intercept": {
+        "coef": 0.3726,
+        "pp": 37.26,
+        "se": 0.0514,
+        "ci95_pp": [
+          27.2,
+          47.33
+        ],
+        "p": 0.0
+      },
+      "t_type2_tc": {
+        "coef": -0.0676,
+        "pp": -6.76,
+        "se": 0.0444,
+        "ci95_pp": [
+          -15.46,
+          1.93
+        ],
+        "p": 0.12748
+      },
+      "t_type2_mkt": {
+        "coef": -0.0748,
+        "pp": -7.48,
+        "se": 0.0849,
+        "ci95_pp": [
+          -24.13,
+          9.16
+        ],
+        "p": 0.37829
+      },
+      "t_generic": {
+        "coef": -0.0007,
+        "pp": -0.07,
+        "se": 0.0294,
+        "ci95_pp": [
+          -5.83,
+          5.69
+        ],
+        "p": 0.98108
+      },
+      "is_oct_wave": {
+        "coef": -0.0676,
+        "pp": -6.76,
+        "se": 0.0206,
+        "ci95_pp": [
+          -10.8,
+          -2.71
+        ],
+        "p": 0.00106
+      },
+      "log_sub24_ex_trust": {
+        "coef": 0.0638,
+        "pp": 6.38,
+        "se": 0.024,
+        "ci95_pp": [
+          1.67,
+          11.09
+        ],
+        "p": 0.00796
+      },
+      "has_nonprod": {
+        "coef": 0.0611,
+        "pp": 6.11,
+        "se": 0.0262,
+        "ci95_pp": [
+          0.97,
+          11.25
+        ],
+        "p": 0.01974
+      },
+      "has_api_sub": {
+        "coef": -0.0045,
+        "pp": -0.45,
+        "se": 0.0272,
+        "ci95_pp": [
+          -5.78,
+          4.88
+        ],
+        "p": 0.86901
+      },
+      "has_sso_auth_sub": {
+        "coef": -0.0413,
+        "pp": -4.13,
+        "se": 0.0286,
+        "ci95_pp": [
+          -9.72,
+          1.47
+        ],
+        "p": 0.14852
+      },
+      "log_txt_saas": {
+        "coef": 0.0072,
+        "pp": 0.72,
+        "se": 0.0197,
+        "ci95_pp": [
+          -3.14,
+          4.58
+        ],
+        "p": 0.71549
+      },
+      "dns_wildcard": {
+        "coef": 0.1236,
+        "pp": 12.36,
+        "se": 0.0437,
+        "ci95_pp": [
+          3.79,
+          20.92
+        ],
+        "p": 0.00468
+      },
+      "home_reachable": {
+        "coef": 0.0569,
+        "pp": 5.69,
+        "se": 0.0397,
+        "ci95_pp": [
+          -2.09,
+          13.46
+        ],
+        "p": 0.15158
+      },
+      "sec_header_count": {
+        "coef": 0.0068,
+        "pp": 0.68,
+        "se": 0.0085,
+        "ci95_pp": [
+          -0.98,
+          2.34
+        ],
+        "p": 0.42032
+      },
+      "has_hsts": {
+        "coef": -0.0612,
+        "pp": -6.12,
+        "se": 0.0287,
+        "ci95_pp": [
+          -11.74,
+          -0.5
+        ],
+        "p": 0.03293
+      },
+      "has_csp": {
+        "coef": -0.0374,
+        "pp": -3.74,
+        "se": 0.0279,
+        "ci95_pp": [
+          -9.2,
+          1.73
+        ],
+        "p": 0.18018
+      },
+      "has_dmarc": {
+        "coef": -0.0039,
+        "pp": -0.39,
+        "se": 0.0383,
+        "ci95_pp": [
+          -7.9,
+          7.13
+        ],
+        "p": 0.91975
+      },
+      "has_caa": {
+        "coef": -0.0532,
+        "pp": -5.32,
+        "se": 0.0297,
+        "ci95_pp": [
+          -11.14,
+          0.5
+        ],
+        "p": 0.0731
+      },
+      "has_status_page": {
+        "coef": -0.0402,
+        "pp": -4.02,
+        "se": 0.0287,
+        "ci95_pp": [
+          -9.64,
+          1.6
+        ],
+        "p": 0.16127
+      },
+      "mx_ent_seg": {
+        "coef": 0.0139,
+        "pp": 1.39,
+        "se": 0.0251,
+        "ci95_pp": [
+          -3.53,
+          6.31
+        ],
+        "p": 0.57885
+      },
+      "has_security_txt": {
+        "coef": -0.1514,
+        "pp": -15.14,
+        "se": 0.0408,
+        "ci95_pp": [
+          -23.14,
+          -7.13
+        ],
+        "p": 0.00021
+      },
+      "has_vdp_ex_sectxt": {
+        "coef": -0.0156,
+        "pp": -1.56,
+        "se": 0.0606,
+        "ci95_pp": [
+          -13.44,
+          10.32
+        ],
+        "p": 0.79678
+      },
+      "has_iso27001": {
+        "coef": 0.0315,
+        "pp": 3.15,
+        "se": 0.0456,
+        "ci95_pp": [
+          -5.79,
+          12.08
+        ],
+        "p": 0.48981
+      },
+      "has_hipaa_or_pci": {
+        "coef": 0.0309,
+        "pp": 3.09,
+        "se": 0.0396,
+        "ci95_pp": [
+          -4.66,
+          10.85
+        ],
+        "p": 0.43465
+      }
+    },
+    "M4_full_gelbach_match": {
+      "intercept": {
+        "coef": 0.3694,
+        "pp": 36.94,
+        "se": 0.0512,
+        "ci95_pp": [
+          26.9,
+          46.98
+        ],
+        "p": 0.0
+      },
+      "t_type2_tc": {
+        "coef": -0.0063,
+        "pp": -0.63,
+        "se": 0.0502,
+        "ci95_pp": [
+          -10.47,
+          9.21
+        ],
+        "p": 0.89966
+      },
+      "t_type2_mkt": {
+        "coef": -0.0745,
+        "pp": -7.45,
+        "se": 0.0851,
+        "ci95_pp": [
+          -24.14,
+          9.24
+        ],
+        "p": 0.38151
+      },
+      "t_generic": {
+        "coef": 0.0554,
+        "pp": 5.54,
+        "se": 0.0361,
+        "ci95_pp": [
+          -1.53,
+          12.61
+        ],
+        "p": 0.12448
+      },
+      "is_oct_wave": {
+        "coef": -0.0675,
+        "pp": -6.75,
+        "se": 0.0206,
+        "ci95_pp": [
+          -10.79,
+          -2.71
+        ],
+        "p": 0.00105
+      },
+      "log_sub24_ex_trust": {
+        "coef": 0.0648,
+        "pp": 6.48,
+        "se": 0.0241,
+        "ci95_pp": [
+          1.76,
+          11.2
+        ],
+        "p": 0.00707
+      },
+      "has_nonprod": {
+        "coef": 0.058,
+        "pp": 5.8,
+        "se": 0.0263,
+        "ci95_pp": [
+          0.64,
+          10.95
+        ],
+        "p": 0.02747
+      },
+      "has_api_sub": {
+        "coef": -0.0088,
+        "pp": -0.88,
+        "se": 0.0273,
+        "ci95_pp": [
+          -6.23,
+          4.47
+        ],
+        "p": 0.74703
+      },
+      "has_sso_auth_sub": {
+        "coef": -0.037,
+        "pp": -3.7,
+        "se": 0.0286,
+        "ci95_pp": [
+          -9.31,
+          1.91
+        ],
+        "p": 0.19562
+      },
+      "log_txt_saas": {
+        "coef": 0.009,
+        "pp": 0.9,
+        "se": 0.0196,
+        "ci95_pp": [
+          -2.95,
+          4.76
+        ],
+        "p": 0.6451
+      },
+      "dns_wildcard": {
+        "coef": 0.1081,
+        "pp": 10.81,
+        "se": 0.0439,
+        "ci95_pp": [
+          2.2,
+          19.41
+        ],
+        "p": 0.01383
+      },
+      "home_reachable": {
+        "coef": 0.0572,
+        "pp": 5.72,
+        "se": 0.0396,
+        "ci95_pp": [
+          -2.04,
+          13.48
+        ],
+        "p": 0.14868
+      },
+      "sec_header_count": {
+        "coef": 0.0067,
+        "pp": 0.67,
+        "se": 0.0085,
+        "ci95_pp": [
+          -0.99,
+          2.34
+        ],
+        "p": 0.42647
+      },
+      "has_hsts": {
+        "coef": -0.061,
+        "pp": -6.1,
+        "se": 0.0287,
+        "ci95_pp": [
+          -11.72,
+          -0.49
+        ],
+        "p": 0.03321
+      },
+      "has_csp": {
+        "coef": -0.0371,
+        "pp": -3.71,
+        "se": 0.0279,
+        "ci95_pp": [
+          -9.18,
+          1.77
+        ],
+        "p": 0.18474
+      },
+      "has_dmarc": {
+        "coef": -0.0029,
+        "pp": -0.29,
+        "se": 0.0382,
+        "ci95_pp": [
+          -7.77,
+          7.2
+        ],
+        "p": 0.93977
+      },
+      "has_caa": {
+        "coef": -0.0514,
+        "pp": -5.14,
+        "se": 0.0296,
+        "ci95_pp": [
+          -10.93,
+          0.66
+        ],
+        "p": 0.08252
+      },
+      "has_status_page": {
+        "coef": -0.0297,
+        "pp": -2.97,
+        "se": 0.0289,
+        "ci95_pp": [
+          -8.64,
+          2.7
+        ],
+        "p": 0.30409
+      },
+      "mx_ent_seg": {
+        "coef": 0.0122,
+        "pp": 1.22,
+        "se": 0.0251,
+        "ci95_pp": [
+          -3.69,
+          6.14
+        ],
+        "p": 0.6254
+      },
+      "has_security_txt": {
+        "coef": -0.1516,
+        "pp": -15.16,
+        "se": 0.0407,
+        "ci95_pp": [
+          -23.14,
+          -7.18
+        ],
+        "p": 0.0002
+      },
+      "has_vdp_ex_sectxt": {
+        "coef": -0.0389,
+        "pp": -3.89,
+        "se": 0.0605,
+        "ci95_pp": [
+          -15.75,
+          7.96
+        ],
+        "p": 0.51968
+      },
+      "has_iso27001": {
+        "coef": 0.0303,
+        "pp": 3.03,
+        "se": 0.0455,
+        "ci95_pp": [
+          -5.88,
+          11.94
+        ],
+        "p": 0.50552
+      },
+      "has_hipaa_or_pci": {
+        "coef": 0.0231,
+        "pp": 2.31,
+        "se": 0.0395,
+        "ci95_pp": [
+          -5.43,
+          10.04
+        ],
+        "p": 0.55845
+      },
+      "has_named_vendor": {
+        "coef": -0.1109,
+        "pp": -11.09,
+        "se": 0.0414,
+        "ci95_pp": [
+          -19.21,
+          -2.98
+        ],
+        "p": 0.0074
+      }
+    }
+  },
+  "sensitivities": {
+    "accepted_or_nonrejected_nov": {
+      "n_total": 1800,
+      "overall_hc_rate": 0.4383,
+      "overall_any_rate": 0.61,
+      "type2_vs_other_soc2_pp": -5.31,
+      "type2_vs_other_soc2_p": 0.31342,
+      "tiers": [
+        {
+          "tier": "no_soc2",
+          "label": "No public SOC 2 claim",
+          "n": 1314,
+          "hc_k": 597,
+          "hc_rate": 0.4543,
+          "hc_ci95": [
+            0.4276,
+            0.4814
+          ],
+          "delta_vs_none_pp": 0.0,
+          "p_vs_none": null,
+          "crit_rate": 0.1941,
+          "any_rate": 0.6263,
+          "any_ci95": [
+            0.5998,
+            0.6521
+          ],
+          "mean_findings": 1.16,
+          "reachable_n": 1230,
+          "reachable_hc_rate": 0.4553,
+          "median_sub24": 2.0,
+          "median_sub24_ex_trust": 2.0,
+          "k5_numerator_suppressed": false,
+          "q_bh_vs_none": null
+        },
+        {
+          "tier": "soc2_generic_or_trust_only",
+          "label": "Generic SOC 2 / trust portal",
+          "n": 307,
+          "hc_k": 129,
+          "hc_rate": 0.4202,
+          "hc_ci95": [
+            0.3663,
+            0.4761
+          ],
+          "delta_vs_none_pp": -3.41,
+          "p_vs_none": 0.30782,
+          "crit_rate": 0.1922,
+          "any_rate": 0.5831,
+          "any_ci95": [
+            0.5272,
+            0.6369
+          ],
+          "mean_findings": 1.06,
+          "reachable_n": 292,
+          "reachable_hc_rate": 0.4178,
+          "median_sub24": 5.0,
+          "median_sub24_ex_trust": 3.0,
+          "k5_numerator_suppressed": false,
+          "q_bh_vs_none": 0.30782
+        },
+        {
+          "tier": "soc2_type2_unscoped_or_marketing",
+          "label": "Marketing SOC 2 Type II",
+          "n": 31,
+          "hc_k": 10,
+          "hc_rate": 0.3226,
+          "hc_ci95": [
+            0.1857,
+            0.4986
+          ],
+          "delta_vs_none_pp": -13.18,
+          "p_vs_none": 0.20051,
+          "crit_rate": 0.0968,
+          "any_rate": 0.6129,
+          "any_ci95": [
+            0.4382,
+            0.7627
+          ],
+          "mean_findings": 1.03,
+          "reachable_n": 31,
+          "reachable_hc_rate": 0.3226,
+          "median_sub24": 3.0,
+          "median_sub24_ex_trust": 3.0,
+          "k5_numerator_suppressed": false,
+          "q_bh_vs_none": 0.30076
+        },
+        {
+          "tier": "soc2_type2_scope_covered",
+          "label": "Trust-center SOC 2 Type II",
+          "n": 148,
+          "hc_k": 53,
+          "hc_rate": 0.3581,
+          "hc_ci95": [
+            0.2854,
+            0.438
+          ],
+          "delta_vs_none_pp": -9.62,
+          "p_vs_none": 0.02897,
+          "crit_rate": 0.1419,
+          "any_rate": 0.5203,
+          "any_ci95": [
+            0.4403,
+            0.5992
+          ],
+          "mean_findings": 0.94,
+          "reachable_n": 146,
+          "reachable_hc_rate": 0.3562,
+          "median_sub24": 4.0,
+          "median_sub24_ex_trust": 4.0,
+          "k5_numerator_suppressed": false,
+          "q_bh_vs_none": 0.08691
+        }
+      ]
+    },
+    "accepted_or_nonrejected_pooled": {
+      "n_total": 2698,
+      "overall_hc_rate": 0.4188,
+      "overall_any_rate": 0.5778,
+      "type2_vs_other_soc2_pp": -4.63,
+      "type2_vs_other_soc2_p": 0.32167,
+      "tiers": [
+        {
+          "tier": "no_soc2",
+          "label": "No public SOC 2 claim",
+          "n": 2080,
+          "hc_k": 881,
+          "hc_rate": 0.4236,
+          "hc_ci95": [
+            0.4025,
+            0.4449
+          ],
+          "delta_vs_none_pp": 0.0,
+          "p_vs_none": null,
+          "crit_rate": 0.1938,
+          "any_rate": 0.5832,
+          "any_ci95": [
+            0.5619,
+            0.6042
+          ],
+          "mean_findings": 1.04,
+          "reachable_n": 1925,
+          "reachable_hc_rate": 0.4265,
+          "median_sub24": 2.0,
+          "median_sub24_ex_trust": 2.0,
+          "k5_numerator_suppressed": false,
+          "q_bh_vs_none": null
+        },
+        {
+          "tier": "soc2_generic_or_trust_only",
+          "label": "Generic SOC 2 / trust portal",
+          "n": 401,
+          "hc_k": 170,
+          "hc_rate": 0.4239,
+          "hc_ci95": [
+            0.3765,
+            0.4728
+          ],
+          "delta_vs_none_pp": 0.04,
+          "p_vs_none": 1.0,
+          "crit_rate": 0.202,
+          "any_rate": 0.5736,
+          "any_ci95": [
+            0.5247,
+            0.621
+          ],
+          "mean_findings": 1.05,
+          "reachable_n": 381,
+          "reachable_hc_rate": 0.4252,
+          "median_sub24": 5.0,
+          "median_sub24_ex_trust": 3.0,
+          "k5_numerator_suppressed": false,
+          "q_bh_vs_none": 1.0
+        },
+        {
+          "tier": "soc2_type2_unscoped_or_marketing",
+          "label": "Marketing SOC 2 Type II",
+          "n": 36,
+          "hc_k": 12,
+          "hc_rate": 0.3333,
+          "hc_ci95": [
+            0.2021,
+            0.4967
+          ],
+          "delta_vs_none_pp": -9.02,
+          "p_vs_none": 0.31063,
+          "crit_rate": 0.1111,
+          "any_rate": 0.5833,
+          "any_ci95": [
+            0.422,
+            0.7286
+          ],
+          "mean_findings": 1.0,
+          "reachable_n": 36,
+          "reachable_hc_rate": 0.3333,
+          "median_sub24": 3.0,
+          "median_sub24_ex_trust": 3.0,
+          "k5_numerator_suppressed": false,
+          "q_bh_vs_none": 0.46595
+        },
+        {
+          "tier": "soc2_type2_scope_covered",
+          "label": "Trust-center SOC 2 Type II",
+          "n": 181,
+          "hc_k": 67,
+          "hc_rate": 0.3702,
+          "hc_ci95": [
+            0.3032,
+            0.4425
+          ],
+          "delta_vs_none_pp": -5.34,
+          "p_vs_none": 0.18184,
+          "crit_rate": 0.1492,
+          "any_rate": 0.5249,
+          "any_ci95": [
+            0.4524,
+            0.5963
+          ],
+          "mean_findings": 0.91,
+          "reachable_n": 179,
+          "reachable_hc_rate": 0.3687,
+          "median_sub24": 4.0,
+          "median_sub24_ex_trust": 3.0,
+          "k5_numerator_suppressed": false,
+          "q_bh_vs_none": 0.46595
+        }
+      ]
+    },
+    "accepted_only_nov": {
+      "n_total": 1800,
+      "overall_hc_rate": 0.4339,
+      "overall_any_rate": 0.61,
+      "type2_vs_other_soc2_pp": -4.72,
+      "type2_vs_other_soc2_p": 0.36366,
+      "tiers": [
+        {
+          "tier": "no_soc2",
+          "label": "No public SOC 2 claim",
+          "n": 1314,
+          "hc_k": 591,
+          "hc_rate": 0.4498,
+          "hc_ci95": [
+            0.4231,
+            0.4768
+          ],
+          "delta_vs_none_pp": 0.0,
+          "p_vs_none": null,
+          "crit_rate": 0.1941,
+          "any_rate": 0.6263,
+          "any_ci95": [
+            0.5998,
+            0.6521
+          ],
+          "mean_findings": 1.16,
+          "reachable_n": 1230,
+          "reachable_hc_rate": 0.4504,
+          "median_sub24": 2.0,
+          "median_sub24_ex_trust": 2.0,
+          "k5_numerator_suppressed": false,
+          "q_bh_vs_none": null
+        },
+        {
+          "tier": "soc2_generic_or_trust_only",
+          "label": "Generic SOC 2 / trust portal",
+          "n": 307,
+          "hc_k": 127,
+          "hc_rate": 0.4137,
+          "hc_ci95": [
+            0.36,
+            0.4695
+          ],
+          "delta_vs_none_pp": -3.61,
+          "p_vs_none": 0.27803,
+          "crit_rate": 0.1922,
+          "any_rate": 0.5831,
+          "any_ci95": [
+            0.5272,
+            0.6369
+          ],
+          "mean_findings": 1.06,
+          "reachable_n": 292,
+          "reachable_hc_rate": 0.411,
+          "median_sub24": 5.0,
+          "median_sub24_ex_trust": 3.0,
+          "k5_numerator_suppressed": false,
+          "q_bh_vs_none": 0.27803
+        },
+        {
+          "tier": "soc2_type2_unscoped_or_marketing",
+          "label": "Marketing SOC 2 Type II",
+          "n": 31,
+          "hc_k": 10,
+          "hc_rate": 0.3226,
+          "hc_ci95": [
+            0.1857,
+            0.4986
+          ],
+          "delta_vs_none_pp": -12.72,
+          "p_vs_none": 0.20094,
+          "crit_rate": 0.0968,
+          "any_rate": 0.6129,
+          "any_ci95": [
+            0.4382,
+            0.7627
+          ],
+          "mean_findings": 1.03,
+          "reachable_n": 31,
+          "reachable_hc_rate": 0.3226,
+          "median_sub24": 3.0,
+          "median_sub24_ex_trust": 3.0,
+          "k5_numerator_suppressed": false,
+          "q_bh_vs_none": 0.27803
+        },
+        {
+          "tier": "soc2_type2_scope_covered",
+          "label": "Trust-center SOC 2 Type II",
+          "n": 148,
+          "hc_k": 53,
+          "hc_rate": 0.3581,
+          "hc_ci95": [
+            0.2854,
+            0.438
+          ],
+          "delta_vs_none_pp": -9.17,
+          "p_vs_none": 0.03603,
+          "crit_rate": 0.1419,
+          "any_rate": 0.5203,
+          "any_ci95": [
+            0.4403,
+            0.5992
+          ],
+          "mean_findings": 0.94,
+          "reachable_n": 146,
+          "reachable_hc_rate": 0.3562,
+          "median_sub24": 4.0,
+          "median_sub24_ex_trust": 4.0,
+          "k5_numerator_suppressed": false,
+          "q_bh_vs_none": 0.10809
+        }
+      ]
+    },
+    "accepted_only_pooled": {
+      "n_total": 2698,
+      "overall_hc_rate": 0.4144,
+      "overall_any_rate": 0.5778,
+      "type2_vs_other_soc2_pp": -4.73,
+      "type2_vs_other_soc2_p": 0.28035,
+      "tiers": [
+        {
+          "tier": "no_soc2",
+          "label": "No public SOC 2 claim",
+          "n": 2080,
+          "hc_k": 872,
+          "hc_rate": 0.4192,
+          "hc_ci95": [
+            0.3982,
+            0.4406
+          ],
+          "delta_vs_none_pp": 0.0,
+          "p_vs_none": null,
+          "crit_rate": 0.1938,
+          "any_rate": 0.5832,
+          "any_ci95": [
+            0.5619,
+            0.6042
+          ],
+          "mean_findings": 1.04,
+          "reachable_n": 1925,
+          "reachable_hc_rate": 0.4218,
+          "median_sub24": 2.0,
+          "median_sub24_ex_trust": 2.0,
+          "k5_numerator_suppressed": false,
+          "q_bh_vs_none": null
+        },
+        {
+          "tier": "soc2_generic_or_trust_only",
+          "label": "Generic SOC 2 / trust portal",
+          "n": 401,
+          "hc_k": 168,
+          "hc_rate": 0.419,
+          "hc_ci95": [
+            0.3717,
+            0.4678
+          ],
+          "delta_vs_none_pp": -0.03,
+          "p_vs_none": 1.0,
+          "crit_rate": 0.202,
+          "any_rate": 0.5736,
+          "any_ci95": [
+            0.5247,
+            0.621
+          ],
+          "mean_findings": 1.05,
+          "reachable_n": 381,
+          "reachable_hc_rate": 0.4199,
+          "median_sub24": 5.0,
+          "median_sub24_ex_trust": 3.0,
+          "k5_numerator_suppressed": false,
+          "q_bh_vs_none": 1.0
+        },
+        {
+          "tier": "soc2_type2_unscoped_or_marketing",
+          "label": "Marketing SOC 2 Type II",
+          "n": 36,
+          "hc_k": 12,
+          "hc_rate": 0.3333,
+          "hc_ci95": [
+            0.2021,
+            0.4967
+          ],
+          "delta_vs_none_pp": -8.59,
+          "p_vs_none": 0.39437,
+          "crit_rate": 0.1111,
+          "any_rate": 0.5833,
+          "any_ci95": [
+            0.422,
+            0.7286
+          ],
+          "mean_findings": 1.0,
+          "reachable_n": 36,
+          "reachable_hc_rate": 0.3333,
+          "median_sub24": 3.0,
+          "median_sub24_ex_trust": 3.0,
+          "k5_numerator_suppressed": false,
+          "q_bh_vs_none": 0.59155
+        },
+        {
+          "tier": "soc2_type2_scope_covered",
+          "label": "Trust-center SOC 2 Type II",
+          "n": 181,
+          "hc_k": 66,
+          "hc_rate": 0.3646,
+          "hc_ci95": [
+            0.298,
+            0.4369
+          ],
+          "delta_vs_none_pp": -5.46,
+          "p_vs_none": 0.15767,
+          "crit_rate": 0.1492,
+          "any_rate": 0.5249,
+          "any_ci95": [
+            0.4524,
+            0.5963
+          ],
+          "mean_findings": 0.91,
+          "reachable_n": 179,
+          "reachable_hc_rate": 0.3631,
+          "median_sub24": 4.0,
+          "median_sub24_ex_trust": 3.0,
+          "k5_numerator_suppressed": false,
+          "q_bh_vs_none": 0.47302
+        }
+      ]
+    },
+    "first_ever_assessment_nov": {
+      "n_total": 1433,
+      "overall_hc_rate": 0.4752,
+      "overall_any_rate": 0.6315,
+      "type2_vs_other_soc2_pp": 2.92,
+      "type2_vs_other_soc2_p": 0.62905,
+      "tiers": [
+        {
+          "tier": "no_soc2",
+          "label": "No public SOC 2 claim",
+          "n": 1098,
+          "hc_k": 536,
+          "hc_rate": 0.4882,
+          "hc_ci95": [
+            0.4587,
+            0.5177
+          ],
+          "delta_vs_none_pp": 0.0,
+          "p_vs_none": null,
+          "crit_rate": 0.2131,
+          "any_rate": 0.6448,
+          "any_ci95": [
+            0.616,
+            0.6726
+          ],
+          "mean_findings": 1.24,
+          "reachable_n": 1017,
+          "reachable_hc_rate": 0.4907,
+          "median_sub24": 2.0,
+          "median_sub24_ex_trust": 2.0,
+          "k5_numerator_suppressed": false,
+          "q_bh_vs_none": null
+        },
+        {
+          "tier": "soc2_generic_or_trust_only",
+          "label": "Generic SOC 2 / trust portal",
+          "n": 218,
+          "hc_k": 95,
+          "hc_rate": 0.4358,
+          "hc_ci95": [
+            0.3716,
+            0.5022
+          ],
+          "delta_vs_none_pp": -5.24,
+          "p_vs_none": 0.15948,
+          "crit_rate": 0.2018,
+          "any_rate": 0.578,
+          "any_ci95": [
+            0.5116,
+            0.6416
+          ],
+          "mean_findings": 1.11,
+          "reachable_n": 205,
+          "reachable_hc_rate": 0.4341,
+          "median_sub24": 4.0,
+          "median_sub24_ex_trust": 3.0,
+          "k5_numerator_suppressed": false,
+          "q_bh_vs_none": 0.23921
+        },
+        {
+          "tier": "soc2_type2_unscoped_or_marketing",
+          "label": "Marketing SOC 2 Type II",
+          "n": 20,
+          "hc_k": 6,
+          "hc_rate": 0.3,
+          "hc_ci95": [
+            0.1455,
+            0.519
+          ],
+          "delta_vs_none_pp": -18.82,
+          "p_vs_none": 0.11543,
+          "crit_rate": 0.05,
+          "any_rate": 0.55,
+          "any_ci95": [
+            0.3421,
+            0.7418
+          ],
+          "mean_findings": 0.85,
+          "reachable_n": 20,
+          "reachable_hc_rate": 0.3,
+          "median_sub24": 3.0,
+          "median_sub24_ex_trust": 3.0,
+          "k5_numerator_suppressed": false,
+          "q_bh_vs_none": 0.23921
+        },
+        {
+          "tier": "soc2_type2_scope_covered",
+          "label": "Trust-center SOC 2 Type II",
+          "n": 97,
+          "hc_k": 44,
+          "hc_rate": 0.4536,
+          "hc_ci95": [
+            0.3582,
+            0.5526
+          ],
+          "delta_vs_none_pp": -3.46,
+          "p_vs_none": 0.5268,
+          "crit_rate": 0.1959,
+          "any_rate": 0.6186,
+          "any_ci95": [
+            0.5191,
+            0.709
+          ],
+          "mean_findings": 1.18,
+          "reachable_n": 95,
+          "reachable_hc_rate": 0.4526,
+          "median_sub24": 4.5,
+          "median_sub24_ex_trust": 4.0,
+          "k5_numerator_suppressed": false,
+          "q_bh_vs_none": 0.5268
+        }
+      ]
+    },
+    "first_ever_assessment_pooled": {
+      "n_total": 1972,
+      "overall_hc_rate": 0.4528,
+      "overall_any_rate": 0.5999,
+      "type2_vs_other_soc2_pp": 3.98,
+      "type2_vs_other_soc2_p": 0.49697,
+      "tiers": [
+        {
+          "tier": "no_soc2",
+          "label": "No public SOC 2 claim",
+          "n": 1571,
+          "hc_k": 719,
+          "hc_rate": 0.4577,
+          "hc_ci95": [
+            0.4332,
+            0.4824
+          ],
+          "delta_vs_none_pp": 0.0,
+          "p_vs_none": null,
+          "crit_rate": 0.2107,
+          "any_rate": 0.6066,
+          "any_ci95": [
+            0.5822,
+            0.6305
+          ],
+          "mean_findings": 1.12,
+          "reachable_n": 1442,
+          "reachable_hc_rate": 0.4612,
+          "median_sub24": 2.0,
+          "median_sub24_ex_trust": 2.0,
+          "k5_numerator_suppressed": false,
+          "q_bh_vs_none": null
+        },
+        {
+          "tier": "soc2_generic_or_trust_only",
+          "label": "Generic SOC 2 / trust portal",
+          "n": 273,
+          "hc_k": 118,
+          "hc_rate": 0.4322,
+          "hc_ci95": [
+            0.3748,
+            0.4915
+          ],
+          "delta_vs_none_pp": -2.54,
+          "p_vs_none": 0.46893,
+          "crit_rate": 0.2161,
+          "any_rate": 0.5604,
+          "any_ci95": [
+            0.5011,
+            0.6181
+          ],
+          "mean_findings": 1.07,
+          "reachable_n": 257,
+          "reachable_hc_rate": 0.4358,
+          "median_sub24": 4.0,
+          "median_sub24_ex_trust": 3.0,
+          "k5_numerator_suppressed": false,
+          "q_bh_vs_none": 0.7034
+        },
+        {
+          "tier": "soc2_type2_unscoped_or_marketing",
+          "label": "Marketing SOC 2 Type II",
+          "n": 20,
+          "hc_k": 6,
+          "hc_rate": 0.3,
+          "hc_ci95": [
+            0.1455,
+            0.519
+          ],
+          "delta_vs_none_pp": -15.77,
+          "p_vs_none": 0.18104,
+          "crit_rate": 0.05,
+          "any_rate": 0.55,
+          "any_ci95": [
+            0.3421,
+            0.7418
+          ],
+          "mean_findings": 0.85,
+          "reachable_n": 20,
+          "reachable_hc_rate": 0.3,
+          "median_sub24": 3.0,
+          "median_sub24_ex_trust": 3.0,
+          "k5_numerator_suppressed": false,
+          "q_bh_vs_none": 0.54311
+        },
+        {
+          "tier": "soc2_type2_scope_covered",
+          "label": "Trust-center SOC 2 Type II",
+          "n": 108,
+          "hc_k": 50,
+          "hc_rate": 0.463,
+          "hc_ci95": [
+            0.3718,
+            0.5567
+          ],
+          "delta_vs_none_pp": 0.53,
+          "p_vs_none": 0.92082,
+          "crit_rate": 0.2037,
+          "any_rate": 0.6111,
+          "any_ci95": [
+            0.5169,
+            0.6977
+          ],
+          "mean_findings": 1.14,
+          "reachable_n": 106,
+          "reachable_hc_rate": 0.4623,
+          "median_sub24": 4.0,
+          "median_sub24_ex_trust": 4.0,
+          "k5_numerator_suppressed": false,
+          "q_bh_vs_none": 0.92082
+        }
+      ]
+    },
+    "never_contacted_pre_crawl_nov": {
+      "n_total": 1010,
+      "overall_hc_rate": 0.0168,
+      "overall_any_rate": 0.3059,
+      "type2_vs_other_soc2_pp": -0.45,
+      "type2_vs_other_soc2_p": 1.0,
+      "tiers": [
+        {
+          "tier": "no_soc2",
+          "label": "No public SOC 2 claim",
+          "n": 715,
+          "hc_k": 13,
+          "hc_rate": 0.0182,
+          "hc_ci95": [
+            0.0107,
+            0.0309
+          ],
+          "delta_vs_none_pp": 0.0,
+          "p_vs_none": null,
+          "crit_rate": 0.0056,
+          "any_rate": 0.3147,
+          "any_ci95": [
+            0.2817,
+            0.3496
+          ],
+          "mean_findings": 0.42,
+          "reachable_n": 668,
+          "reachable_hc_rate": 0.018,
+          "median_sub24": 2.0,
+          "median_sub24_ex_trust": 2.0,
+          "k5_numerator_suppressed": false,
+          "q_bh_vs_none": null
+        },
+        {
+          "tier": "soc2_generic_or_trust_only",
+          "label": "Generic SOC 2 / trust portal",
+          "n": 179,
+          "hc_k": null,
+          "hc_rate": 0.0112,
+          "hc_ci95": [
+            0.0031,
+            0.0398
+          ],
+          "delta_vs_none_pp": -0.7,
+          "p_vs_none": 0.74774,
+          "crit_rate": 0.0056,
+          "any_rate": 0.2849,
+          "any_ci95": [
+            0.2239,
+            0.355
+          ],
+          "mean_findings": 0.37,
+          "reachable_n": 171,
+          "reachable_hc_rate": 0.0117,
+          "median_sub24": 5.0,
+          "median_sub24_ex_trust": 3.0,
+          "k5_numerator_suppressed": true,
+          "q_bh_vs_none": 1.0
+        },
+        {
+          "tier": "soc2_type2_unscoped_or_marketing",
+          "label": "Marketing SOC 2 Type II",
+          "n": 21,
+          "hc_k": null,
+          "hc_rate": 0.0476,
+          "hc_ci95": [
+            0.0085,
+            0.2267
+          ],
+          "delta_vs_none_pp": 2.94,
+          "p_vs_none": 0.33565,
+          "crit_rate": 0.0,
+          "any_rate": 0.4286,
+          "any_ci95": [
+            0.2447,
+            0.6345
+          ],
+          "mean_findings": 0.62,
+          "reachable_n": 21,
+          "reachable_hc_rate": 0.0476,
+          "median_sub24": 3.5,
+          "median_sub24_ex_trust": 3.0,
+          "k5_numerator_suppressed": true,
+          "q_bh_vs_none": 1.0
+        },
+        {
+          "tier": "soc2_type2_scope_covered",
+          "label": "Trust-center SOC 2 Type II",
+          "n": 95,
+          "hc_k": null,
+          "hc_rate": 0.0105,
+          "hc_ci95": [
+            0.0019,
+            0.0572
+          ],
+          "delta_vs_none_pp": -0.77,
+          "p_vs_none": 1.0,
+          "crit_rate": 0.0,
+          "any_rate": 0.2526,
+          "any_ci95": [
+            0.176,
+            0.3484
+          ],
+          "mean_findings": 0.36,
+          "reachable_n": 94,
+          "reachable_hc_rate": 0.0106,
+          "median_sub24": 4.5,
+          "median_sub24_ex_trust": 3.0,
+          "k5_numerator_suppressed": true,
+          "q_bh_vs_none": 1.0
+        }
+      ]
+    },
+    "never_contacted_pre_crawl_pooled": {
+      "n_total": 1600,
+      "overall_hc_rate": 0.0725,
+      "overall_any_rate": 0.3187,
+      "type2_vs_other_soc2_pp": 0.05,
+      "type2_vs_other_soc2_p": 1.0,
+      "tiers": [
+        {
+          "tier": "no_soc2",
+          "label": "No public SOC 2 claim",
+          "n": 1224,
+          "hc_k": 97,
+          "hc_rate": 0.0792,
+          "hc_ci95": [
+            0.0654,
+            0.0957
+          ],
+          "delta_vs_none_pp": 0.0,
+          "p_vs_none": null,
+          "crit_rate": 0.0417,
+          "any_rate": 0.326,
+          "any_ci95": [
+            0.3003,
+            0.3527
+          ],
+          "mean_findings": 0.43,
+          "reachable_n": 1128,
+          "reachable_hc_rate": 0.0807,
+          "median_sub24": 2.0,
+          "median_sub24_ex_trust": 1.0,
+          "k5_numerator_suppressed": false,
+          "q_bh_vs_none": null
+        },
+        {
+          "tier": "soc2_generic_or_trust_only",
+          "label": "Generic SOC 2 / trust portal",
+          "n": 234,
+          "hc_k": 12,
+          "hc_rate": 0.0513,
+          "hc_ci95": [
+            0.0296,
+            0.0875
+          ],
+          "delta_vs_none_pp": -2.8,
+          "p_vs_none": 0.17372,
+          "crit_rate": 0.0256,
+          "any_rate": 0.2949,
+          "any_ci95": [
+            0.2401,
+            0.3562
+          ],
+          "mean_findings": 0.41,
+          "reachable_n": 222,
+          "reachable_hc_rate": 0.0541,
+          "median_sub24": 5.0,
+          "median_sub24_ex_trust": 3.0,
+          "k5_numerator_suppressed": false,
+          "q_bh_vs_none": 0.52117
+        },
+        {
+          "tier": "soc2_type2_unscoped_or_marketing",
+          "label": "Marketing SOC 2 Type II",
+          "n": 24,
+          "hc_k": null,
+          "hc_rate": 0.0417,
+          "hc_ci95": [
+            0.0074,
+            0.2024
+          ],
+          "delta_vs_none_pp": -3.76,
+          "p_vs_none": 1.0,
+          "crit_rate": 0.0,
+          "any_rate": 0.375,
+          "any_ci95": [
+            0.2116,
+            0.5729
+          ],
+          "mean_findings": 0.54,
+          "reachable_n": 24,
+          "reachable_hc_rate": 0.0417,
+          "median_sub24": 4.0,
+          "median_sub24_ex_trust": 3.0,
+          "k5_numerator_suppressed": true,
+          "q_bh_vs_none": 1.0
+        },
+        {
+          "tier": "soc2_type2_scope_covered",
+          "label": "Trust-center SOC 2 Type II",
+          "n": 118,
+          "hc_k": 6,
+          "hc_rate": 0.0508,
+          "hc_ci95": [
+            0.0235,
+            0.1065
+          ],
+          "delta_vs_none_pp": -2.84,
+          "p_vs_none": 0.36382,
+          "crit_rate": 0.0254,
+          "any_rate": 0.2797,
+          "any_ci95": [
+            0.2066,
+            0.3666
+          ],
+          "mean_findings": 0.37,
+          "reachable_n": 117,
+          "reachable_hc_rate": 0.0513,
+          "median_sub24": 4.0,
+          "median_sub24_ex_trust": 3.0,
+          "k5_numerator_suppressed": false,
+          "q_bh_vs_none": 0.54573
+        }
+      ]
+    },
+    "non_wildcard_pooled": {
+      "n_total": 2379,
+      "overall_hc_rate": 0.4229,
+      "overall_any_rate": 0.5771,
+      "type2_vs_other_soc2_pp": -0.78,
+      "type2_vs_other_soc2_p": 0.92202,
+      "tiers": [
+        {
+          "tier": "no_soc2",
+          "label": "No public SOC 2 claim",
+          "n": 1871,
+          "hc_k": 812,
+          "hc_rate": 0.434,
+          "hc_ci95": [
+            0.4117,
+            0.4566
+          ],
+          "delta_vs_none_pp": 0.0,
+          "p_vs_none": null,
+          "crit_rate": 0.1919,
+          "any_rate": 0.5869,
+          "any_ci95": [
+            0.5644,
+            0.609
+          ],
+          "mean_findings": 1.05,
+          "reachable_n": 1734,
+          "reachable_hc_rate": 0.436,
+          "median_sub24": 2.0,
+          "median_sub24_ex_trust": 2.0,
+          "k5_numerator_suppressed": false,
+          "q_bh_vs_none": null
+        },
+        {
+          "tier": "soc2_generic_or_trust_only",
+          "label": "Generic SOC 2 / trust portal",
+          "n": 311,
+          "hc_k": 120,
+          "hc_rate": 0.3859,
+          "hc_ci95": [
+            0.3335,
+            0.441
+          ],
+          "delta_vs_none_pp": -4.81,
+          "p_vs_none": 0.12173,
+          "crit_rate": 0.1801,
+          "any_rate": 0.5498,
+          "any_ci95": [
+            0.4943,
+            0.6042
+          ],
+          "mean_findings": 0.99,
+          "reachable_n": 295,
+          "reachable_hc_rate": 0.3898,
+          "median_sub24": 5.0,
+          "median_sub24_ex_trust": 3.0,
+          "k5_numerator_suppressed": false,
+          "q_bh_vs_none": 0.24091
+        },
+        {
+          "tier": "soc2_type2_unscoped_or_marketing",
+          "label": "Marketing SOC 2 Type II",
+          "n": 35,
+          "hc_k": 13,
+          "hc_rate": 0.3714,
+          "hc_ci95": [
+            0.2317,
+            0.5366
+          ],
+          "delta_vs_none_pp": -6.26,
+          "p_vs_none": 0.49569,
+          "crit_rate": 0.1143,
+          "any_rate": 0.5714,
+          "any_ci95": [
+            0.4086,
+            0.7202
+          ],
+          "mean_findings": 0.97,
+          "reachable_n": 35,
+          "reachable_hc_rate": 0.3714,
+          "median_sub24": 3.0,
+          "median_sub24_ex_trust": 3.0,
+          "k5_numerator_suppressed": false,
+          "q_bh_vs_none": 0.49569
+        },
+        {
+          "tier": "soc2_type2_scope_covered",
+          "label": "Trust-center SOC 2 Type II",
+          "n": 162,
+          "hc_k": 61,
+          "hc_rate": 0.3765,
+          "hc_ci95": [
+            0.3056,
+            0.4532
+          ],
+          "delta_vs_none_pp": -5.74,
+          "p_vs_none": 0.16061,
+          "crit_rate": 0.1605,
+          "any_rate": 0.5185,
+          "any_ci95": [
+            0.442,
+            0.5941
+          ],
+          "mean_findings": 0.92,
+          "reachable_n": 160,
+          "reachable_hc_rate": 0.375,
+          "median_sub24": 4.0,
+          "median_sub24_ex_trust": 3.0,
+          "k5_numerator_suppressed": false,
+          "q_bh_vs_none": 0.24091
+        }
+      ]
+    },
+    "gelbach_non_wildcard": {
+      "n": 2379,
+      "n_boot": 300,
+      "beta_base_pp": -6.78,
+      "beta_base_ci95_pp": [
+        -14.07,
+        2.12
+      ],
+      "beta_full_pp": -4.24,
+      "beta_full_ci95_pp": [
+        -14.55,
+        8.28
+      ],
+      "total_explained_pp": -2.54,
+      "sum_deltas_pp": -2.54,
+      "share_explained_pct": 37.4,
+      "blocks": {
+        "surface_and_footprint": {
+          "delta_pp": 2.38,
+          "ci95_pp": [
+            0.61,
+            4.36
+          ],
+          "share_of_base_pct": -35.1
+        },
+        "http_dns_hygiene": {
+          "delta_pp": -2.48,
+          "ci95_pp": [
+            -4.73,
+            -0.14
+          ],
+          "share_of_base_pct": 36.5
+        },
+        "disclosure_readiness": {
+          "delta_pp": -1.22,
+          "ci95_pp": [
+            -3.51,
+            0.86
+          ],
+          "share_of_base_pct": 18.0
+        },
+        "vendor_and_cert_stack": {
+          "delta_pp": -1.22,
+          "ci95_pp": [
+            -8.66,
+            5.41
+          ],
+          "share_of_base_pct": 18.1
+        }
+      }
+    },
+    "sectxt_never_contacted_pooled": {
+      "n_present": 100,
+      "rate_present": 0.04,
+      "n_absent": 1500,
+      "rate_absent": 0.0747,
+      "diff_pp": -3.47,
+      "ci95_pp": [
+        -7.53,
+        0.6
+      ],
+      "p": 0.235245
+    }
+  },
+  "prediction_benchmark": {
+    "cv_method": "Stratified 5-fold cross-validation with prespecified hyperparameters",
+    "regimes": {
+      "R1_nov_5fold_cv": {
+        "M0_reachability_only": {
+          "n": 1800,
+          "roc_auc": 0.4986,
+          "roc_auc_ci95": [
+            0.4717,
+            0.5235
+          ],
+          "pr_auc": 0.443,
+          "brier": 0.2476,
+          "brier_null": 0.247,
+          "brier_skill": -0.0022,
+          "top10_hc_rate": 0.4389,
+          "top20_hc_rate": 0.4639,
+          "top30_hc_rate": 0.4463,
+          "top20_lift": 1.041
+        },
+        "M1_soc2_tiers_only": {
+          "n": 1800,
+          "roc_auc": 0.5239,
+          "roc_auc_ci95": [
+            0.5004,
+            0.549
+          ],
+          "pr_auc": 0.4571,
+          "brier": 0.2465,
+          "brier_null": 0.247,
+          "brier_skill": 0.0023,
+          "top10_hc_rate": 0.4778,
+          "top20_hc_rate": 0.4583,
+          "top30_hc_rate": 0.4352,
+          "top20_lift": 1.029
+        },
+        "M2_plus_hygiene_sprawl": {
+          "n": 1800,
+          "roc_auc": 0.5529,
+          "roc_auc_ci95": [
+            0.5229,
+            0.5761
+          ],
+          "pr_auc": 0.4959,
+          "brier": 0.2467,
+          "brier_null": 0.247,
+          "brier_skill": 0.0012,
+          "top10_hc_rate": 0.5389,
+          "top20_hc_rate": 0.5056,
+          "top30_hc_rate": 0.5037,
+          "top20_lift": 1.135
+        },
+        "M3_plus_disclosure_certs": {
+          "n": 1800,
+          "roc_auc": 0.5552,
+          "roc_auc_ci95": [
+            0.5246,
+            0.5789
+          ],
+          "pr_auc": 0.4953,
+          "brier": 0.2467,
+          "brier_null": 0.247,
+          "brier_skill": 0.0013,
+          "top10_hc_rate": 0.5333,
+          "top20_hc_rate": 0.5111,
+          "top30_hc_rate": 0.5093,
+          "top20_lift": 1.147
+        },
+        "M4_full_gbdt_logit_stack": {
+          "n": 1800,
+          "roc_auc": 0.5551,
+          "roc_auc_ci95": [
+            0.5239,
+            0.5814
+          ],
+          "pr_auc": 0.493,
+          "brier": 0.2457,
+          "brier_null": 0.247,
+          "brier_skill": 0.0054,
+          "top10_hc_rate": 0.55,
+          "top20_hc_rate": 0.4917,
+          "top30_hc_rate": 0.5,
+          "top20_lift": 1.103
+        }
+      },
+      "R2_nov_to_oct_temporal_ood": {
+        "M0_reachability_only": {
+          "n": 898,
+          "roc_auc": 0.4846,
+          "roc_auc_ci95": [
+            0.4604,
+            0.5123
+          ],
+          "pr_auc": 0.3767,
+          "brier": 0.2414,
+          "brier_null": 0.2366,
+          "brier_skill": -0.0205,
+          "top10_hc_rate": 0.3778,
+          "top20_hc_rate": 0.35,
+          "top30_hc_rate": 0.342,
+          "top20_lift": 0.911
+        },
+        "M1_soc2_tiers_only": {
+          "n": 898,
+          "roc_auc": 0.5046,
+          "roc_auc_ci95": [
+            0.477,
+            0.5273
+          ],
+          "pr_auc": 0.3884,
+          "brier": 0.2427,
+          "brier_null": 0.2366,
+          "brier_skill": -0.026,
+          "top10_hc_rate": 0.4778,
+          "top20_hc_rate": 0.4556,
+          "top30_hc_rate": 0.4349,
+          "top20_lift": 1.186
+        },
+        "M2_plus_hygiene_sprawl": {
+          "n": 898,
+          "roc_auc": 0.5365,
+          "roc_auc_ci95": [
+            0.4997,
+            0.5818
+          ],
+          "pr_auc": 0.4139,
+          "brier": 0.2444,
+          "brier_null": 0.2366,
+          "brier_skill": -0.0332,
+          "top10_hc_rate": 0.4,
+          "top20_hc_rate": 0.4333,
+          "top30_hc_rate": 0.4312,
+          "top20_lift": 1.128
+        },
+        "M3_plus_disclosure_certs": {
+          "n": 898,
+          "roc_auc": 0.5415,
+          "roc_auc_ci95": [
+            0.5029,
+            0.5846
+          ],
+          "pr_auc": 0.4142,
+          "brier": 0.2438,
+          "brier_null": 0.2366,
+          "brier_skill": -0.0307,
+          "top10_hc_rate": 0.4111,
+          "top20_hc_rate": 0.4389,
+          "top30_hc_rate": 0.4312,
+          "top20_lift": 1.142
+        },
+        "M4_full_gbdt_logit_stack": {
+          "n": 898,
+          "roc_auc": 0.5438,
+          "roc_auc_ci95": [
+            0.5037,
+            0.585
+          ],
+          "pr_auc": 0.4227,
+          "brier": 0.2421,
+          "brier_null": 0.2366,
+          "brier_skill": -0.0232,
+          "top10_hc_rate": 0.4556,
+          "top20_hc_rate": 0.45,
+          "top30_hc_rate": 0.4201,
+          "top20_lift": 1.171
+        }
+      },
+      "R3_oct_to_nov_temporal_ood": {
+        "M0_reachability_only": {
+          "n": 1800,
+          "roc_auc": 0.4901,
+          "roc_auc_ci95": [
+            0.4738,
+            0.5064
+          ],
+          "pr_auc": 0.4405,
+          "brier": 0.2515,
+          "brier_null": 0.247,
+          "brier_skill": -0.018,
+          "top10_hc_rate": 0.4833,
+          "top20_hc_rate": 0.4639,
+          "top30_hc_rate": 0.4333,
+          "top20_lift": 1.041
+        },
+        "M1_soc2_tiers_only": {
+          "n": 1800,
+          "roc_auc": 0.5054,
+          "roc_auc_ci95": [
+            0.4853,
+            0.5269
+          ],
+          "pr_auc": 0.4518,
+          "brier": 0.2511,
+          "brier_null": 0.247,
+          "brier_skill": -0.0163,
+          "top10_hc_rate": 0.4833,
+          "top20_hc_rate": 0.4389,
+          "top30_hc_rate": 0.4315,
+          "top20_lift": 0.985
+        },
+        "M2_plus_hygiene_sprawl": {
+          "n": 1800,
+          "roc_auc": 0.5317,
+          "roc_auc_ci95": [
+            0.5078,
+            0.5592
+          ],
+          "pr_auc": 0.473,
+          "brier": 0.2517,
+          "brier_null": 0.247,
+          "brier_skill": -0.019,
+          "top10_hc_rate": 0.4556,
+          "top20_hc_rate": 0.4528,
+          "top30_hc_rate": 0.4685,
+          "top20_lift": 1.016
+        },
+        "M3_plus_disclosure_certs": {
+          "n": 1800,
+          "roc_auc": 0.5409,
+          "roc_auc_ci95": [
+            0.5124,
+            0.5687
+          ],
+          "pr_auc": 0.4734,
+          "brier": 0.2535,
+          "brier_null": 0.247,
+          "brier_skill": -0.0263,
+          "top10_hc_rate": 0.4944,
+          "top20_hc_rate": 0.4556,
+          "top30_hc_rate": 0.487,
+          "top20_lift": 1.022
+        },
+        "M4_full_gbdt_logit_stack": {
+          "n": 1800,
+          "roc_auc": 0.5443,
+          "roc_auc_ci95": [
+            0.5158,
+            0.5679
+          ],
+          "pr_auc": 0.4781,
+          "brier": 0.2508,
+          "brier_null": 0.247,
+          "brier_skill": -0.0153,
+          "top10_hc_rate": 0.5333,
+          "top20_hc_rate": 0.4778,
+          "top30_hc_rate": 0.4907,
+          "top20_lift": 1.072
+        }
+      }
+    },
+    "delong_tests": {
+      "nov_cv_M1_vs_M3": {
+        "auc1": 0.5239,
+        "auc1_ci95": [
+          0.4974,
+          0.5504
+        ],
+        "auc2": 0.5552,
+        "auc2_ci95": [
+          0.5285,
+          0.5818
+        ],
+        "diff": 0.0313,
+        "diff_ci95": [
+          0.0014,
+          0.0611
+        ],
+        "z": 2.05,
+        "p": 0.04033
+      },
+      "nov_cv_M1_vs_M4": {
+        "auc1": 0.5239,
+        "auc1_ci95": [
+          0.4974,
+          0.5504
+        ],
+        "auc2": 0.5551,
+        "auc2_ci95": [
+          0.5285,
+          0.5818
+        ],
+        "diff": 0.0312,
+        "diff_ci95": [
+          0.0009,
+          0.0615
+        ],
+        "z": 2.019,
+        "p": 0.04349
+      },
+      "ood_oct_M1_vs_M3": {
+        "auc1": 0.5046,
+        "auc1_ci95": [
+          0.4801,
+          0.5292
+        ],
+        "auc2": 0.5415,
+        "auc2_ci95": [
+          0.5027,
+          0.5803
+        ],
+        "diff": 0.0368,
+        "diff_ci95": [
+          -0.0008,
+          0.0744
+        ],
+        "z": 1.919,
+        "p": 0.05493
+      },
+      "ood_oct_M1_vs_M4": {
+        "auc1": 0.5046,
+        "auc1_ci95": [
+          0.4801,
+          0.5292
+        ],
+        "auc2": 0.5438,
+        "auc2_ci95": [
+          0.505,
+          0.5826
+        ],
+        "diff": 0.0392,
+        "diff_ci95": [
+          -0.0003,
+          0.0786
+        ],
+        "z": 1.946,
+        "p": 0.05167
+      },
+      "ood_nov_forward_M1_vs_M3": {
+        "auc1": 0.5054,
+        "auc1_ci95": [
+          0.4846,
+          0.5262
+        ],
+        "auc2": 0.5409,
+        "auc2_ci95": [
+          0.5142,
+          0.5676
+        ],
+        "diff": 0.0355,
+        "diff_ci95": [
+          0.003,
+          0.0679
+        ],
+        "z": 2.144,
+        "p": 0.03205
+      },
+      "ood_nov_forward_M1_vs_M4": {
+        "auc1": 0.5054,
+        "auc1_ci95": [
+          0.4846,
+          0.5262
+        ],
+        "auc2": 0.5443,
+        "auc2_ci95": [
+          0.5177,
+          0.571
+        ],
+        "diff": 0.0389,
+        "diff_ci95": [
+          0.0062,
+          0.0717
+        ],
+        "z": 2.333,
+        "p": 0.01965
+      }
+    },
+    "calibration_nov_cv": {
+      "ece": 0.0445,
+      "cal_slope": 0.584,
+      "cal_intercept": -0.091,
+      "d1_obs": 0.3389,
+      "d10_obs": 0.55,
+      "d10_minus_d1_pp": 21.1,
+      "deciles": [
+        {
+          "decile": 1,
+          "n": 180,
+          "pred_mean": 0.2863,
+          "obs_rate": 0.3389,
+          "obs_ci95": [
+            0.2738,
+            0.4108
+          ]
+        },
+        {
+          "decile": 2,
+          "n": 180,
+          "pred_mean": 0.366,
+          "obs_rate": 0.4556,
+          "obs_ci95": [
+            0.3845,
+            0.5285
+          ]
+        },
+        {
+          "decile": 3,
+          "n": 180,
+          "pred_mean": 0.3956,
+          "obs_rate": 0.4222,
+          "obs_ci95": [
+            0.3524,
+            0.4953
+          ]
+        },
+        {
+          "decile": 4,
+          "n": 180,
+          "pred_mean": 0.4176,
+          "obs_rate": 0.3556,
+          "obs_ci95": [
+            0.2893,
+            0.4278
+          ]
+        },
+        {
+          "decile": 5,
+          "n": 180,
+          "pred_mean": 0.4393,
+          "obs_rate": 0.4111,
+          "obs_ci95": [
+            0.3418,
+            0.4841
+          ]
+        },
+        {
+          "decile": 6,
+          "n": 180,
+          "pred_mean": 0.4579,
+          "obs_rate": 0.4778,
+          "obs_ci95": [
+            0.406,
+            0.5504
+          ]
+        },
+        {
+          "decile": 7,
+          "n": 180,
+          "pred_mean": 0.4787,
+          "obs_rate": 0.4944,
+          "obs_ci95": [
+            0.4223,
+            0.5668
+          ]
+        },
+        {
+          "decile": 8,
+          "n": 180,
+          "pred_mean": 0.5018,
+          "obs_rate": 0.5167,
+          "obs_ci95": [
+            0.4441,
+            0.5886
+          ]
+        },
+        {
+          "decile": 9,
+          "n": 180,
+          "pred_mean": 0.5315,
+          "obs_rate": 0.4333,
+          "obs_ci95": [
+            0.3631,
+            0.5064
+          ]
+        },
+        {
+          "decile": 10,
+          "n": 180,
+          "pred_mean": 0.5877,
+          "obs_rate": 0.55,
+          "obs_ci95": [
+            0.477,
+            0.6209
+          ]
+        }
+      ]
+    },
+    "calibration_oct_ood": {
+      "ece": 0.0741,
+      "cal_slope": 0.513,
+      "cal_intercept": -0.387,
+      "d1_obs": 0.3222,
+      "d10_obs": 0.4556,
+      "d10_minus_d1_pp": 13.3,
+      "deciles": [
+        {
+          "decile": 1,
+          "n": 90,
+          "pred_mean": 0.3359,
+          "obs_rate": 0.3222,
+          "obs_ci95": [
+            0.2347,
+            0.4243
+          ]
+        },
+        {
+          "decile": 2,
+          "n": 90,
+          "pred_mean": 0.3938,
+          "obs_rate": 0.3556,
+          "obs_ci95": [
+            0.2644,
+            0.4585
+          ]
+        },
+        {
+          "decile": 3,
+          "n": 89,
+          "pred_mean": 0.4132,
+          "obs_rate": 0.3596,
+          "obs_ci95": [
+            0.2676,
+            0.4631
+          ]
+        },
+        {
+          "decile": 4,
+          "n": 90,
+          "pred_mean": 0.4312,
+          "obs_rate": 0.3556,
+          "obs_ci95": [
+            0.2644,
+            0.4585
+          ]
+        },
+        {
+          "decile": 5,
+          "n": 90,
+          "pred_mean": 0.4486,
+          "obs_rate": 0.3556,
+          "obs_ci95": [
+            0.2644,
+            0.4585
+          ]
+        },
+        {
+          "decile": 6,
+          "n": 90,
+          "pred_mean": 0.4648,
+          "obs_rate": 0.4,
+          "obs_ci95": [
+            0.3049,
+            0.5033
+          ]
+        },
+        {
+          "decile": 7,
+          "n": 90,
+          "pred_mean": 0.4819,
+          "obs_rate": 0.4333,
+          "obs_ci95": [
+            0.3358,
+            0.5364
+          ]
+        },
+        {
+          "decile": 8,
+          "n": 89,
+          "pred_mean": 0.5031,
+          "obs_rate": 0.3596,
+          "obs_ci95": [
+            0.2676,
+            0.4631
+          ]
+        },
+        {
+          "decile": 9,
+          "n": 90,
+          "pred_mean": 0.5268,
+          "obs_rate": 0.4444,
+          "obs_ci95": [
+            0.3462,
+            0.5473
+          ]
+        },
+        {
+          "decile": 10,
+          "n": 90,
+          "pred_mean": 0.5836,
+          "obs_rate": 0.4556,
+          "obs_ci95": [
+            0.3566,
+            0.5582
+          ]
+        }
+      ]
+    },
+    "calibration_oct_to_nov_ood": {
+      "ece": 0.069,
+      "cal_slope": 0.378,
+      "cal_intercept": -0.065,
+      "d1_obs": 0.35,
+      "d10_obs": 0.5333,
+      "d10_minus_d1_pp": 18.3,
+      "deciles": [
+        {
+          "decile": 1,
+          "n": 180,
+          "pred_mean": 0.2459,
+          "obs_rate": 0.35,
+          "obs_ci95": [
+            0.2841,
+            0.4222
+          ]
+        },
+        {
+          "decile": 2,
+          "n": 180,
+          "pred_mean": 0.3083,
+          "obs_rate": 0.4278,
+          "obs_ci95": [
+            0.3578,
+            0.5008
+          ]
+        },
+        {
+          "decile": 3,
+          "n": 180,
+          "pred_mean": 0.3367,
+          "obs_rate": 0.4278,
+          "obs_ci95": [
+            0.3578,
+            0.5008
+          ]
+        },
+        {
+          "decile": 4,
+          "n": 180,
+          "pred_mean": 0.3595,
+          "obs_rate": 0.4556,
+          "obs_ci95": [
+            0.3845,
+            0.5285
+          ]
+        },
+        {
+          "decile": 5,
+          "n": 180,
+          "pred_mean": 0.3827,
+          "obs_rate": 0.3944,
+          "obs_ci95": [
+            0.326,
+            0.4673
+          ]
+        },
+        {
+          "decile": 6,
+          "n": 180,
+          "pred_mean": 0.4053,
+          "obs_rate": 0.4889,
+          "obs_ci95": [
+            0.4169,
+            0.5614
+          ]
+        },
+        {
+          "decile": 7,
+          "n": 180,
+          "pred_mean": 0.4337,
+          "obs_rate": 0.4389,
+          "obs_ci95": [
+            0.3684,
+            0.5119
+          ]
+        },
+        {
+          "decile": 8,
+          "n": 180,
+          "pred_mean": 0.4669,
+          "obs_rate": 0.5167,
+          "obs_ci95": [
+            0.4441,
+            0.5886
+          ]
+        },
+        {
+          "decile": 9,
+          "n": 180,
+          "pred_mean": 0.5054,
+          "obs_rate": 0.4222,
+          "obs_ci95": [
+            0.3524,
+            0.4953
+          ]
+        },
+        {
+          "decile": 10,
+          "n": 180,
+          "pred_mean": 0.5796,
+          "obs_rate": 0.5333,
+          "obs_ci95": [
+            0.4605,
+            0.6048
+          ]
+        }
+      ]
+    }
+  },
+  "handling": {
+    "overall_ipw_engagement_rate": 0.2854,
+    "overall_ipw_engagement_ci95": [
+      0.2854,
+      0.2854
+    ],
+    "tiers": [
+      {
+        "tier": "no_soc2",
+        "label": "No public SOC 2 claim",
+        "n_contacted_sample": 1535,
+        "n_engaged": 651,
+        "n_closed": 120,
+        "ipw_engagement_rate": 0.2594,
+        "ipw_engagement_se": 0.005,
+        "ipw_engagement_ci95": [
+          0.2496,
+          0.2692
+        ],
+        "ipw_closed_rate": 0.0478,
+        "ipw_closed_se": 0.0041,
+        "ipw_closed_ci95": [
+          0.0399,
+          0.0558
+        ],
+        "n_latency_obs": 386,
+        "n_engaged_missing_lat": 265,
+        "missing_lat_share_of_engaged": 0.407,
+        "median_latency_h": 13.43,
+        "median_latency_ci95_h": [
+          11.96,
+          15.79
+        ],
+        "iqr_latency_h": [
+          3.02,
+          32.0
+        ],
+        "reply_within_24h": 0.7021,
+        "reply_within_72h": 0.9171,
+        "manski_median_h_bounds": [
+          1.2,
+          47.4
+        ],
+        "manski_median_h_bounds_maxobs": [
+          1.2,
+          47.4
+        ],
+        "manski_median_imbens_manski_ci95": [
+          0.5,
+          69.9
+        ],
+        "manski_24h_bounds": [
+          0.4163,
+          0.8233
+        ],
+        "bounty_firms_k": 82,
+        "bounty_rate_ipw": 0.0327,
+        "delta_eng_pp": 0.0,
+        "p_eng_vs_none": null,
+        "delta_closed_pp": 0.0,
+        "p_closed_vs_none": null,
+        "p_lat_vs_none": null,
+        "q_bh_eng_vs_none": null
+      },
+      {
+        "tier": "soc2_generic_or_trust_only",
+        "label": "Generic SOC 2 / trust portal",
+        "n_contacted_sample": 336,
+        "n_engaged": 185,
+        "n_closed": 37,
+        "ipw_engagement_rate": 0.3682,
+        "ipw_engagement_se": 0.0233,
+        "ipw_engagement_ci95": [
+          0.3225,
+          0.4138
+        ],
+        "ipw_closed_rate": 0.0736,
+        "ipw_closed_se": 0.0118,
+        "ipw_closed_ci95": [
+          0.0505,
+          0.0967
+        ],
+        "n_latency_obs": 110,
+        "n_engaged_missing_lat": 75,
+        "missing_lat_share_of_engaged": 0.405,
+        "median_latency_h": 14.71,
+        "median_latency_ci95_h": [
+          12.47,
+          21.95
+        ],
+        "iqr_latency_h": [
+          5.47,
+          43.87
+        ],
+        "reply_within_24h": 0.6273,
+        "reply_within_72h": 0.8818,
+        "manski_median_h_bounds": [
+          1.8,
+          60.5
+        ],
+        "manski_median_h_bounds_maxobs": [
+          1.8,
+          60.5
+        ],
+        "manski_median_imbens_manski_ci95": [
+          0.5,
+          151.7
+        ],
+        "manski_24h_bounds": [
+          0.373,
+          0.7784
+        ],
+        "bounty_firms_k": 34,
+        "bounty_rate_ipw": 0.0677,
+        "delta_eng_pp": 10.88,
+        "p_eng_vs_none": 0.0,
+        "delta_closed_pp": 2.58,
+        "p_closed_vs_none": 0.03889,
+        "p_lat_vs_none": 0.13472,
+        "q_bh_eng_vs_none": 1e-05
+      },
+      {
+        "tier": "soc2_type2_unscoped_or_marketing",
+        "label": "Marketing SOC 2 Type II",
+        "n_contacted_sample": 31,
+        "n_engaged": 13,
+        "n_closed": null,
+        "ipw_engagement_rate": 0.2557,
+        "ipw_engagement_se": 0.0688,
+        "ipw_engagement_ci95": [
+          0.1209,
+          0.3905
+        ],
+        "ipw_closed_rate": null,
+        "ipw_closed_se": null,
+        "ipw_closed_ci95": [
+          null,
+          null
+        ],
+        "n_latency_obs": 8,
+        "n_engaged_missing_lat": 5,
+        "missing_lat_share_of_engaged": 0.385,
+        "median_latency_h": 39.98,
+        "median_latency_ci95_h": [
+          10.82,
+          68.15
+        ],
+        "iqr_latency_h": [
+          12.76,
+          55.23
+        ],
+        "reply_within_24h": 0.375,
+        "reply_within_72h": 0.875,
+        "manski_median_h_bounds": [
+          10.8,
+          68.1
+        ],
+        "manski_median_h_bounds_maxobs": [
+          10.8,
+          68.1
+        ],
+        "manski_median_imbens_manski_ci95": [
+          0.5,
+          720.0
+        ],
+        "manski_24h_bounds": [
+          0.2308,
+          0.6154
+        ],
+        "bounty_firms_k": null,
+        "bounty_rate_ipw": null,
+        "delta_eng_pp": -0.37,
+        "p_eng_vs_none": 0.95722,
+        "delta_closed_pp": null,
+        "p_closed_vs_none": null,
+        "p_lat_vs_none": 0.13621,
+        "q_bh_eng_vs_none": 0.95722
+      },
+      {
+        "tier": "soc2_type2_scope_covered",
+        "label": "Trust-center SOC 2 Type II",
+        "n_contacted_sample": 122,
+        "n_engaged": 75,
+        "n_closed": 19,
+        "ipw_engagement_rate": 0.4315,
+        "ipw_engagement_se": 0.0443,
+        "ipw_engagement_ci95": [
+          0.3446,
+          0.5183
+        ],
+        "ipw_closed_rate": 0.1093,
+        "ipw_closed_se": 0.0244,
+        "ipw_closed_ci95": [
+          0.0614,
+          0.1572
+        ],
+        "n_latency_obs": 47,
+        "n_engaged_missing_lat": 28,
+        "missing_lat_share_of_engaged": 0.373,
+        "median_latency_h": 8.37,
+        "median_latency_ci95_h": [
+          5.16,
+          16.25
+        ],
+        "iqr_latency_h": [
+          3.39,
+          21.6
+        ],
+        "reply_within_24h": 0.766,
+        "reply_within_72h": 0.9574,
+        "manski_median_h_bounds": [
+          2.5,
+          35.5
+        ],
+        "manski_median_h_bounds_maxobs": [
+          2.5,
+          35.5
+        ],
+        "manski_median_imbens_manski_ci95": [
+          0.5,
+          145.3
+        ],
+        "manski_24h_bounds": [
+          0.48,
+          0.8533
+        ],
+        "bounty_firms_k": 9,
+        "bounty_rate_ipw": 0.0518,
+        "delta_eng_pp": 17.21,
+        "p_eng_vs_none": 0.00011,
+        "delta_closed_pp": 6.15,
+        "p_closed_vs_none": 0.01293,
+        "p_lat_vs_none": 0.30175,
+        "q_bh_eng_vs_none": 0.00017
+      }
+    ],
+    "speed_curves": {
+      "no_soc2": {
+        "n_obs": 386,
+        "ipw_eng": 0.2594,
+        "points": [
+          {
+            "hours": 1,
+            "cond_cdf": 0.1399,
+            "ipw_uncond_cdf": 0.0363
+          },
+          {
+            "hours": 2,
+            "cond_cdf": 0.2098,
+            "ipw_uncond_cdf": 0.0544
+          },
+          {
+            "hours": 4,
+            "cond_cdf": 0.272,
+            "ipw_uncond_cdf": 0.0706
+          },
+          {
+            "hours": 8,
+            "cond_cdf": 0.3446,
+            "ipw_uncond_cdf": 0.0894
+          },
+          {
+            "hours": 12,
+            "cond_cdf": 0.4534,
+            "ipw_uncond_cdf": 0.1176
+          },
+          {
+            "hours": 16,
+            "cond_cdf": 0.5622,
+            "ipw_uncond_cdf": 0.1458
+          },
+          {
+            "hours": 24,
+            "cond_cdf": 0.7021,
+            "ipw_uncond_cdf": 0.1821
+          },
+          {
+            "hours": 36,
+            "cond_cdf": 0.7746,
+            "ipw_uncond_cdf": 0.2009
+          },
+          {
+            "hours": 48,
+            "cond_cdf": 0.8472,
+            "ipw_uncond_cdf": 0.2198
+          },
+          {
+            "hours": 72,
+            "cond_cdf": 0.9171,
+            "ipw_uncond_cdf": 0.2379
+          },
+          {
+            "hours": 96,
+            "cond_cdf": 0.9404,
+            "ipw_uncond_cdf": 0.2439
+          },
+          {
+            "hours": 120,
+            "cond_cdf": 0.9534,
+            "ipw_uncond_cdf": 0.2473
+          },
+          {
+            "hours": 168,
+            "cond_cdf": 0.9715,
+            "ipw_uncond_cdf": 0.252
+          },
+          {
+            "hours": 240,
+            "cond_cdf": 0.9793,
+            "ipw_uncond_cdf": 0.254
+          },
+          {
+            "hours": 336,
+            "cond_cdf": 0.9948,
+            "ipw_uncond_cdf": 0.2581
+          }
+        ]
+      },
+      "soc2_generic_or_trust_only": {
+        "n_obs": 110,
+        "ipw_eng": 0.3682,
+        "points": [
+          {
+            "hours": 1,
+            "cond_cdf": 0.0909,
+            "ipw_uncond_cdf": 0.0335
+          },
+          {
+            "hours": 2,
+            "cond_cdf": 0.1909,
+            "ipw_uncond_cdf": 0.0703
+          },
+          {
+            "hours": 4,
+            "cond_cdf": 0.2273,
+            "ipw_uncond_cdf": 0.0837
+          },
+          {
+            "hours": 8,
+            "cond_cdf": 0.3091,
+            "ipw_uncond_cdf": 0.1138
+          },
+          {
+            "hours": 12,
+            "cond_cdf": 0.3818,
+            "ipw_uncond_cdf": 0.1406
+          },
+          {
+            "hours": 16,
+            "cond_cdf": 0.5273,
+            "ipw_uncond_cdf": 0.1941
+          },
+          {
+            "hours": 24,
+            "cond_cdf": 0.6273,
+            "ipw_uncond_cdf": 0.231
+          },
+          {
+            "hours": 36,
+            "cond_cdf": 0.6909,
+            "ipw_uncond_cdf": 0.2544
+          },
+          {
+            "hours": 48,
+            "cond_cdf": 0.7818,
+            "ipw_uncond_cdf": 0.2879
+          },
+          {
+            "hours": 72,
+            "cond_cdf": 0.8818,
+            "ipw_uncond_cdf": 0.3247
+          },
+          {
+            "hours": 96,
+            "cond_cdf": 0.9364,
+            "ipw_uncond_cdf": 0.3448
+          },
+          {
+            "hours": 120,
+            "cond_cdf": 0.9545,
+            "ipw_uncond_cdf": 0.3515
+          },
+          {
+            "hours": 168,
+            "cond_cdf": 0.9818,
+            "ipw_uncond_cdf": 0.3615
+          },
+          {
+            "hours": 240,
+            "cond_cdf": 0.9909,
+            "ipw_uncond_cdf": 0.3649
+          },
+          {
+            "hours": 336,
+            "cond_cdf": 0.9909,
+            "ipw_uncond_cdf": 0.3649
+          }
+        ]
+      },
+      "soc2_type2_scope_covered": {
+        "n_obs": 47,
+        "ipw_eng": 0.4315,
+        "points": [
+          {
+            "hours": 1,
+            "cond_cdf": 0.1277,
+            "ipw_uncond_cdf": 0.0551
+          },
+          {
+            "hours": 2,
+            "cond_cdf": 0.1702,
+            "ipw_uncond_cdf": 0.0734
+          },
+          {
+            "hours": 4,
+            "cond_cdf": 0.3191,
+            "ipw_uncond_cdf": 0.1377
+          },
+          {
+            "hours": 8,
+            "cond_cdf": 0.4894,
+            "ipw_uncond_cdf": 0.2112
+          },
+          {
+            "hours": 12,
+            "cond_cdf": 0.617,
+            "ipw_uncond_cdf": 0.2662
+          },
+          {
+            "hours": 16,
+            "cond_cdf": 0.6383,
+            "ipw_uncond_cdf": 0.2754
+          },
+          {
+            "hours": 24,
+            "cond_cdf": 0.766,
+            "ipw_uncond_cdf": 0.3305
+          },
+          {
+            "hours": 36,
+            "cond_cdf": 0.8298,
+            "ipw_uncond_cdf": 0.3581
+          },
+          {
+            "hours": 48,
+            "cond_cdf": 0.8723,
+            "ipw_uncond_cdf": 0.3764
+          },
+          {
+            "hours": 72,
+            "cond_cdf": 0.9574,
+            "ipw_uncond_cdf": 0.4131
+          },
+          {
+            "hours": 96,
+            "cond_cdf": 0.9574,
+            "ipw_uncond_cdf": 0.4131
+          },
+          {
+            "hours": 120,
+            "cond_cdf": 0.9574,
+            "ipw_uncond_cdf": 0.4131
+          },
+          {
+            "hours": 168,
+            "cond_cdf": 0.9787,
+            "ipw_uncond_cdf": 0.4223
+          },
+          {
+            "hours": 240,
+            "cond_cdf": 0.9787,
+            "ipw_uncond_cdf": 0.4223
+          },
+          {
+            "hours": 336,
+            "cond_cdf": 0.9787,
+            "ipw_uncond_cdf": 0.4223
+          }
+        ]
+      }
+    },
+    "speed_curve_gaps_pp": {
+      "at_24h": 14.8,
+      "at_48h": 15.7,
+      "at_72h": 17.5
+    },
+    "censoring_by_month": [
+      {
+        "opened_month": "2026-07/08",
+        "n_sample": 299,
+        "ipw_eng_rate": 0.5248,
+        "ipw_eng_ci95": [
+          0.4671,
+          0.5825
+        ]
+      },
+      {
+        "opened_month": "2026-09",
+        "n_sample": 499,
+        "ipw_eng_rate": 0.38,
+        "ipw_eng_ci95": [
+          0.3438,
+          0.4163
+        ]
+      },
+      {
+        "opened_month": "2026-10",
+        "n_sample": 542,
+        "ipw_eng_rate": 0.2495,
+        "ipw_eng_ci95": [
+          0.222,
+          0.2771
+        ]
+      },
+      {
+        "opened_month": "2026-11",
+        "n_sample": 684,
+        "ipw_eng_rate": 0.175,
+        "ipw_eng_ci95": [
+          0.1553,
+          0.1948
+        ]
+      }
+    ],
+    "lpm_engagement": {
+      "E1_unadjusted": {
+        "intercept": {
+          "coef": 0.2594,
+          "pp": 25.94,
+          "se": 0.0099,
+          "ci95_pp": [
+            23.99,
+            27.88
+          ],
+          "p": 0.0
+        },
+        "t_type2_tc": {
+          "coef": 0.1721,
+          "pp": 17.21,
+          "se": 0.0467,
+          "ci95_pp": [
+            8.05,
+            26.37
+          ],
+          "p": 0.00023
+        },
+        "t_type2_mkt": {
+          "coef": -0.0037,
+          "pp": -0.37,
+          "se": 0.07,
+          "ci95_pp": [
+            -14.1,
+            13.36
+          ],
+          "p": 0.9576
+        },
+        "t_generic": {
+          "coef": 0.1088,
+          "pp": 10.88,
+          "se": 0.0274,
+          "ci95_pp": [
+            5.51,
+            16.25
+          ],
+          "p": 7e-05
+        }
+      },
+      "E2_timing_ops_severity": {
+        "intercept": {
+          "coef": 0.5827,
+          "pp": 58.27,
+          "se": 0.0429,
+          "ci95_pp": [
+            49.86,
+            66.68
+          ],
+          "p": 0.0
+        },
+        "t_type2_tc": {
+          "coef": 0.1643,
+          "pp": 16.43,
+          "se": 0.0449,
+          "ci95_pp": [
+            7.63,
+            25.22
+          ],
+          "p": 0.00025
+        },
+        "t_type2_mkt": {
+          "coef": -0.0256,
+          "pp": -2.56,
+          "se": 0.0659,
+          "ci95_pp": [
+            -15.48,
+            10.36
+          ],
+          "p": 0.69776
+        },
+        "t_generic": {
+          "coef": 0.098,
+          "pp": 9.8,
+          "se": 0.0264,
+          "ci95_pp": [
+            4.62,
+            14.99
+          ],
+          "p": 0.00021
+        },
+        "opened_oct": {
+          "coef": -0.1554,
+          "pp": -15.54,
+          "se": 0.0252,
+          "ci95_pp": [
+            -20.47,
+            -10.61
+          ],
+          "p": 0.0
+        },
+        "opened_nov": {
+          "coef": -0.2228,
+          "pp": -22.28,
+          "se": 0.0223,
+          "ci95_pp": [
+            -26.64,
+            -17.92
+          ],
+          "p": 0.0
+        },
+        "op_1": {
+          "coef": -0.0182,
+          "pp": -1.82,
+          "se": 0.0255,
+          "ci95_pp": [
+            -6.82,
+            3.18
+          ],
+          "p": 0.47526
+        },
+        "op_2": {
+          "coef": 0.0355,
+          "pp": 3.55,
+          "se": 0.0196,
+          "ci95_pp": [
+            -0.29,
+            7.39
+          ],
+          "p": 0.06993
+        },
+        "sev_crit": {
+          "coef": -0.2228,
+          "pp": -22.28,
+          "se": 0.0414,
+          "ci95_pp": [
+            -30.39,
+            -14.16
+          ],
+          "p": 0.0
+        },
+        "sev_high": {
+          "coef": -0.233,
+          "pp": -23.3,
+          "se": 0.0434,
+          "ci95_pp": [
+            -31.81,
+            -14.78
+          ],
+          "p": 0.0
+        }
+      },
+      "E3_full_controls": {
+        "intercept": {
+          "coef": 0.4697,
+          "pp": 46.97,
+          "se": 0.0681,
+          "ci95_pp": [
+            33.62,
+            60.32
+          ],
+          "p": 0.0
+        },
+        "t_type2_tc": {
+          "coef": 0.0698,
+          "pp": 6.98,
+          "se": 0.0522,
+          "ci95_pp": [
+            -3.26,
+            17.21
+          ],
+          "p": 0.18142
+        },
+        "t_type2_mkt": {
+          "coef": -0.0837,
+          "pp": -8.37,
+          "se": 0.0679,
+          "ci95_pp": [
+            -21.67,
+            4.94
+          ],
+          "p": 0.21769
+        },
+        "t_generic": {
+          "coef": 0.0527,
+          "pp": 5.27,
+          "se": 0.0293,
+          "ci95_pp": [
+            -0.47,
+            11.0
+          ],
+          "p": 0.07185
+        },
+        "opened_oct": {
+          "coef": -0.1495,
+          "pp": -14.95,
+          "se": 0.0252,
+          "ci95_pp": [
+            -19.88,
+            -10.02
+          ],
+          "p": 0.0
+        },
+        "opened_nov": {
+          "coef": -0.2205,
+          "pp": -22.05,
+          "se": 0.0223,
+          "ci95_pp": [
+            -26.42,
+            -17.67
+          ],
+          "p": 0.0
+        },
+        "op_1": {
+          "coef": -0.0218,
+          "pp": -2.18,
+          "se": 0.0255,
+          "ci95_pp": [
+            -7.17,
+            2.82
+          ],
+          "p": 0.39296
+        },
+        "op_2": {
+          "coef": 0.0315,
+          "pp": 3.15,
+          "se": 0.0195,
+          "ci95_pp": [
+            -0.66,
+            6.97
+          ],
+          "p": 0.10517
+        },
+        "sev_crit": {
+          "coef": -0.2101,
+          "pp": -21.01,
+          "se": 0.0411,
+          "ci95_pp": [
+            -29.06,
+            -12.96
+          ],
+          "p": 0.0
+        },
+        "sev_high": {
+          "coef": -0.232,
+          "pp": -23.2,
+          "se": 0.0432,
+          "ci95_pp": [
+            -31.66,
+            -14.74
+          ],
+          "p": 0.0
+        },
+        "home_reachable": {
+          "coef": -0.0104,
+          "pp": -1.04,
+          "se": 0.0387,
+          "ci95_pp": [
+            -8.62,
+            6.55
+          ],
+          "p": 0.7885
+        },
+        "sec_header_count": {
+          "coef": -0.002,
+          "pp": -0.2,
+          "se": 0.0045,
+          "ci95_pp": [
+            -1.09,
+            0.69
+          ],
+          "p": 0.66121
+        },
+        "has_dmarc": {
+          "coef": 0.0458,
+          "pp": 4.58,
+          "se": 0.0416,
+          "ci95_pp": [
+            -3.57,
+            12.72
+          ],
+          "p": 0.27081
+        },
+        "has_caa": {
+          "coef": 0.0929,
+          "pp": 9.29,
+          "se": 0.0324,
+          "ci95_pp": [
+            2.94,
+            15.65
+          ],
+          "p": 0.00414
+        },
+        "has_status_page": {
+          "coef": 0.0473,
+          "pp": 4.73,
+          "se": 0.0221,
+          "ci95_pp": [
+            0.4,
+            9.06
+          ],
+          "p": 0.03222
+        },
+        "log_sub24_ex_trust": {
+          "coef": 0.0408,
+          "pp": 4.08,
+          "se": 0.0153,
+          "ci95_pp": [
+            1.08,
+            7.08
+          ],
+          "p": 0.00774
+        },
+        "has_nonprod": {
+          "coef": -0.0,
+          "pp": -0.0,
+          "se": 0.0232,
+          "ci95_pp": [
+            -4.55,
+            4.54
+          ],
+          "p": 0.99903
+        },
+        "log_txt_saas": {
+          "coef": 0.0066,
+          "pp": 0.66,
+          "se": 0.0195,
+          "ci95_pp": [
+            -3.16,
+            4.49
+          ],
+          "p": 0.73362
+        },
+        "has_security_txt": {
+          "coef": 0.169,
+          "pp": 16.9,
+          "se": 0.0488,
+          "ci95_pp": [
+            7.34,
+            26.46
+          ],
+          "p": 0.00053
+        },
+        "has_vdp_ex_sectxt": {
+          "coef": 0.065,
+          "pp": 6.5,
+          "se": 0.0628,
+          "ci95_pp": [
+            -5.82,
+            18.81
+          ],
+          "p": 0.30105
+        },
+        "has_iso27001": {
+          "coef": 0.0649,
+          "pp": 6.49,
+          "se": 0.0479,
+          "ci95_pp": [
+            -2.89,
+            15.87
+          ],
+          "p": 0.17511
+        }
+      }
+    },
+    "security_txt_contrast": {
+      "with_security_txt": {
+        "n": 109,
+        "eff_n": 95.2,
+        "rate": 0.5014,
+        "se": 0.0501,
+        "se_fpc": 0.0301,
+        "ci95": [
+          0.4032,
+          0.5995
+        ],
+        "ci95_fpc": [
+          0.4423,
+          0.5604
+        ]
+      },
+      "without_security_txt": {
+        "n": 1915,
+        "eff_n": 1717.0,
+        "rate": 0.2751,
+        "se": 0.0022,
+        "se_fpc": 0.0008,
+        "ci95": [
+          0.2708,
+          0.2795
+        ],
+        "ci95_fpc": [
+          0.2736,
+          0.2767
+        ]
+      },
+      "with_security_txt_closed_rate": 0.1152,
+      "diff_pp": 22.63,
+      "p": 6e-06
+    },
+    "funnel_collapsed": [
+      {
+        "group": "No public SOC 2",
+        "n_sample": 1535,
+        "ipw_engaged_pct": 25.9,
+        "ipw_engaged_ci95_pct": [
+          25.0,
+          26.9
+        ],
+        "ipw_closed_pct": 4.8,
+        "bounty_firms_k": 82,
+        "ipw_bounty_pct": 3.3
+      },
+      {
+        "group": "Generic SOC 2 / Marketing Type II",
+        "n_sample": 367,
+        "ipw_engaged_pct": 35.8,
+        "ipw_engaged_ci95_pct": [
+          31.5,
+          40.1
+        ],
+        "ipw_closed_pct": 7.4,
+        "bounty_firms_k": 36,
+        "ipw_bounty_pct": 6.5
+      },
+      {
+        "group": "Trust-center SOC 2 Type II",
+        "n_sample": 122,
+        "ipw_engaged_pct": 43.1,
+        "ipw_engaged_ci95_pct": [
+          34.5,
+          51.8
+        ],
+        "ipw_closed_pct": 10.9,
+        "bounty_firms_k": 9,
+        "ipw_bounty_pct": 5.2
+      }
+    ],
+    "bounty_concentration": {
+      "n_bounties": 157,
+      "n_unique_companies": 138,
+      "gini": 0.515,
+      "top10pct_share_pct": 35.7,
+      "lorenz": [
+        {
+          "cum_awards_pct": 0.0,
+          "cum_payout_pct": 0.0
+        },
+        {
+          "cum_awards_pct": 10.0,
+          "cum_payout_pct": 0.63
+        },
+        {
+          "cum_awards_pct": 20.0,
+          "cum_payout_pct": 2.22
+        },
+        {
+          "cum_awards_pct": 30.0,
+          "cum_payout_pct": 5.02
+        },
+        {
+          "cum_awards_pct": 40.0,
+          "cum_payout_pct": 9.19
+        },
+        {
+          "cum_awards_pct": 50.0,
+          "cum_payout_pct": 14.49
+        },
+        {
+          "cum_awards_pct": 60.0,
+          "cum_payout_pct": 22.32
+        },
+        {
+          "cum_awards_pct": 70.0,
+          "cum_payout_pct": 32.22
+        },
+        {
+          "cum_awards_pct": 80.0,
+          "cum_payout_pct": 46.61
+        },
+        {
+          "cum_awards_pct": 90.0,
+          "cum_payout_pct": 64.29
+        },
+        {
+          "cum_awards_pct": 95.0,
+          "cum_payout_pct": 77.61
+        },
+        {
+          "cum_awards_pct": 100.0,
+          "cum_payout_pct": 100.0
+        }
+      ]
+    }
+  },
+  "joint_matrix": [
+    {
+      "group": "No public SOC 2",
+      "n_findings_pooled": 2080,
+      "hc_rate_pooled": 0.4303,
+      "hc_ci95_pooled": [
+        0.4092,
+        0.4517
+      ],
+      "n_findings_nov": 1314,
+      "hc_rate_nov": 0.4619,
+      "n_handling": 1535,
+      "ipw_eng_rate": 0.2594,
+      "ipw_eng_ci95": [
+        0.2496,
+        0.2692
+      ],
+      "median_lat_h": 13.4
+    },
+    {
+      "group": "Generic SOC 2 / trust portal",
+      "n_findings_pooled": 401,
+      "hc_rate_pooled": 0.4264,
+      "hc_ci95_pooled": [
+        0.379,
+        0.4753
+      ],
+      "n_findings_nov": 307,
+      "hc_rate_nov": 0.4235,
+      "n_handling": 336,
+      "ipw_eng_rate": 0.3682,
+      "ipw_eng_ci95": [
+        0.3225,
+        0.4138
+      ],
+      "median_lat_h": 14.7
+    },
+    {
+      "group": "Marketing SOC 2 Type II",
+      "n_findings_pooled": 36,
+      "hc_rate_pooled": 0.3611,
+      "hc_ci95_pooled": [
+        0.2248,
+        0.5242
+      ],
+      "n_findings_nov": 31,
+      "hc_rate_nov": 0.3548,
+      "n_handling": 31,
+      "ipw_eng_rate": 0.2557,
+      "ipw_eng_ci95": [
+        0.1209,
+        0.3905
+      ],
+      "median_lat_h": 40.0
+    },
+    {
+      "group": "Trust-center SOC 2 Type II",
+      "n_findings_pooled": 181,
+      "hc_rate_pooled": 0.3757,
+      "hc_ci95_pooled": [
+        0.3084,
+        0.4481
+      ],
+      "n_findings_nov": 148,
+      "hc_rate_nov": 0.3649,
+      "n_handling": 122,
+      "ipw_eng_rate": 0.4315,
+      "ipw_eng_ci95": [
+        0.3446,
+        0.5183
+      ],
+      "median_lat_h": 8.4
+    },
+    {
+      "group": "Named trust platform",
+      "n_findings_pooled": 302,
+      "hc_rate_pooled": 0.351,
+      "hc_ci95_pooled": [
+        0.2993,
+        0.4064
+      ],
+      "n_findings_nov": 241,
+      "hc_rate_nov": 0.3444,
+      "n_handling": 234,
+      "ipw_eng_rate": 0.3892,
+      "ipw_eng_ci95": [
+        0.3312,
+        0.4472
+      ],
+      "median_lat_h": 12.8
+    },
+    {
+      "group": "Accessible security.txt",
+      "n_findings_pooled": 135,
+      "hc_rate_pooled": 0.2741,
+      "hc_ci95_pooled": [
+        0.2059,
+        0.3548
+      ],
+      "n_findings_nov": 105,
+      "hc_rate_nov": 0.2762,
+      "n_handling": 109,
+      "ipw_eng_rate": 0.5014,
+      "ipw_eng_ci95": [
+        0.4032,
+        0.5995
+      ],
+      "median_lat_h": 13.8
+    },
+    {
+      "group": "ISO 27001 claimed",
+      "n_findings_pooled": 157,
+      "hc_rate_pooled": 0.4331,
+      "hc_ci95_pooled": [
+        0.3581,
+        0.5113
+      ],
+      "n_findings_nov": 120,
+      "hc_rate_nov": 0.4,
+      "n_handling": 136,
+      "ipw_eng_rate": 0.4193,
+      "ipw_eng_ci95": [
+        0.3384,
+        0.5003
+      ],
+      "median_lat_h": 10.4
+    },
+    {
+      "group": "Public VDP / bounty page",
+      "n_findings_pooled": 205,
+      "hc_rate_pooled": 0.3268,
+      "hc_ci95_pooled": [
+        0.2663,
+        0.3937
+      ],
+      "n_findings_nov": 162,
+      "hc_rate_nov": 0.3457,
+      "n_handling": 166,
+      "ipw_eng_rate": 0.4631,
+      "ipw_eng_ci95": [
+        0.3871,
+        0.5391
+      ],
+      "median_lat_h": 11.6
+    }
+  ],
+  "privacy_audit": {
+    "passed": true,
+    "violations": []
+  }
+}
