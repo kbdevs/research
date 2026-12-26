@@ -1,5 +1,5 @@
 cff-version: 1.2.0
-title: "Research Papers: Web Security Measurement, Pharmacoepidemiology, and Adversarial AI-Text Detection (2026 Companion Release)"
+title: "Research Papers: Web Security Measurement, Pharmacoepidemiology, Adversarial AI-Text Detection, and Sub-30ms Pre-Turn SLM Routing (2026 Companion Release)"
 message: "If you use these manuscripts, figures, or replication scripts, please cite the relevant paper(s) listed below."
 type: dataset
 authors:
@@ -11,8 +11,8 @@ authors:
     given-names: Nickita
     email: nickitakhy@gmail.com
     affiliation: "Peak Security"
-date-released: "2026-12-24"
-version: "2026.12-v3.1"
+date-released: "2026-12-25"
+version: "2026.12-v4.0"
 repository-code: "https://github.com/kbdevs/research"
 license: CC-BY-4.0
 keywords:
@@ -25,6 +25,12 @@ keywords:
   - adversarial style transfer
   - preference optimization
   - NVFP4 quantization
+  - small language models
+  - pre-turn routing
+  - speculative decoding
+  - EAGLE-3
+  - FP8 quantization-aware training
+  - Blackwell MIG
 references:
   - type: article
     title: "Does a Public Trust-Center SOC 2 Type II Claim Predict Fewer Web Vulnerabilities or Stronger Disclosure Intake?"
@@ -79,3 +85,14 @@ references:
     doi: "10.5281/zenodo.25583100"
     url: "https://doi.org/10.5281/zenodo.25583100"
     notes: "Zenodo Preprint (V3, 38 pages, 9 figures, 12 tables, 43 references); open weights EcoHuman-1 (https://huggingface.co/ecogpt/humanizer-v195b-nvfp4, MRL-0.1) and EcoSlop-9B (https://huggingface.co/ecogpt/dualdet-v3-9b, EcoGPT Attribution License v1.0)"
+  - type: article
+    title: "EcoRouter: Sub-30ms Unified Pre-Turn Routing, Adaptive Reasoning Effort, and Zero-LLM Generative Instant Replies on Partitioned Blackwell GPUs"
+    authors:
+      - family-names: Palmer
+        given-names: Karsten
+        email: me@karstenpalmer.com
+    year: 2026
+    month: 12
+    doi: "10.5281/zenodo.25643475"
+    url: "https://doi.org/10.5281/zenodo.25643475"
+    notes: "Zenodo Preprint (V1, 32 pages, 7 figures, 10 tables, 42 references); EcoGPT Research"

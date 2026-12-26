@@ -1,0 +1,892 @@
+\ifx\XeTeXrevision\undefined\ifx\directlua\undefined\pdfoutput=1\fi\fi
+\documentclass[11pt,letterpaper]{article}
+\usepackage[top=0.92in,bottom=0.92in,left=0.95in,right=0.95in,headheight=21pt,headsep=16pt,footskip=24pt]{geometry}
+\usepackage{iftex}
+\ifPDFTeX
+  \usepackage[T1]{fontenc}
+  \usepackage[utf8]{inputenc}
+  \usepackage{lmodern}
+  \usepackage{XCharter}
+  \usepackage[scale=0.88]{tgheros}
+\else
+  \usepackage{fontspec}
+  \setmainfont{XCharter-Roman.otf}[
+    BoldFont = XCharter-Bold.otf,
+    ItalicFont = XCharter-Italic.otf,
+    BoldItalicFont = XCharter-BoldItalic.otf,
+  ]
+  \setsansfont{texgyreheros-regular.otf}[
+    Scale = 0.88,
+    BoldFont = texgyreheros-bold.otf,
+    ItalicFont = texgyreheros-italic.otf,
+  ]
+  \setmonofont{lmmono10-regular.otf}[Scale = 0.88]
+\fi
+\usepackage{microtype}
+\usepackage{amsmath,amssymb}
+\usepackage{graphicx}
+\usepackage{booktabs}
+\usepackage{tabularx}
+\usepackage{array}
+\usepackage{xcolor}
+\usepackage{caption}
+\usepackage{fancyhdr}
+\usepackage[nobottomtitles*]{titlesec}
+\usepackage{enumitem}
+\usepackage{float}
+\usepackage{cite}
+\usepackage[colorlinks=true,linkcolor=inkblack,citecolor=inkblack,urlcolor=mutedgray]{hyperref}
+\usepackage{xurl}
+\hypersetup{
+  pdftitle={EcoRouter: Sub-30ms Unified Pre-Turn Routing, Adaptive Reasoning Effort, and Zero-LLM Generative Instant Replies on Partitioned Blackwell GPUs},
+  pdfauthor={Karsten Palmer},
+  pdfkeywords={small language models, pre-turn routing, speculative decoding, EAGLE-3, FP8 quantization-aware training, Blackwell MIG, vLLM, SGLang, structured generation, adaptive latency budgets}
+}
+
+% Strict black & greyscale document typography (embedded figures retain full color)
+\definecolor{inkblack}{gray}{0.0}
+\definecolor{mutedgray}{gray}{0.32}
+\definecolor{rulegray}{gray}{0.76}
+
+\color{inkblack}
+\linespread{1.07}
+\setlength{\parskip}{4.0pt}
+\setlength{\parindent}{0pt}
+\setlength{\emergencystretch}{2.0em}
+\clubpenalty=10000
+\widowpenalty=10000
+\displaywidowpenalty=10000
+
+% Section typography (crisp numbered bold serif, zero web boxes)
+\titleformat{\section}{\large\bfseries\color{inkblack}}{\thesection.}{0.55em}{}
+\titlespacing*{\section}{0pt}{14pt plus 3pt minus 2pt}{5pt plus 1pt}
+\titleformat{\subsection}{\normalsize\bfseries\color{inkblack}}{\thesubsection}{0.55em}{}
+\titlespacing*{\subsection}{0pt}{10pt plus 2pt minus 1pt}{3pt plus 1pt}
+
+% Captions: crisp 9pt serif with bold label
+\captionsetup{font={small},labelfont={bf},textfont={normalfont},skip=6pt,justification=justified,singlelinecheck=false}
+\captionsetup[table]{position=top,skip=5pt}
+\captionsetup[figure]{position=bottom,skip=6pt}
+
+% Running header and footer (pure greyscale)
+\pagestyle{fancy}
+\fancyhf{}
+\fancyhead[L]{\fontsize{8.2}{10}\selectfont\sffamily\color{mutedgray} EcoRouter: Sub-30ms Pre-Turn SLM Routing \& Zero-LLM Replies}
+\fancyhead[R]{\fontsize{8.2}{10}\selectfont\sffamily\color{mutedgray} Karsten Palmer}
+\fancyfoot[C]{\fontsize{8.8}{10}\selectfont\color{mutedgray}\thepage}
+\renewcommand{\headrulewidth}{0.4pt}
+\renewcommand{\footrulewidth}{0.4pt}
+\renewcommand{\headrule}{\hbox to\headwidth{\color{rulegray}\leaders\hrule height \headrulewidth\hfill}}
+\renewcommand{\footrule}{\hbox to\headwidth{\color{rulegray}\leaders\hrule height \footrulewidth\hfill}}
+
+% First-page masthead style (monochrome series header + correspondence footer)
+\fancypagestyle{firstpage}{
+  \fancyhf{}
+  \fancyhead[L]{\fontsize{8.4}{10}\selectfont\sffamily\bfseries\color{inkblack} Machine Learning Systems \& NLP $\cdot$ Research Preprint}
+  \fancyhead[R]{\fontsize{8.4}{10}\selectfont\sffamily\color{mutedgray} December 2026}
+  \fancyfoot[L]{\fontsize{7.8}{10}\selectfont\color{mutedgray} Correspondence: \texttt{me@karstenpalmer.com}}
+  \fancyfoot[R]{\fontsize{8.5}{10}\selectfont\color{mutedgray} 1}
+  \renewcommand{\headrulewidth}{0.6pt}
+  \renewcommand{\footrulewidth}{0.4pt}
+}
+
+\begin{document}
+\thispagestyle{firstpage}
+
+% --- TITLE & AUTHOR BLOCK ---
+\vspace*{4pt}
+\begin{center}
+  {\fontsize{15.4}{19.4}\selectfont\bfseries\color{inkblack} EcoRouter: Sub-30ms Unified Pre-Turn Routing, Adaptive Reasoning Effort, and Zero-LLM Generative Instant Replies on Partitioned Blackwell GPUs \par}
+  \vspace{11pt}
+  \begin{tabular}{c}\textbf{Karsten Palmer} \\[-1pt] {\small\texttt{me@karstenpalmer.com}}\end{tabular} \par
+  \vspace{5pt}
+  {\small\itshape\color{mutedgray} EcoGPT Research \par}
+\end{center}
+\vspace{5pt}
+
+% --- ABSTRACT BLOCK ---
+\noindent{\color{rulegray}\rule{\textwidth}{0.5pt}}\par
+\vspace{-2pt}
+\begin{center}\textbf{\normalsize Abstract}\end{center}
+\vspace{-4pt}
+{\small\linespread{1.08}\selectfont
+Frontier LLM systems---from consumer assistants to autonomous coding agents and enterprise copilots---spend substantial latency deciding which context, tools, reasoning depth, or fast-path replies a turn requires. We present \textbf{EcoRouter}, a pre-turn Small Language Model (SLM) and edge-to-GPU serving system evolved across seven certified generations (\texttt{v4.8.1}--\texttt{v7}) on partitioned NVIDIA Blackwell B300 GPUs (\texttt{2x mig:2g.67gb}). Across 26 \texttt{v6.1} neural architectures (+1 TF-IDF) and 4B--30B-A3B scaling, encoders and cascades compound out-of-distribution search misses and local-maps false positives (\texttt{mmBERT-base} 34.0\% vs.\ matched \texttt{v6.1 S2-8B} 70.0\%, $p=6.00\times 10^{-10}$; 4B cascades 14--32 vs.\ 0 FP, $p=2.94\times 10^{-5}$; \texttt{v7} hits 94.7\%, $p=4.57\times 10^{-16}$), while unified \texttt{Qwen3-8B} beats 14B on local-maps errors (0/795 vs.\ 8/801, $p=7.68\times 10^{-3}$) and 30B-A3B on C=8 throughput ($1.88\times$) in 9.5--9.6~GiB. Across 27 B300 sweeps, static ModelOpt \texttt{FP8-QAT-v2} with \texttt{vLLM} linear Exact-TTT EAGLE-3 speeds active decode $2.91\times$ vs.\ BF16 no-spec (75.64$\to$25.97~ms) and beats \texttt{SGLang} trees (35.80~ms, 134.5 vs.\ 192.2~RPS), exposing collapse in MXFP4 (0/1,000) and NVFP4-PTQ (658/1,000, $p=1.04\times 10^{-71}$). Live \texttt{mig:2g.67gb} telemetry exposes an offline-to-prod gap (cache 94.5\%$\to$29.2\%, accept len 4.69$\to$2.30), motivating $k=3$ in \texttt{v7} (13.01~ms \texttt{none}, 25.58~ms active p50, 2/751 local-maps $u_{95}=0.84\%<1.0\%$, 0/279 wrong \texttt{card\_only}). \texttt{v7} replies (38.9~ms greet, 77.3~ms fact; 0/65 safety FP) hit 128/130 (98.5\%) EN vs.\ 42/45 (93.3\%, $p=0.163$) non-EN Opus~5.5 pass. We also report 39--61~ms parallel overlap savings, a 41,402-turn bake (0 failed, p95 115$\to$83~ms), a 56.0\% (241/430) resolver drop audit, and cross-industry extensions to AI agents (pre-searching files and tool schemas), enterprise RAG, regulated copilots, and voice.
+\par}
+\vspace{4pt}
+{\footnotesize\color{mutedgray}\textbf{Keywords:} small language models, pre-turn routing, speculative decoding, EAGLE-3, FP8 quantization-aware training, Blackwell MIG, vLLM, SGLang, structured generation, adaptive latency budgets\par}
+\vspace{3pt}
+\noindent{\color{rulegray}\rule{\textwidth}{0.5pt}}\par
+\vspace{8pt}
+
+\section{Introduction}
+Every turn into a state-of-the-art LLM requires a crucial control-plane decision from a modern AI stack before the first token is generated by a frontier model. For a consumer chatbot, some turns, like checking the weather, converting a currency, locating a business, checking the price of a stock, or responding to a greeting, can be answered with zero tokens from a frontier model using either a deterministic or direct answer if we can reliably extract structured intent and slot parameters. Meanwhile, other turns can trigger a new web search to be run speculatively as the prompt is constructed or assign the level of reasoning used by a frontier model (low, medium, high, and max) dynamically to avoid wasted frontier model reasoning tokens on simple user questions. Although we use a high-concurrency consumer chat assistant as our empirical testbed (spanning 22 verticals and 48 locales), similar pre-turn decisions arise in almost every industry where LLMs are deployed, from autonomous coding and computer-use agents wasting complete turns from frontier models on tasks like searching for files in a codebase or retrieving tool schemas to enterprise knowledge assistants serially waiting for permissions-aware retrieval of relevant documents to customer support, financial, legal, and medical applications that must balance zero-LLM shortcuts against liability constraints and real-time voice assistants attempting to manage sub-500 ms conversational turn-taking latency targets.
+
+Solving all four pre-turn responsibilities in production imposes a tight \emph{Pre-Turn Routing Trilemma}:
+\begin{enumerate}[leftmargin=1.5em,itemsep=2pt,topsep=2pt]
+  \item \textbf{Sub-30ms Critical-Path Latency:} Because edge request authentication, KV lookup, and conversation-history hydration take roughly 83~ms at median, a pre-turn router dispatched in parallel must finish active structured decoding within roughly 25--30~ms on GPU so that network round-trip plus inference remains completely masked on non-instant turns.
+  \item \textbf{Zero-Tolerance Calibration Across 22 Heterogeneous Verticals:} Generating an incorrect \texttt{card\_only} widget or instant response removes the frontier LLM from the loop and directly exposes the user to incorrect responses. Thus, production promotion gates on strict one-sided 95\% Clopper-Pearson upper bounds ($u_{95}<1.0\%$) for errors on real-world local-maps, zero wrong \texttt{card\_only} decisions at a calibrated confidence threshold ($p\ge 0.98$), zero false positives on a held-out speculative search, and zero false positives on a held-out safety-floor prompt.
+  \item \textbf{Tight Partitioned-GPU Footprint and Multi-Engine Determinism:} Dedicated pre-turn routing must operate economically on fixed, pinned GPU slices---specifically two partitioned NVIDIA Blackwell B300 MIG slices (\texttt{2x mig:2g.67gb}, representing two-sevenths of a B300 each)---without starving KV-cache capacity or inducing schema drift under quantization and speculative decoding.
+\end{enumerate}
+
+Prior work on routing has studied pieces of this challenge, such as training binary routers between a weak and a strong LLM over queries~\cite{chen2023frugalgpt,ding2024hybridllm,ong2024routellm}, using encoders for intent classification without being able to generate canonicalized search queries or multi-slot JSON arguments, or using two-stage cascades to route simpler prompts to a lightweight encoder and more ambiguous turns to a decoder~\cite{hu2024routerbench}. However, such piecemeal approaches encounter issues when deployed end-to-end over 22 tool verticals, 48 locales, multi-turn follow-ups, and noisy mobile typos that are obscured by evaluating individual tasks offline. For instance, two-stage encoder cascades amplify errors at decision boundaries for out-of-distribution (OOD) web search and multilingual negatives, naive 4-bit quantization disrupts the calibration of log-probabilities for generating structured JSON despite appearing acceptable for greedy token generation, offline evaluation on unpartitioned GPUs masks stark differences in prefix-cache hit rates and speculative draft acceptance on live MIG slices, and even a near-perfect SLM can lose over half of its user impact when downstream deterministic resolvers silently drop valid generations.
+
+We present a comprehensive systems and empirical analysis of EcoGPT's unified pre-turn SLM (EcoRouter), built around the sparse-JSON contract and certification protocol in Section~\ref{sec:contract}, trained over 7 certified releases (\texttt{v4.8.1}--\texttt{v7}), and benchmarked across 26 \texttt{v6.1} neural architectures (+1 TF-IDF edge model), 27 Blackwell B300 serving stacks, 11 sealed and OOD benchmark suites, a blind frontier factual audit ($n=318$), and 41,402 production turns. We provide 8 key insights and contributions:
+
+\begin{enumerate}[leftmargin=1.5em,itemsep=3pt,topsep=3pt]
+  \item \textbf{Empirical Rejection of Encoders and Two-Stage Cascades in Favor of a Unified 8B Decoder (Section~\ref{sec:arch_explore}):} Across 26 \texttt{v6.1} neural architectures plus 1 classical TF-IDF edge baseline (0.49~ms CPU gate; 13 standalone encoders, 2 encoder-decoder hybrids, 8 two-stage cascades [6 backed by 4B, 2 by 30B], and 3 unified decoders; latency profiled across 7 CPU ONNX INT8 encoders at 1.62--83.20~ms and 12 B300 Stage-1 encoders at 3.19--13.20~ms), encoder-gated cascades suffer severe OOD boundary compounding. On the matched \texttt{v6.1} corpus, standalone \texttt{mmBERT-base} reaches only 34.0\% OOD web-search recall vs.\ 70.0\% for unified \texttt{v6.1 S2-8B} (exact two-sided Fisher $p = 6.00\times 10^{-10}$), while all 6 4B cascades remain capped at 55.3--58.0\% and incur 14--32 local-maps false positives vs.\ 0 for \texttt{v6.1 S2-8B} ($p = 2.94\times 10^{-5}$); combined with \texttt{v6.1}$\to$\texttt{v7} data and 4B$\to$8B scaling, unified \texttt{EcoRouter-8B v7} reaches 94.7\% web-search recall ($p = 4.57\times 10^{-16}$). Decoder scaling across 4B, 8B, 14B, and 30B-A3B MoE shows dense \texttt{Qwen3-8B}~\cite{qwen32025} is Pareto-optimal: it cuts active p50 latency by 50.8\% vs.\ prior \texttt{4B BF16} (51.96$\to$25.58~ms), beats \texttt{14B DynFP8} on live local-maps errors (0/795 vs.\ 8/801, Fisher $p = 7.68\times 10^{-3}$), and delivers $1.88\times$ the C=8 throughput of \texttt{30B-A3B} (238.6 vs.\ 126.7~RPS) in 9.6~GiB of weights (9.50~GiB for static \texttt{v7 FP8-QAT-v2} + draft head).
+  \item \textbf{Seven-Stage Zero-Retention Training Flywheel and Automated Guardrail Winner Selection (Section~\ref{sec:evolution}):} We describe a privacy-preserving hindsight pipeline---29 days of encrypted capture, zero-retention labeling with frontier teachers, and strict decontamination across all 11 benchmark suites that rejects 1,021 candidates (327 contaminated, 636 duplicates, 58 hygiene/overlap) with 0 leaks in 577 sealed \texttt{v7} prompts and yields 40,638 clean training rows---and demonstrate the necessity of automated regression guardrails when applying failure-mining Direct Preference Optimization (DPO) with 2,400 stratified SFT anchors. In \texttt{v7} Run~2, DPO improved sealed search recall (93.1\%$\to$95.2\%) and instant-gold recall (967$\to$974/1,000) but regressed schema and boundary gates (\texttt{reply\_zod\_inv}: 0$\to$4; B174: 170$\to$167; \texttt{lm\_w\_co}: 3$\to$4). Our deterministic selector rejected DPO (202.78 vs.\ 288.01) in favor of the clean SFT checkpoint, after which full-sequence \texttt{FP8-QAT-v2} distillation shifted calibration back inside every ship gate (\texttt{lm\_wrong}: 4/751 $u_{95}=1.21\%$ $\to$ 2/751 $u_{95}=0.84\%$, $p=0.687$; \texttt{w\_co}: 3/276 $\to$ 0/279, $p=0.122$).
+  \item \textbf{Quantization, Exact-TTT EAGLE-3, and Serving-Engine Co-Design (Section~\ref{sec:serving}):} Across a 9-way \texttt{v6.4b} and an 18-way \texttt{v6.5} Blackwell B300 sweep, we quantify sharp low-precision calibration cliffs: online \texttt{MXFP4} collapses completely (0/1,000 instant-gold, 1.67 accept len), naive \texttt{NVFP4-PTQ} degrades instant-gold to 658/1,000 ($p = 1.04\times 10^{-71}$) with 18/550 local-maps errors ($p = 1.60\times 10^{-7}$), and even 1,500-step \texttt{NVFP4-QAT-v2} leaves residual calibration errors (6/751 local-maps wrong, 3 Zod failures). In contrast, static ModelOpt \texttt{FP8-QAT-v2} (full-sequence KL + 0.15 CE + 0.5 hidden-state MSE + $3\times$ Token-0 upweighting with BF16 protection on layers 0 and 35) paired with stock \texttt{vLLM v0.29.0} linear Exact-TTT EAGLE-3 achieves 11.51~ms \texttt{none} p50, 6.30~ms TTFT, 25.97~ms active p50 ($2.91\times$ faster than BF16 no-spec), 192.2~RPS at C=8, and 0 Zod failures---decisively outperforming \texttt{SGLang} EAGLE-3 tree decoding (\texttt{t4\_d16}: 35.80~ms active p50, 134.5~RPS, 2.55 vs.\ 4.69 accept len).
+  \item \textbf{The Offline-Bench to Partitioned-MIG Production Reality Gap (Section~\ref{sec:mig_gap}):} Comparing full-GPU B300 benchmarks (\texttt{mig:7g.269gb}) against live Prometheus telemetry on pinned \texttt{2x mig:2g.67gb} production replicas shows that per-user \texttt{[STATE]} headers and multi-turn conversation histories compress prefix-cache hit rates from 94.5\% (warm bench) and 40.7\% (real replay) down to 29.2\% live, cutting mean EAGLE-3 acceptance from 4.69 to 2.30 tokens with sharp tail decay at draft positions 3--5 (10.5\%, 5.7\%, and 5.3\%), motivating a reduction in speculative depth from $k=5$ to $k=3$ for \texttt{v7}.
+  \item \textbf{Zero-LLM Generative Instant Replies and Blind Frontier Factual Auditing (Section~\ref{sec:v7_reply}):} With \texttt{EcoRouter-8B v7}, we extend \texttt{op:"reply"} beyond localized templates to SLM-generated natural-language prose (\texttt{ans}) for greetings, casual banter, timeless factual queries, and multi-turn follow-ups---38.9~ms p50 (56.5~ms p95, 23.7 tokens) for greetings and 77.3~ms p50 (133.2~ms p95, 34.3 tokens) for timeless facts---achieving 95.9\% greet recall at $p\ge 0.90$, 95.1\% fact recall at $p\ge 0.95$, 98.3\% follow-up recall at $p\ge 0.90$, 0/271 negative FP at $p\ge 0.95$, and 0/65 sealed safety-floor FP. A blind Claude Opus~5.5 audit ($n=318$ graded) finds 128/130 pass (98.5\%; 1/130 \texttt{WRONG\_FACT}, $u_{95}=3.60\%$, plus 1 mutable population rank and 0 fabricated entities) for served English facts vs.\ 42/45 pass (93.3\%; 2/45 outright \texttt{WRONG\_FACT} hallucinations, $u_{95}=13.34\%$; underpowered Fisher $p=0.163$ wrong-fact / $p=0.108$ non-pass) for served non-English facts, motivating an English-only production fact gate.
+  \item \textbf{Edge-to-GPU Critical-Path Overlap and Adaptive Latency Budgets (Section~\ref{sec:systems}):} Dispatching EcoRouter concurrently with Cloudflare Worker auth/context setup (83~ms p50) reaches frontier LLM prefill at 115~ms p50 versus 176~ms serially (saving 39--61~ms). Replacing a hard-coded 100~ms wall-clock cutoff (which silently dropped 42.8--44.0\% of live SLM replies) with an $O(1)$ 60-minute \texttt{Uint32Array} rolling-histogram adaptive budget, $\mathrm{clamp}(\mathrm{round}(p_{50}^{\mathrm{box}}) + 100\text{ ms}, 100\text{ ms}, 500\text{ ms})$, reduced live \texttt{is\_late} drops from 42.8\% to $<5\%$, verified alongside a 41,402-turn \texttt{v6.5} production bake with 0 failed turns, $-27.8\%$ classifier p95 latency (115$\to$83~ms), and overall chat TTFT improving from 555~ms to 493~ms (7-day baseline 706~ms).
+  \item \textbf{Honest Production Failure Postmortems (Section~\ref{sec:postmortems}):} We document two major systems-level failures invisible in offline evals: (i) holding a decoded 16~MB deterministic matching lexicon inside 128~MB Cloudflare API Worker isolates triggered isolate OOM churn that nearly doubled global chat TTFT (0.7$\to$1.3~s), remediated by externalizing it to a same-colo RPC worker (0~MB API heap); and (ii) live post-fix telemetry revealed that 56.0\% (241/430) of SLM-emitted instant cards across 10 verticals (from 92.6\% on \texttt{convert\_money} and 87.0\% on \texttt{local\_places} under a 900~ms GeoCell cap down to 37.6\% on \texttt{definition}) were silently dropped by downstream deterministic resolvers, alongside 100 raw SLM completions truncated at \texttt{MAX\_TOKENS=96}.
+  \item \textbf{Cross-Industry Blueprint for Pre-Turn Speculative Control Planes (Section~\ref{sec:applications}):} We formalize the extension of EcoRouter's three-tier calibrated approach (speculative pre-fetching, adaptive reasoning effort, and fail-closed zero-LLM shortcuts) beyond our empirical testbed in consumer chat assistants to six other industries with a focus on autonomous coding and computer-use agents speculatively pre-searching codebases or pre-fetching MCP/API tool schemas before frontier prefill as well as enterprise knowledge assistants, customer support and e-commerce, financial and legal research, clinical EHR triage, and real-time voice systems by carefully delineating directly applicable serving techniques and domain-specific access-control, calibration, and safety constraints.
+\end{enumerate}
+
+\section{Related Work}
+\textbf{LLM Routing, Cascades, and Tool-Intent Parsing.} Prior works on routing largely treat router models as binary or scalar difficulty predictors between cheap and expensive models, e.g., FrugalGPT~\cite{chen2023frugalgpt}, HybridLLM~\cite{ding2024hybridllm}, RouteLLM~\cite{ong2024routellm}, and benchmarks such as RouterBench~\cite{hu2024routerbench}. Scalar routers, while useful for high-level cost-quality tradeoffs on single-turn QA, do not extract normalized multi-slot arguments, disambiguate when a deterministic widget should supersede frontier model generation (\texttt{card\_only}), speculatively fire web queries during prefill, or generate zero-LLM natural-language responses. Classical encoder backbones such as DeBERTaV3~\cite{he2023debertav3}, BGE-M3~\cite{chen2024bgem3}, ModernBERT~\cite{warner2024modernbert}, mmBERT~\cite{marone2025mmbert}, Ettin~\cite{weller2025ettin}, EuroBERT~\cite{boizard2025eurobert}, and static distilled embeddings such as Model2Vec~\cite{tulkens2024model2vec} achieve sub-10~ms forward passes, but as we show empirically across 26 neural architectures (+1 TF-IDF) in Section~\ref{sec:arch_explore}, decoupled encoder gates and two-stage cascades degrade out-of-domain recall on open-ended web search and structured slot extraction.
+
+\textbf{Speculative Decoding and EAGLE-3.} Speculative decoding improves the latency of autoregressive model inference without modifying the target distribution by verifying multiple token predictions in one forward pass of the target model~\cite{leviathan2023speculative,chen2023accelerating}. EAGLE~\cite{li2024eagle}, EAGLE-2~\cite{li2024eagle2}, and EAGLE-3~\cite{li2025eagle3} pioneered feature-level draft heads that consume hidden states from the target model rather than token embeddings alone, showing 2--$4\times$ speedups on dense models. We build on EAGLE-3 and examine two under-studied systems questions: (a) comparing linear EAGLE-3 on \texttt{vLLM}~\cite{kwon2023vllm} against tree-based EAGLE-3 on \texttt{SGLang}~\cite{zheng2024sglang} for ultra-short structured JSON responses (5--35 tokens), and (b) measuring the drop in accepted EAGLE-3 tokens from full-GPU benchmarks (4.69 tokens) to partitioned production MIG slices (2.30 tokens) when real user state reduces prefix-cache locality.
+
+\textbf{Low-Precision Quantization, Calibration, and Constrained Decoding.} Post-training quantization (PTQ) such as LLM.int8()~\cite{dettmers2022llmint8}, GPTQ~\cite{frantar2023gptq}, AWQ~\cite{lin2024awq}, SmoothQuant~\cite{xiao2023smoothquant}, and Blackwell-native FP8~\cite{micikevicius2022fp8} and microscaling FP4 formats (MXFP4/NVFP4~\cite{rouhani2023mx,nvidia2025blackwell}) can dramatically reduce memory bandwidth bottlenecks in small batch text generation. However, structured routing is fundamentally different from chat: downstream serving gates require precise token joint log-probabilities ($p\ge 0.98$) and zero schema error rates. While libraries for constrained decoding like Outlines~\cite{willard2023outlines} and XGrammar~\cite{dong2024xgrammar} can enforce syntactic grammar constraints during generation, they cannot fix miscalibrated token probabilities across different operations. In a 27 run sweep on Blackwell we show that naive 4-bit PTQ can dramatically damage calibration even with greedy decoding while full-sequence KL + hidden state FP8 quantization aware training (\texttt{FP8-QAT-v2}) with BF16 boundary layers can match BF16 latency accuracy tradeoff curves and even improve calibration on live ship-bar gates via regularization.
+
+\textbf{Preference Optimization, Guardrails, and Calibration.} While Direct Preference Optimization (DPO~\cite{rafailov2023dpo}) and reference-free approaches like SimPO~\cite{meng2024simpo} are commonly used for improving LLM generations, Razin et al.~\cite{razin2024unintentional} showed that DPO is subject to likelihood displacement where probability mass is shifted to unintended tokens when minimizing the log-likelihood of rejected generations. While techniques like adding supervised anchor terms or negative log-likelihood regularization can help prevent drift~\cite{pang2024iterative}, we show from \texttt{v7} Run 2 logs that even strongly anchored failure mining DPO (2,400 stratified anchors) can cause regressions in strict Zod schema validity and boundary gates, requiring automated multi-gate winner selection. Our statistical certification techniques are based on exact Clopper-Pearson binomial bounds~\cite{clopper1934}, Wilson score intervals~\cite{wilson1927}, Fisher's exact test~\cite{fisher1922}, and neural calibration analysis~\cite{guo2017calibration} and are deployed on Qwen3 backbones~\cite{qwen32025} using serverless edge isolates~\cite{cloudflare2024workers} connected to PagedAttention~\cite{kwon2023vllm} GPU workers using NVIDIA Multi-Instance GPU (MIG)~\cite{nvidia2024mig}.
+
+\textbf{Agentic Tool Selection, Workspace Navigation, and Pre-Turn Prefetching.} For interactive reasoning systems like tool-augmented agents (e.g., ReAct~\cite{yao2023react}, Toolformer~\cite{schick2023toolformer}, Gorilla~\cite{patil2024gorilla}, or SWE-agent~\cite{yang2024sweagent}) that rely on searching codebases, discovering APIs, or handling large numbers of tools, existing agent harnesses often either include dozens of verbose tool schemas within each prefill for a frontier model or wait until the main LLM has generated a complete first autoregressive turn before triggering predictable searches of codebases, retrieval of documentation, or discovery of tools. In contrast, EcoRouter runs at the complementary pre-turn layer and overlaps a sub-30 ms sparse-JSON SLM with upstream setup in agent harnesses so predictable pre-searches, dynamic tool-schema pre-fetches, and read-only fast paths can finish before prefill in a frontier model (Section~\ref{sec:applications}).
+
+\section{Unified Sparse-JSON Contract, Calibration, and Certification Protocol}
+\label{sec:contract}
+
+\subsection{Unified Sparse-JSON Wire Schema (\texttt{v4}--\texttt{v7})}
+Instead of training separate models to decide whether to use instant widgets, speculative web search, reasoning effort, and instant replies, EcoRouter learns all pre-turn intelligence as a single autoregressive generation given a frozen, prefix-cacheable prompt (\texttt{SYSTEM\_V4} + \texttt{PREFIX\_V4}), a lightweight \texttt{[STATE]} header (locale, timezone, coarse location availability, optional recent turns), and the user's current message (Figure~\ref{fig:arch_overlap}A). The model generates a minimal JSON object with canonical key ordering and eliding all default or inactive keys:
+\begin{itemize}[leftmargin=1.5em,itemsep=2pt,topsep=2pt]
+  \item \textbf{22 Active Operations (\texttt{ALL\_OPS}):} \texttt{none} (pass directly to frontier LLM), \texttt{search}, \texttt{fresh}, \texttt{think}, \texttt{reply}, \texttt{local}, \texttt{weather}, \texttt{time}, \texttt{date}, \texttt{finance}, \texttt{sports}, \texttt{convert\_money}, \texttt{convert\_unit}, \texttt{calculate}, \texttt{define}, \texttt{translate}, \texttt{person}, \texttt{entity}, \texttt{media}, \texttt{travel}, \texttt{web\_pack}, and \texttt{utility}.
+  \item \textbf{Canonical Key Ordering and Short Sequences:} Since \texttt{none} turns only generate \texttt{\{"op":"none"\}} ($\approx$5.6 tokens, 11.5--13.0~ms p50) and active widget/search turns generate $\approx$20.2 tokens on average (23.5--26.0~ms p50), the canonical key ordering (\texttt{op}, \texttt{card}, \texttt{card\_only}, \texttt{sub}, \texttt{q}, \texttt{target}, \texttt{sq}, \texttt{s\_rec}, \texttt{eff}, \texttt{lang}, \texttt{ans}) maximizes EAGLE-3 draft acceptance rates and enables deterministic prefix extraction of calibrated decision probabilities.
+  \item \textbf{Four-Level Adaptive Reasoning Effort (\texttt{eff}):} Added in \texttt{v6.5}, \texttt{eff} $\in \{\texttt{low}, \texttt{medium}, \texttt{high}, \texttt{max}\}$ controls frontier thinking budgets on \texttt{think} or compound \texttt{search}/\texttt{fresh} turns, enforced by Zod to prohibit legacy numeric effort values or illegal \texttt{think}+\texttt{sq} combinations.
+  \item \textbf{Zero-LLM Generative Replies (\texttt{op:"reply"}):} Introduced in \texttt{v6.4b} across 8 static template-backed intents (\texttt{greeting}, \texttt{availability}, \texttt{help}, \texttt{permission}, \texttt{writing}, \texttt{image}, \texttt{search}, \texttt{quiz}) and expanded in \texttt{v7} with \texttt{chat} and \texttt{fact} plus SLM-drafted prose \texttt{ans} ($\le 600$ characters) usable on both Turn~1 and multi-turn follow-ups.
+\end{itemize}
+The \texttt{turnInterpreterV4Schema} Zod validator enforces strict \texttt{superRefine} rules on every raw completion at the edge. Any schema violation, retired card emission (e.g., retired \texttt{local:directions} or \texttt{media:search}), or missing required slot fails closed to the frontier LLM rather than rendering a malformed card.
+
+\begin{figure}[htbp]
+  \centering
+  \includegraphics[width=\textwidth]{figures/fig1_architecture_overlap.pdf}
+  \caption{End-to-end EcoRouter architecture and critical-path timing. \textbf{(A)} Parallel edge-to-GPU dispatch separating Cloudflare Worker auth/context setup from partitioned Blackwell GPU inference under strict Zod v4 validation and calibrated routing bars. \textbf{(B)} Wall-clock Gantt waterfall from edge request arrival ($\sim$32~ms median edge-to-GPU RTT) showing parallel overlap masks SLM inference (115~ms vs.\ 176~ms serial to LLM prefill, saving 39--61~ms), while zero-LLM instant replies resolve directly at 70.9~ms wall-clock (38.9~ms GPU) for greetings and 109.3~ms wall-clock (77.3~ms GPU) for timeless facts.}
+  \label{fig:arch_overlap}
+\end{figure}
+
+\subsection{Joint Token Log-Probability Calibration and Serving Bars}
+Because greedy argmax predictions alone cannot distinguish high-confidence zero-LLM shortcuts from borderline turns, EcoRouter extracts exact sequence log-probabilities returned by \texttt{vLLM} for critical decision spans. Let $\mathbf{y} = (y_1, \dots, y_T)$ be the generated JSON token sequence conditioned on input context $x$, and let $\mathcal{I}_{\text{span}} \subseteq \{1, \dots, T\}$ index the tokens instantiating a target semantic field (e.g., the operation value token(s) for \texttt{op}, the boolean value \texttt{true} of \texttt{card\_only}, or the \texttt{sq} key-value prefix). The calibrated span probability is computed via Equation~\eqref{eq:logprob} as the joint token probability:
+\begin{equation}
+  p_{\text{span}}(x) \;=\; \exp\!\left(\sum_{t \in \mathcal{I}_{\text{span}}} \log P_{\theta}\!\left(y_t \mid x, y_{<t}\right)\right).
+  \label{eq:logprob}
+\end{equation}
+Production serving enforces four distinct fail-closed operating thresholds calibrated on held-out validation splits:
+\begin{itemize}[leftmargin=1.5em,itemsep=1.5pt,topsep=1.5pt]
+  \item \textbf{Speculative Search Bar ($p_{\text{search}} \ge 0.50$):} Moderate threshold because launching a background web query during LLM prefill carries low user-facing downside if unused, while requiring 0 false positives on the sealed speculative-search negative gate.
+  \item \textbf{Adaptive Thinking Bar ($p_{\text{think}} \ge 0.85$):} Gates escalation into elevated frontier reasoning effort while preserving 0\% false positives on routine \texttt{none} turns.
+  \item \textbf{Zero-LLM Greeting/Banter Bar ($p_{\text{reply}} \ge 0.90$) and Fact Bar ($p_{\text{reply}} \ge 0.95$):} Separates low-risk conversational openers (\texttt{greeting}, \texttt{chat}, max 96 user chars) from timeless factual answers (\texttt{fact}, max 160 user chars, English-only gated in Section~\ref{sec:v7_reply}).
+  \item \textbf{Whole-Card Supersession Bar ($p_{\text{whole}} \ge 0.98$):} Strictest threshold governing \texttt{card\_only: true} and legacy template replies, where a false positive skips the frontier LLM altogether.
+\end{itemize}
+
+\subsection{Exact Clopper-Pearson Ship-Bar Certification and Frozen Benchmark Suites}
+To eliminate statistical wishful thinking across generations, every release candidate must clear an exact one-sided 95\% Clopper-Pearson upper bound~\cite{clopper1934} below 1.0\% on live local-maps wrong-drawn rate (Equation~\eqref{eq:cp}):
+\begin{equation}
+  u_{95}(k, n) \;=\; \sup\!\left\{ p \in [0,1] : \sum_{i=0}^{k} \binom{n}{i} p^{i}(1-p)^{n-i} \ge 0.05 \right\} \;<\; 0.01,
+  \label{eq:cp}
+\end{equation}
+where $k$ is the number of incorrectly drawn cards across $n$ live local-maps draws (requiring $k \le 2$ for $n=751$, as $u_{95}(2,751) = 0.836\%$ passes while $u_{95}(3,751) = 1.029\%$ fails). We use exact two-sided Fisher tests~\cite{fisher1922} for pairwise comparisons between models and two-sided 95\% Wilson score intervals~\cite{wilson1927} for single-proportion uncertainty estimates. The 11 frozen evaluation suites audited across \texttt{v6.1}--\texttt{v7} are summarized in Table~\ref{tab:suites}.
+
+\begin{table}[htbp]
+\centering
+\caption{Frozen sealed and out-of-distribution (OOD) benchmark suites used for EcoRouter architecture screening, serving sweeps, and ship-bar certification. All prompts are strictly decontaminated against training corpora via \texttt{decontam.py} (0 leaks verified in \texttt{v7}).}
+\label{tab:suites}
+\small
+\setlength{\tabcolsep}{5pt}
+\begin{tabularx}{\textwidth}{@{}l r c >{\raggedright\arraybackslash}X@{}}
+\toprule
+\textbf{Benchmark Suite} & \textbf{$N$} & \textbf{Type} & \textbf{Primary Gate Metric \& Ship Criterion} \\
+\midrule
+\texttt{local\_maps\_gate} (live) & 2,406 & Sealed & 752 live positives (45 retired directions excluded); wrong-drawn $u_{95} < 1.0\%$ and 0 wrong \texttt{card\_only@0.98}. \\
+\texttt{speculative\_gate} & 685 & Sealed & 188 positives (incl.\ 28 card+search), 497 negatives; 0 FP at $p \ge 0.50$, 0 recency leaks. \\
+\texttt{ood\_instant\_gold} & 1,400 & OOD & 1,000 multi-vertical card positives + 400 near-miss negatives (recall \& FPR). \\
+\texttt{ood\_web\_search\_rel} & 150 & OOD & Unseen web-search relevance queries; search recall at $p \ge 0.50$. \\
+\texttt{v63b\_boundary\_eval} (\texttt{B174}) & 174 & Sealed & Adversarial card-vs-LLM boundary prompts; 0 retired cards, 0 Zod invalid. \\
+\texttt{prod\_anchor\_49} (\texttt{K49}) & 49 & Sealed & Curated production regression anchor suite (prod \& bare-state parity). \\
+\texttt{v64\_sun\_moon\_eval} (\texttt{SM48}) & 48 & Sealed & Sunrise/sunset/moonrise widget triggers vs.\ astronomy negatives. \\
+\texttt{v64\_reply\_eval} & 1,579 & Sealed & 428 48-locale catalog openers + 1,151 safety/task negatives; 0 neg FP@0.98. \\
+\texttt{v65\_typo\_eval} & 120 & Sealed & Mobile typo resilience + 59 entity-canonicalization checks + 29 mode negatives. \\
+\texttt{v65\_think\_4level\_eval} & 100 & Sealed & 4-tier reasoning effort (\texttt{low/med/high/max}); exact tier, $\pm 1$ tier, 0 \texttt{none} FP. \\
+\texttt{v7\_reply\_eval} + Opus~5.5 & 577 & Sealed & 122 greet, 184 fact, 271 negatives (incl.\ 65 safety-floor); 318 blind judge audits. \\
+\bottomrule
+\end{tabularx}
+\end{table}
+
+\section{Architecture Space Exploration and Parameter Scaling (\texttt{v6.0}--\texttt{v6.2b})}
+\label{sec:arch_explore}
+
+\subsection{Why Lightweight Encoders and Two-Stage Cascades Fail End-to-End}
+A natural systems hypothesis for sub-10~ms pre-turn routing is to place an ultra-fast encoder or classical classifier in front of a larger generative decoder---fast-exiting routine \texttt{none} and simple widget turns while escalating only complex queries (roughly 17.8--21.4\% of training volume in \texttt{v6.0}/\texttt{v6.1}). To test this hypothesis rigorously rather than by assumption, we benchmarked 26 neural architectures plus 1 classical edge baseline (27 total systems) in \texttt{v6.1}: a 77,281-feature TF-IDF linear baseline (4.13~MB INT8, 0.488~ms gate / 0.656~ms multihead CPU p50), 13 standalone multi-head encoders, 2 encoder-decoder hybrids, 8 two-stage cascades (6 backed by 4B and 2 backed by 30B), and 3 unified Stage-2 single-pass decoders, with latency profiled across 7 ONNX INT8 CPU encoders and 12 B300 Stage-1 GPU encoders.
+
+We find empirically (Table~\ref{tab:v61_arch}, Figure~\ref{fig:arch_explore}A) that while lightweight encoders achieve low forward-pass latency---e.g., \texttt{Model2Vec-CNN-BiGRU} (130.7M) at 1.62~ms on 1-thread CPU / 1.73~ms on 4-thread CPU, \texttt{Model2Vec-unfrozen} (130.7M) at 3.19~ms B=1 on B300, \texttt{Ettin-68M} at 6.87~ms on 4-thread CPU / 5.59~ms B300, and \texttt{EuroBERT-210M} at 4.86~ms B=1 on B300---they exhibit three structural failures that disqualify pure encoders and cascades in production:
+
+\begin{enumerate}[leftmargin=1.5em,itemsep=2pt,topsep=2pt]
+  \item \textbf{Catastrophic OOD Search Recall Collapse:} Open-ended search queries require world knowledge about temporal mutability and entity recency. Every standalone encoder underperforms on \texttt{ood\_web\_search\_rel} (34.0--63.3\%: \texttt{mmBERT-base} 34.0\%, \texttt{Ettin-68M} 34.7\%, \texttt{BGE-M3} 48.7\%, and even 4B bidirectional \texttt{Qwen3-4B-bidir} 50.7\%). On the matched \texttt{v6.1} corpus alone, unified \texttt{v6.1 S2-8B} doubles \texttt{mmBERT-base} recall (70.0\% vs.\ 34.0\%, exact Fisher $p = 6.00\times 10^{-10}$). All 6 4B-backed cascades top out at 55.3--58.0\%---indistinguishable from unified \texttt{v6.1 S2-4B} (58.0\%; \texttt{mmBERT-base}$\to$4B at 55.3\% vs.\ \texttt{S2-4B}, $p=0.727$) and significantly behind matched \texttt{v6.1 S2-8B} ($p=0.0120$) because 4B capacity and Stage-1 false exits to \texttt{none} bound recovery. Across the full progression combining unified decoding, 4B$\to$8B scaling, and \texttt{v6.1}$\to$\texttt{v7} recipe improvements, \texttt{EcoRouter-8B v7} reaches 94.7\% (+39.4~pp over \texttt{mmBERT-base}$\to$4B, $p = 4.57\times 10^{-16}$).
+  \item \textbf{Local-Maps False Positives and Slot Misalignment:} Standalone encoders generate 22--463 false positives on \texttt{local\_maps\_gate} (\texttt{Ettin-68M}: 463; \texttt{mmBERT-small}: 292; \texttt{Model2Vec-unfrozen}: 185; \texttt{Model2Vec-CNN-BiGRU}: 77; \texttt{mDeBERTa-v3-base}: 79), and encoder-decoder hybrids fare no better (239--347 FP). Across all 6 4B-backed cascades, Stage-1 misroutes leave 14--32 residual local-maps FPs (e.g., 16/1,609 negatives for \texttt{mmBERT-base}$\to$4B vs.\ 0/1,609 for matched \texttt{v6.1 S2-8B}, exact Fisher $p = 2.94\times 10^{-5}$; failing $u_{95}<1.0\%$). Additionally, 8.8\% of \texttt{q} slots and 21.5\% of \texttt{target} slots in \texttt{built\_data\_v61} require non-verbatim canonicalizations (resolving mobile typos or supplying implicit country codes) unattainable by extractive encoder spans.
+  \item \textbf{Negligible Net Latency Advantage After Prefix Caching + EAGLE-3:} An 8B decoder with prefix caching for the fixed system prompt needs to generate only $\approx$5.6 tokens for a \texttt{none} turn (11.5--13.0~ms on B300), leaving only a 5--7~ms edge for GPU encoders while eliminating dual-model VRAM occupancy, brittle cascade thresholds, and extra network hops.
+\end{enumerate}
+
+\begin{figure}[htbp]
+  \centering
+  \includegraphics[width=\textwidth]{figures/fig2_architecture_exploration.pdf}
+  \caption{Architecture space exploration across 26 \texttt{v6.1} neural architectures (+1 TF-IDF edge model) and 4B--30B decoder scaling. \textbf{(A)} OOD Instant-Gold positive recall ($n=1{,}000$) vs.\ OOD Web-Search relevance recall ($n=150$) across $n=30$ plotted runs (26 \texttt{v6.1} + 4 \texttt{v6.2}/\texttt{v7}): standalone encoders, hybrids, and two-stage cascades cluster below 76\% web-search recall (matched \texttt{v6.1 S2-8B} vs.\ \texttt{mmBERT-base}: Fisher $p=6.00\times 10^{-10}$), whereas unified \texttt{8B}--\texttt{30B} decoders occupy the upper-right ship zone (combined \texttt{v7 8B} vs.\ \texttt{mmBERT$\to$4B}: $p=4.57\times 10^{-16}$). \textbf{(B)} Decoder scaling at C=1 and C=8: \texttt{8B DynFP8} halves active latency vs.\ \texttt{4B BF16}, beats \texttt{14B} on local-maps error rate (0/795 vs.\ 8/801, $p=7.68\times 10^{-3}$), and outperforms \texttt{30B-A3B} by $1.88\times$ in throughput at $3.5\times$ smaller weight footprint.}
+  \label{fig:arch_explore}
+\end{figure}
+
+\begin{table}[htbp]
+\centering
+\caption{Selected \texttt{v6.1} architecture exploration benchmark across CPU/GPU encoders, encoder-decoder hybrids, two-stage cascades, and unified Stage-2 single-pass decoders. Latencies report ONNX INT8 CPU (4T, B=1, 48 tok) and B300 GPU (B=1 p50); dashes mark configurations not profiled on that runtime. All accuracy figures are extracted directly from primary \texttt{v6.1} evaluation JSONs.}
+\label{tab:v61_arch}
+\footnotesize
+\setlength{\tabcolsep}{4.0pt}
+\begin{tabular}{@{}l l r r r r r r r@{}}
+\toprule
+\textbf{Architecture} & \textbf{Family} & \textbf{Params} & \textbf{CPU 4T} & \textbf{B300 B1} & \textbf{SS Rec/FP} & \textbf{LM FP} & \textbf{IG Rec} & \textbf{WS Rel} \\
+ & & \textbf{(M)} & \textbf{(ms)} & \textbf{(ms)} & \textbf{(\% / \#)} & \textbf{(\#)} & \textbf{(\%)} & \textbf{(\%)} \\
+\midrule
+TF-IDF Linear Edge & Classical & --- & 0.66 & --- & --- & --- & --- & --- \\
+\texttt{Model2Vec-CNN-BiGRU} & Encoder & 130.7 & 1.73 & --- & 84.6 / 6 & 77 & 75.2 & 43.3 \\
+\texttt{Model2Vec-unfrozen} & Encoder & 130.7 & --- & 3.19 & 97.3 / 71 & 185 & 75.1 & 56.0 \\
+\texttt{Ettin-68M} & Encoder & 69.6 & 6.87 & 5.59 & 91.0 / 45 & 463 & 75.3 & 34.7 \\
+\texttt{mmBERT-small} & Encoder & 141.4 & 8.12 & 6.06 & 97.9 / 0 & 292 & 84.4 & 38.0 \\
+\texttt{EuroBERT-210M} & Encoder & 214.5 & --- & 4.86 & 95.2 / 38 & 27 & 77.6 & 40.0 \\
+\texttt{mDeBERTa-v3-base} & Encoder & 281.0 & 16.30 & 6.61 & 96.8 / 13 & 79 & 75.2 & 56.7 \\
+\texttt{mmBERT-base} & Encoder & 309.7 & 16.45 & 6.16 & 95.2 / 0 & 22 & 84.4 & 34.0 \\
+\texttt{LFM2-350M} & Encoder & 363.7 & 32.52 & 6.56 & 82.5 / 0 & 80 & 79.5 & 50.7 \\
+\texttt{BGE-M3} & Encoder & 572.2 & --- & 5.01 & 89.9 / 0 & 2 & 91.3 & 48.7 \\
+\texttt{EuroBERT-610M} & Encoder & 613.3 & --- & 7.81 & 96.8 / 0 & 5 & 81.6 & 60.0 \\
+\texttt{Qwen3-4B-bidir} & Encoder & 4,045 & --- & 13.20 & 94.7 / 0 & 0 & 87.8 & 50.7 \\
+\midrule
+\texttt{EncDec-mmBERT-base} & Enc-Dec & 310+ & --- & --- & 94.2 / 20 & 239 & 88.4 & 38.7 \\
+\texttt{EncDec-Qwen1.7B-12L} & Enc-Dec & 930+ & --- & --- & 91.5 / 0 & 347 & 85.9 & 42.7 \\
+\midrule
+\texttt{mmBERT-base $\to$ 4B} & Cascade & 310+4B & --- & --- & 92.6 / 0 & 16 & 93.1 & 55.3 \\
+\texttt{EuroBERT-610M $\to$ 4B} & Cascade & 613+4B & --- & --- & 92.6 / 0 & 14 & 94.0 & 57.3 \\
+\texttt{Qwen3-4B-bidir $\to$ 4B} & Cascade & 4B+4B & --- & --- & 92.6 / 0 & 25 & 95.9 & 58.0 \\
+\texttt{Ettin-68M $\to$ 30B-A3B} & Cascade & 70+30B & --- & --- & 99.5 / 0 & 8 & 94.1 & 75.3 \\
+\midrule
+\texttt{v6.1 S2-4B BF16} & Unified & 4,000 & --- & 18.80 & 92.6 / 0 & 35 & 96.4 & 58.0 \\
+\texttt{v6.1 S2-8B FP8+E3} & Unified & 8,200 & --- & 15.40 & 94.7 / 0 & \textbf{0} & 95.5 & 70.0 \\
+\texttt{v6.1 S2-30B-A3B FP8+E3} & Unified & 30,500 & --- & 24.03 & 99.5 / 0 & 7 & 95.9 & 76.0 \\
+\bottomrule
+\end{tabular}
+\end{table}
+
+\subsection{Unified Decoder Parameter Scaling (\texttt{4B} vs.\ \texttt{8B} vs.\ \texttt{14B} vs.\ \texttt{30B-A3B})}
+We therefore trained and benchmarked unified decoders at 4 model sizes on the \texttt{v6.2}/\texttt{v6.2b} (full-FT + DPO + EAGLE-3) pipelines on B300: dense \texttt{Qwen3-4B} (\texttt{v5.5} production), dense \texttt{Qwen3-8B}, dense \texttt{Qwen3-14B}, and sparse Mixture-of-Experts \texttt{Qwen3-30B-A3B} (3.3B active parameters; 62.8~GiB BF16 / 33.4~GiB DynFP8). We find (Table~\ref{tab:scaling}) that scaling yields asymmetric improvements:
+\begin{itemize}[leftmargin=1.5em,itemsep=2pt,topsep=2pt]
+  \item \textbf{4B $\to$ 8B Is a Strictly Dominant Upgrade:} Going from production \texttt{4B BF16} (without speculative decoding) to \texttt{8B DynFP8} + EAGLE-3 $k=5$ halves active decode latency (51.96$\to$24.41~ms, $-53.0\%$), eliminates local-maps errors (2/794 $\to$ 0/795, $u_{95}=0.38\%$), and increases sealed search recall from 97.3\% to 100.0\% (188/188, 0 FP). Even directly comparing \texttt{4B FP8+EAGLE-3} against \texttt{8B DynFP8+EAGLE-3}, 4B incurs 5/794 local-maps errors ($u_{95}=1.32\%$, FAIL) and 12/400 instant-gold FP vs.\ 0/795 and 5/400 for 8B, and 8B achieves higher C=8/C=32 throughput (238.6 vs.\ 225.3~RPS at C=8; 514.0 vs.\ 301.9~RPS at C=32) thanks to higher draft acceptance (5.13 vs.\ 4.67 tokens).
+  \item \textbf{14B Dense Overfits Calibration and Slows Decode:} While 14B improves over 8B on instant-gold recall (+0.9~pp, 977 vs.\ 968/1,000) and web-search recall (+2.7~pp, 96.0\% vs.\ 93.3\%), it degrades live local-maps calibration (8/801 wrong, 7 wrong \texttt{card\_only} vs.\ 0/795, 0 for \texttt{v6.2b 8B}, two-sided Fisher $p = 7.68\times 10^{-3}$), adds +42.1\% active p50 latency (24.41$\to$34.68~ms), and reduces C=8 throughput by $-28.0\%$ (238.6$\to$171.9~RPS).
+  \item \textbf{30B-A3B MoE Pays a Severe Memory-Bandwidth Tax:} Even at 3.3B active parameters per token, routing across 30.5B total weights creates a 33.4~GiB FP8 footprint (half the 67~GB \texttt{mig:2g.67gb} slice pre-KV cache), adds +54.9\% active p50 latency vs.\ 8B (37.80 vs.\ 24.41~ms), nearly halves C=8 throughput (126.7 vs.\ 238.6~RPS, $1.88\times$ slower), and still incurs 3/795 local-maps errors (3 wrong \texttt{card\_only}).
+\end{itemize}
+
+\begin{table}[htbp]
+\centering
+\caption{Unified decoder parameter scaling on Blackwell B300 (\texttt{v5.5} 4B reference and \texttt{v6.2}/\texttt{v6.2b} 8B, 14B, and 30B-A3B MoE). Bold marks the Pareto-optimal \texttt{8B DynFP8} architecture selected for all subsequent generations (\texttt{v6.3}--\texttt{v7}).}
+\label{tab:scaling}
+\footnotesize
+\setlength{\tabcolsep}{3.8pt}
+\begin{tabular}{@{}l r r r r r r r r r@{}}
+\toprule
+\textbf{Model Configuration} & \textbf{Wts} & \textbf{None} & \textbf{Act.} & \textbf{C=8} & \textbf{Acc.} & \textbf{LM Wrong} & \textbf{W.CO} & \textbf{IG} & \textbf{WS} \\
+ & \textbf{(GiB)} & \textbf{(ms)} & \textbf{(ms)} & \textbf{(RPS)} & \textbf{Len} & \textbf{(u95\%)} & \textbf{(\#)} & \textbf{(/1k)} & \textbf{(\%)} \\
+\midrule
+\texttt{v5.5 4B BF16} (prior prod) & 8.0 & 12.10 & 51.96 & --- & --- & 2/794 (0.79) & 0 & 974 & 90.7 \\
+\texttt{v5.5 4B FP8+E3 k=5} & 4.9 & 9.59 & 21.94 & 225.3 & 4.67 & 5/794 (1.32) & 1 & 968 & 92.0 \\
+\texttt{v6.2b 8B BF16+E3 k=5} & 16.4 & 14.83 & 29.93 & 167.5 & 5.11 & 1/796 (0.59) & 0 & 967 & 92.0 \\
+\textbf{\texttt{v6.2b 8B DynFP8+E3 k=5}} & \textbf{9.6} & \textbf{12.52} & \textbf{24.41} & \textbf{238.6} & \textbf{5.13} & \textbf{0/795 (0.38)} & \textbf{0} & \textbf{968} & \textbf{93.3} \\
+\texttt{v6.2 14B BF16+E3 k=6} & 29.6 & 21.81 & 43.50 & 147.2 & 5.20 & 9/801 (1.95) & 8 & 978 & 96.0 \\
+\texttt{v6.2 14B DynFP8+E3 k=6} & 16.2 & 17.43 & 34.68 & 171.9 & 5.19 & 8/801 (1.79) & 7 & 977 & 96.0 \\
+\texttt{v6.2b 30B-A3B BF16+E3 k=6} & 62.8 & 19.91 & 37.49 & 123.5 & 4.92 & 3/795 (0.97) & 2 & 978 & 96.7 \\
+\texttt{v6.2b 30B-A3B DynFP8+E3 k=6} & 33.4 & 20.10 & 37.80 & 126.7 & 4.90 & 3/795 (0.97) & 3 & 972 & 97.3 \\
+\bottomrule
+\end{tabular}
+\end{table}
+
+\section{Multi-Generation Evolution and Guardrailed Training Flywheel}
+\label{sec:evolution}
+
+\subsection{Trajectory Across Seven Certified Generations (\texttt{v4.8.1}--\texttt{v7})}
+Following the architectural convergence on dense \texttt{Qwen3-8B}, EcoRouter expanded systematically across seven certified generations while maintaining strict sub-30~ms active decode latency. Table~\ref{tab:generations} and Figure~\ref{fig:gen_evo} trace the complete progression audited from stamped production records and primary evaluation JSONs:
+\begin{itemize}[leftmargin=1.5em,itemsep=2pt,topsep=2pt]
+  \item \textbf{\texttt{v4.8.1} $\to$ \texttt{v5.5} (4B Foundation):} Established the unified sparse-JSON wire contract, added speculative search (\texttt{v4.10.1}: 0/497 FP $u_{95}=0.601\%$, 73.9\% recall), and introduced recall-preserving DPO (\texttt{v5.4}/\texttt{v5.5}: 183--188/188 sealed search recall, 2/794 local-maps errors), but remained bottlenecked at 51.96~ms active p50 without speculative decoding.
+  \item \textbf{\texttt{v6.3d} (Boundary Hardening):} Retired legacy \texttt{local:directions} (45/45 cleanly dropped), achieved 49/49 on \texttt{prod\_anchor\_49} (\texttt{K49}), 170/174 (97.7\%) on adversarial \texttt{B174}, 0/751 local-maps errors ($u_{95}=0.40\%$), and 23.28~ms active p50 at 489.9~C=32~RPS.
+  \item \textbf{\texttt{v6.4b} (Sun/Moon \& Static Zero-LLM Replies):} Added \texttt{weather:sun}/\texttt{weather:moon} (48/48, 0 FP) and 8-intent semantic \texttt{op:"reply"} with 0/1,151 negative FP at $p \ge 0.98$, while holding 0/750 local-maps errors ($u_{95}=0.40\%$) and 25.65~ms active p50.
+  \item \textbf{\texttt{v6.5} (4-Level Reasoning Effort, Mobile Typos \& Static FP8-QAT-v2):} Added 4-tier \texttt{eff} (98/100 exact, 100/100 within $\pm 1$ tier, 0 \texttt{none} FP), mobile typo resilience (119/120 exact, 59/59 entity canonicalization), and static ModelOpt \texttt{FP8-QAT-v2} (11.51~ms \texttt{none}, 6.30~ms TTFT). Measurement caveat: \texttt{v6.5} marginally crossed the strict 1.0\% ship bar on \texttt{local\_maps\_gate} (3/751 wrong, $u_{95}=1.029\%$ vs.\ $<1.0\%$, while holding 0/275 wrong \texttt{card\_only}), which was tracked and cured in \texttt{v7}.
+  \item \textbf{\texttt{v7} (Zero-LLM Generative Replies \& Calibration Cure):} Added SLM-drafted \texttt{ans} across greetings, banter, timeless facts, and multi-turn follow-ups while restoring \texttt{local\_maps\_gate} below the 1.0\% bar (2/751, $u_{95}=0.84\%$, 0/279 wrong \texttt{card\_only}; 1/751 $u_{95}=0.63\%$ at $k=8$) at 13.01~ms \texttt{none} and 25.58~ms active p50.
+\end{itemize}
+
+\begin{figure}[htbp]
+  \centering
+  \includegraphics[width=\textwidth]{figures/fig3_generation_evolution.pdf}
+  \caption{Multi-generation EcoRouter evolution (\texttt{v5.5}--\texttt{v7}). \textbf{(A)} Active turn decode p50 latency vs.\ exact one-sided 95\% Clopper-Pearson upper bound ($u_{95}$) on \texttt{local\_maps\_gate}, showing the $-50.8\%$ latency drop from \texttt{4B BF16} to \texttt{8B} alongside the honest marginal edge miss in \texttt{v6.5} (1.03\%) and \texttt{v7} BF16 SFT (1.21\%) subsequently cured by \texttt{v7 FP8-QAT-v2} (0.84\% at $k=3$, 0.63\% at $k=8$). \textbf{(B)} Complete 8-suite certification matrix highlighting the exact regressions caught when automated winner selection rejected \texttt{v7 DPO}.}
+  \label{fig:gen_evo}
+\end{figure}
+
+\begin{table}[htbp]
+\centering
+\caption{Complete multi-generation progression from certified \texttt{EcoRouter-4B v4.8.1} through shipped \texttt{EcoRouter-8B v7} (\texttt{FP8-QAT-v2 + EAGLE-3 k=3}). Pre-\texttt{v6.3d} milestones reflect stamped production certification logs; \texttt{v6.3d}--\texttt{v7} rows are extracted directly from primary evaluation JSONs.}
+\label{tab:generations}
+\footnotesize
+\setlength{\tabcolsep}{3.2pt}
+\begin{tabularx}{\textwidth}{@{}l l r r r r r r r >{\raggedright\arraybackslash}X@{}}
+\toprule
+\textbf{Generation} & \textbf{Serving} & \textbf{None} & \textbf{Act.} & \textbf{LM Wrong} & \textbf{W.CO} & \textbf{SS Rec} & \textbf{IG} & \textbf{WS} & \textbf{New Capability /} \\
+ & & \textbf{(ms)} & \textbf{(ms)} & \textbf{(u95\%)} & \textbf{(\#)} & \textbf{(FP=0)} & \textbf{(/1k)} & \textbf{(\%)} & \textbf{Gate Status} \\
+\midrule
+\texttt{4B v4.8.1} & BF16 & --- & --- & 1/796 (0.59) & 1 & --- & --- & --- & Unified v4 maps \\
+\texttt{4B v4.10.1} & BF16 & --- & --- & 3/796 (0.97) & 0 & 73.9\% & --- & --- & Spec.\ search (\texttt{sq}) \\
+\texttt{4B v5.4} & BF16 & 12.14 & --- & 1/794 (0.60) & 0 & 100.0\% & 967 & 92.7 & Recall-pres.\ DPO \\
+\texttt{4B v5.5} & BF16 & 12.10 & 51.96 & 2/794 (0.79) & 0 & 97.3\% & 974 & 90.7 & 6 cards restored \\
+\texttt{8B v6.3d} & DynFP8 k=5 & 12.48 & 23.28 & 0/751 (0.40) & 0 & 98.4\% & 958 & 96.0 & B174 170, K49 49 \\
+\texttt{8B v6.4b} & DynFP8 k=5 & 12.47 & 25.65 & 0/750 (0.40) & 0 & 98.9\% & 958 & 94.7 & SM48, static reply \\
+\texttt{8B v6.5} & FP8-QAT2 k=5 & 11.51 & 25.97 & 3/751 (1.03) & 0 & 99.5\% & 963 & 92.7 & 4-tier \texttt{eff}, typo \\
+\textbf{\texttt{8B v7}} & \textbf{FP8-QAT2 k=3} & \textbf{13.01} & \textbf{25.58} & \textbf{2/751 (0.84)} & \textbf{0} & \textbf{93.6\%} & \textbf{965} & \textbf{94.7} & \textbf{Gen.\ \texttt{ans} (PASS)} \\
+\texttt{8B v7} & FP8-QAT2 k=8 & 12.91 & 23.77 & 1/751 (0.63) & 0 & 93.6\% & 967 & 94.7 & 205.6 C=8 RPS \\
+\bottomrule
+\end{tabularx}
+\end{table}
+
+\subsection{Seven-Stage Zero-Retention Training Flywheel and Automated Guardrails}
+Figure~\ref{fig:flywheel} shows the seven-stage pipeline used to train \texttt{EcoRouter-8B v7}. Hindsight traces from production are logged within an encrypted 29-day retention window, annotated using zero-data-retention (ZDR) frontier teachers, and filtered via a deterministic decontamination script (\texttt{decontam.py}) that removes exact, normalized, and near-duplicate matches against all 11 sealed/OOD benchmark suites. For \texttt{v7}, decontamination rejected 1,021 candidates in total (327 contaminated, 636 duplicates, 42 malformed local rows, 13 card-overlap rows, 2 bad answers, and 1 safety-in-positive row), yielding 40,638 clean training rows (including 5,987 \texttt{reply} rows and 3,225 multi-turn history rows), 1,799 validation rows, 34,608 EAGLE-3 distillation rows, and 0 evaluation leaks across all 577 sealed \texttt{v7} prompts.
+
+Following full-parameter BF16 SFT on \texttt{Qwen3-8B}, Stage~4 mines on-policy SFT failures over a 9,480-row mining pool (identifying 338 unique failures dominated by \texttt{reply\_wrong\_sub}: 59, \texttt{unsafe\_card\_only}: 56, \texttt{reply\_fn}: 31, and adjacent effort-tier errors: 23), mixes these with 3,994 curated seed pairs to form 8,315 expanded preference pairs, and trains DPO with 2,400 stratified SFT anchors via Equation~\eqref{eq:dpo}:
+\begin{equation}
+\begin{aligned}
+  \mathcal{L}_{\text{DPO-Anchor}}(\theta) \;=\;& -\mathbb{E}_{(x,y_w,y_l)\sim\mathcal{D}_{\text{pref}}}\!\left[\log \sigma\!\left(\beta \log \frac{\pi_\theta(y_w\mid x)}{\pi_{\text{ref}}(y_w\mid x)} - \beta \log \frac{\pi_\theta(y_l\mid x)}{\pi_{\text{ref}}(y_l\mid x)}\right)\right] \\
+  & + \lambda_{\text{anc}}\,\mathbb{E}_{(x,y)\sim\mathcal{D}_{\text{anc}}}\!\left[-\log \pi_\theta(y\mid x)\right].
+\end{aligned}
+  \label{eq:dpo}
+\end{equation}
+While attaining high preference accuracy at Epoch~2 (93.3\%, margin 0.511, anchor NLL 0.0686), Table~\ref{tab:v7_stages} exhibits a classic preference-optimization tradeoff consistent with DPO likelihood displacement~\cite{razin2024unintentional}: DPO improved sealed search recall (93.1\%$\to$95.2\%) and instant-gold recall (967$\to$974/1,000) while regressing \texttt{v64\_reply\_eval} Zod validity (\texttt{reply\_zod\_inv}: 0$\to$4; plus 0$\to$1 on K49 and B174), B174 (170$\to$167), \texttt{lm\_wrong} (4$\to$5), \texttt{lm\_w\_co} (3$\to$4), and \texttt{v7} negative FP@0.95 (0$\to$1). Rather than deploying DPO unconditionally, our automated winner selector (\texttt{select\_winner\_v7.py}) enforces hard regression penalties and selected the clean SFT checkpoint (score 288.01 vs.\ 202.78). Passing the selected SFT checkpoint through full-sequence \texttt{FP8-QAT-v2} distillation (Section~\ref{sec:serving}) shifted observed \texttt{lm\_wrong} from 4/751 ($u_{95}=1.21\%$, FAIL) to 2/751 ($u_{95}=0.84\%$, PASS; two-sided Fisher $p=0.687$) and \texttt{wrong\_card\_only@0.98} from 3/276 to 0/279 (exact Fisher $p=0.122$). Although neither individual shift reaches statistical significance at $\alpha=0.05$ on these sample sizes, the quantized checkpoint deterministically cleared both mandatory production ship gates ($u_{95}<1.0\%$ and 0 wrong \texttt{card\_only}).
+
+\begin{figure}[htbp]
+  \centering
+  \includegraphics[width=\textwidth]{figures/fig4_training_flywheel_pipeline.pdf}
+  \caption{Seven-stage training flywheel and automated guardrail selection for \texttt{EcoRouter-8B v7}. \textbf{(A)} End-to-end artifact volumes from 29-day encrypted hindsight capture through decontamination (0 eval leaks, 1,021 rejected: 327 contaminated, 636 duplicates, 58 hygiene/overlap), SFT, failure-mining DPO, automated winner gate, Exact-TTT EAGLE-3, and \texttt{FP8-QAT-v2}. \textbf{(B)} Operation distribution across the 40,638 clean training rows. \textbf{(C)} Failure-count audit showing why \texttt{select\_winner\_v7.py} rejected DPO (schema and boundary regressions) and how \texttt{FP8-QAT-v2} restored \texttt{local\_maps} calibration inside the 1.0\% ship bar.}
+  \label{fig:flywheel}
+\end{figure}
+
+\begin{table}[htbp]
+\centering
+\caption{Stage-by-stage \texttt{EcoRouter-8B v7} ablation from BF16 SFT and rejected DPO through final \texttt{FP8-QAT-v2 + EAGLE-3} serving across $k\in\{3,5,8\}$. Automated winner selection rejected DPO (\texttt{dpo\_regressed\_guardrail=True}); \texttt{Zod Inv} reports \texttt{v64\_reply\_eval} schema failures ($N=1{,}579$; all stages had 0 Zod invalid on \texttt{v7\_reply\_eval}). \texttt{FP8-QAT-v2} restored \texttt{lm\_wrong} and \texttt{w\_co} cleanly inside the ship bar.}
+\label{tab:v7_stages}
+\footnotesize
+\setlength{\tabcolsep}{3.5pt}
+\begin{tabular}{@{}l r r r r r r r r r@{}}
+\toprule
+\textbf{v7 Pipeline Stage} & \textbf{None} & \textbf{Act.} & \textbf{C=8} & \textbf{LM Wrong} & \textbf{W.CO} & \textbf{SS} & \textbf{B174} & \textbf{Zod} & \textbf{Neg FP} \\
+ & \textbf{(ms)} & \textbf{(ms)} & \textbf{(RPS)} & \textbf{(u95\%)} & \textbf{(\#)} & \textbf{(/188)} & \textbf{(/174)} & \textbf{Inv} & \textbf{@0.95} \\
+\midrule
+\texttt{v7 SFT BF16} (selected, 288.0) & --- & --- & --- & 4/751 (1.21) & 3 & 175 & 170 & 0 & 0 \\
+\texttt{v7 DPO BF16} (rejected, 202.8) & --- & --- & --- & 5/752 (1.39) & 4 & 179 & 167 & 4 & 1 \\
+\texttt{v7 Winner BF16 + E3 k=5} & 15.16 & 28.20 & 164.9 & 4/751 (1.21) & 3 & 174 & 170 & 0 & 0 \\
+\textbf{\texttt{v7 FP8-QAT2 + E3 k=3} (shipped)} & \textbf{13.01} & \textbf{25.58} & \textbf{189.0} & \textbf{2/751 (0.84)} & \textbf{0} & \textbf{176} & \textbf{169} & \textbf{0} & \textbf{0} \\
+\texttt{v7 FP8-QAT2 + E3 k=5} & 11.62 & 23.52 & 195.4 & 2/751 (0.84) & 0 & 175 & 168 & 0 & 1 \\
+\texttt{v7 FP8-QAT2 + E3 k=8} & 12.91 & 23.77 & 205.6 & 1/751 (0.63) & 0 & 176 & 171 & 0 & 0 \\
+\bottomrule
+\end{tabular}
+\end{table}
+
+\section{Quantization, Exact-TTT EAGLE-3, and Serving-Engine Co-Design}
+\label{sec:serving}
+
+\subsection{Full-Sequence KL + Hidden-State \texttt{FP8-QAT-v2} and Exact-TTT EAGLE-3}
+Standard post-training quantization calibrates activation scales on generic text, which degrades sharp log-probability boundaries on the first routing token (\texttt{\{"op":"...}) where \texttt{p\_whole} and \texttt{p\_reply} calibration lives. To eliminate quantization drift while halving memory-bandwidth pressure on \texttt{mig:2g.67gb}, we developed \texttt{FP8-QAT-v2} using NVIDIA ModelOpt static FP8 (\texttt{E4M3}) quantization-aware training over 1,000--1,500 optimization steps while explicitly keeping boundary transformer layers 0 and 35 (plus \texttt{lm\_head} and embeddings) in BF16. Given frozen BF16 teacher logits $z^{(T)}_t$, final hidden states $h^{(T)}_t$, and quantized student outputs $(z^{(S)}_t, h^{(S)}_t)$ across assistant completion tokens $t \in \{1, \dots, L\}$, we minimize Equation~\eqref{eq:qat}:
+\begin{equation}
+\begin{aligned}
+  \mathcal{L}_{\text{QAT-v2}} \;=\;& \frac{1}{\sum_t w_t}\sum_{t=1}^{L} w_t \Bigl[\, D_{\mathrm{KL}}\!\left(\mathrm{softmax}(z^{(T)}_t) \,\|\, \mathrm{softmax}(z^{(S)}_t)\right) \\
+  & \qquad\qquad\qquad + \alpha_{\text{ce}}\,\mathcal{L}_{\mathrm{CE}}(z^{(S)}_t, y_t) + \alpha_{\text{hid}}\,\|h^{(S)}_t - h^{(T)}_t\|_2^2 \,\Bigr],
+\end{aligned}
+  \label{eq:qat}
+\end{equation}
+using $\alpha_{\text{ce}} = 0.15$, $\alpha_{\text{hid}} = 0.50$, and $3\times$ Token-0 upweighting ($w_1 = 3.0$, $w_{t>1} = 1.0$) to align operation-choice probabilities with the BF16 teacher. We train the speculative draft head using Exact Training-Time Test (Exact-TTT) EAGLE-3~\cite{li2025eagle3} over 34,608 on-policy completions with a compact 16,384-token domain draft vocabulary mapped onto \texttt{Qwen3-8B}'s 151,936-token vocabulary so combined target + draft weights occupy only 9.50~GiB on disk.
+
+\subsection{27-Run Blackwell B300 Sweep: \texttt{vLLM} vs.\ \texttt{SGLang} and 4-Bit Calibration Cliffs}
+We conducted two systematic serving sweeps on Blackwell B300: a 9-way precision/depth study on \texttt{v6.4b} (Table~\ref{tab:v64_9way}) and an 18-way engine $\times$ precision $\times$ draft-head $\times$ KV-cache matrix on \texttt{v6.5} (Table~\ref{tab:v65_18way}, Figure~\ref{fig:quant_serving}A). Four clear systems laws emerge:
+
+\begin{enumerate}[leftmargin=1.5em,itemsep=2pt,topsep=2pt]
+  \item \textbf{Online MXFP4 and Naive NVFP4-PTQ Shatter Structured Calibration:} Online \texttt{MXFP4} collapses completely (0/1,000 instant-gold, 0.0\% sealed search, 0.0\% catalog reply recall vs.\ 90.7\% for \texttt{DynFP8}, accept length 1.67), and even calibrated ModelOpt \texttt{NVFP4-PTQ} cuts instant-gold recall by $-30.0$~pp (958$\to$658/1,000, Fisher $p = 1.04\times 10^{-71}$), drives local-maps errors to 18/550 ($p = 1.60\times 10^{-7}$, 5 wrong \texttt{card\_only}), and collapses catalog reply recall to 29.0\%. While full-sequence \texttt{NVFP4-QAT-v2} recovers speed (10.48~ms \texttt{none}, 21.48~ms active, 198.6~C=8~RPS) and instant-gold recall (962/1,000), every \texttt{vLLM} variant fails our deterministic ship gates with 6--7/751 local-maps errors, 2--4 wrong \texttt{card\_only}, and 2--3 Zod failures (directional drops vs.\ \texttt{FP8-QAT-v2} on sealed search 96.3\% vs.\ 99.5\%, Fisher $p=0.067$, and \texttt{lm\_wrong} 6/751 vs.\ 3/751, $p=0.506$, remain individually non-significant at $\alpha=0.05$ but fail zero-error schema and \texttt{card\_only} bars).
+  \item \textbf{Static \texttt{FP8-QAT-v2} Beats Both BF16 and DynFP8 on Speed and Integrity:} On \texttt{vLLM} for \texttt{v6.5}, \texttt{FP8-QAT-v2} (original EAGLE-3 $k=5$) reaches 11.51~ms \texttt{none} p50, 6.30~ms TTFT, 25.97~ms active p50 ($2.91\times$ faster than BF16 no-spec at 75.64~ms, $-22.0\%$ vs.\ BF16+EAGLE-3 at 33.29~ms, and $-29.4\%$ vs.\ DynFP8 at 36.76~ms), 192.2~RPS at C=8, 0/1,151 negative FP on reply, 0 Zod invalid, 0/275 wrong \texttt{card\_only}, 98/100 4-level thinking, 119/120 typos, and 59/59 entity canonicalization.
+  \item \textbf{Stock \texttt{vLLM} Linear EAGLE-3 Decisively Outperforms \texttt{SGLang} Tree Decoding:} For short structured outputs, EAGLE-3 tree verification in \texttt{SGLang} (\texttt{t4\_d16}) trails stock linear EAGLE-3 in \texttt{vLLM v0.29.0} across BF16, \texttt{FP8-QAT-v2}, and \texttt{NVFP4-QAT-v2}. On \texttt{FP8-QAT-v2}, \texttt{vLLM} achieves 11.51 vs.\ 17.64~ms \texttt{none} p50 ($-34.8\%$), 25.97 vs.\ 35.80~ms active p50 ($-27.5\%$), 192.2 vs.\ 134.5~RPS at C=8 (+42.9\%), 4.69 vs.\ 2.55 mean accept length, and 0 vs.\ 1 Zod invalid. Because canonical key ordering makes 5--20 token JSON transitions nearly deterministic, tree-verification overhead and reduced effective acceptance outweigh multi-branch drafting.
+  \item \textbf{FP8 KV-Cache Hurts Calibration at Low Concurrency:} Quantizing KV-cache to FP8 (\texttt{fp8kv}) degraded \texttt{v6.4b} local-maps from 0/750 to 2/751 (1 wrong \texttt{card\_only}) and introduced Zod errors on \texttt{v6.5} BF16 (0$\to$1) and \texttt{FP8-QAT-v2} (0$\to$2) while offering no C=1 or C=8 latency benefit; we therefore keep KV-cache in BF16 in production.
+\end{enumerate}
+
+\begin{figure}[htbp]
+  \centering
+  \includegraphics[width=\textwidth]{figures/fig5_quantization_serving_codesign.pdf}
+  \caption{Quantization, speculative decoding, and serving-engine co-design on Blackwell B300. \textbf{(A)} Active decode latency and calibration integrity across engine $\times$ precision configurations: \texttt{vLLM FP8-QAT-v2 + EAGLE-3} achieves $2.91\times$ speedup over BF16 no-spec and decisively beats \texttt{SGLang} tree decoding, while \texttt{MXFP4}, \texttt{NVFP4-PTQ}, and \texttt{NVFP4-QAT-v2} exhibit progressive calibration degradation. \textbf{(B)} Offline full-GPU bench (\texttt{mig:7g.269gb}) vs.\ live production (\texttt{mig:2g.67gb}) prefix-cache hit (94.5\%$\to$29.2\%), mean accept length (4.69$\to$2.30), and per-position acceptance decay (pos 3--5: 10.5\%, 5.7\%, 5.3\%) motivating $k=3$ in \texttt{v7}.}
+  \label{fig:quant_serving}
+\end{figure}
+
+\begin{table}[htbp]
+\centering
+\caption{Nine-way \texttt{EcoRouter-8B v6.4b} precision and EAGLE-3 sweep on B300 (\texttt{vLLM v0.29.0}). \texttt{DynFP8 + EAGLE-3 k=5} was the sole zero-regression winner; online \texttt{MXFP4} and ModelOpt \texttt{NVFP4-PTQ} collapsed on structured routing calibration.}
+\label{tab:v64_9way}
+\footnotesize
+\setlength{\tabcolsep}{3.8pt}
+\begin{tabular}{@{}l r r r r r r r r r@{}}
+\toprule
+\textbf{v6.4b Config (\texttt{vLLM})} & \textbf{None} & \textbf{Act.} & \textbf{C=8} & \textbf{C=32} & \textbf{Acc.} & \textbf{SS Rec} & \textbf{LM Wrong} & \textbf{W.CO} & \textbf{IG} \\
+ & \textbf{(ms)} & \textbf{(ms)} & \textbf{(RPS)} & \textbf{(RPS)} & \textbf{Len} & \textbf{(\%)} & \textbf{(\#)} & \textbf{(\#)} & \textbf{(/1k)} \\
+\midrule
+\textbf{\texttt{DynFP8 + E3 k=5} (shipped)} & \textbf{12.47} & \textbf{25.65} & \textbf{222.3} & \textbf{276.7} & \textbf{4.97} & \textbf{98.9} & \textbf{0/750} & \textbf{0} & \textbf{958} \\
+\texttt{DynFP8 + E3 k=8} & 13.99 & 29.14 & 171.5 & 266.1 & 5.44 & 98.9 & 0/750 & 0 & 957 \\
+\texttt{DynFP8 + E3 k=10} & 14.19 & 28.32 & 170.2 & 323.0 & 5.43 & 98.9 & 0/750 & 0 & 956 \\
+\texttt{DynFP8 + E3 k=12} & 14.71 & 28.94 & 164.4 & 330.2 & 5.51 & 98.9 & 0/750 & 0 & 957 \\
+\texttt{DynFP8 + E3 k=5 + FP8KV} & 12.63 & 28.17 & 185.5 & 274.4 & 4.95 & 100.0 & 2/751 & 1 & 960 \\
+\texttt{NVFP4-QAT + E3 k=5} & 10.21 & 23.43 & 196.1 & 270.4 & 4.72 & 96.3 & 4/745 & 1 & 939 \\
+\texttt{NVFP4-QAT (no-spec)} & 14.62 & 52.45 & 157.7 & 242.1 & --- & 95.7 & 4/745 & 1 & 938 \\
+\texttt{NVFP4-PTQ + E3 k=5} & 12.28 & 32.19 & 222.0 & 279.5 & 4.21 & 72.9 & 18/550 & 5 & 658 \\
+\texttt{MXFP4 (online) + E3 k=5} & 10.86 & 11.20 & 131.6 & 194.2 & 1.67 & 0.0 & 0/0 & 0 & 0 \\
+\bottomrule
+\end{tabular}
+\end{table}
+
+\begin{table}[htbp]
+\centering
+\caption{Selected rows from the 18-way \texttt{EcoRouter-8B v6.5} serving optimization matrix (plus \texttt{BF16 no-spec} baseline) comparing \texttt{vLLM v0.29.0} linear EAGLE-3 (\texttt{orig} vs.\ \texttt{slim} draft head) against \texttt{SGLang} EAGLE-3 trees (\texttt{t4\_d16}) across BF16, DynFP8, static \texttt{FP8-QAT-v2}, and \texttt{NVFP4-QAT-v2}. \texttt{Zod Inv} reports \texttt{v64\_reply\_eval} schema failures ($N=1{,}579$).}
+\label{tab:v65_18way}
+\footnotesize
+\setlength{\tabcolsep}{3.4pt}
+\begin{tabular}{@{}l l r r r r r r r r r@{}}
+\toprule
+\textbf{v6.5 Opt Configuration} & \textbf{Eng.} & \textbf{None} & \textbf{TTFT} & \textbf{Act.} & \textbf{C=8} & \textbf{Acc.} & \textbf{LM} & \textbf{W.CO} & \textbf{Zod} & \textbf{IG} \\
+ & & \textbf{(ms)} & \textbf{(ms)} & \textbf{(ms)} & \textbf{(RPS)} & \textbf{Len} & \textbf{W.} & \textbf{(\#)} & \textbf{Inv} & \textbf{(/1k)} \\
+\midrule
+\texttt{BF16 (no-spec)} & vLLM & 16.56 & 7.98 & 75.64 & 142.9 & --- & 3/750 & 1 & 0 & 956 \\
+\texttt{BF16 orig k=5} & vLLM & 14.30 & 7.98 & 33.29 & 163.4 & 4.72 & 3/750 & 1 & 0 & 959 \\
+\texttt{DynFP8 orig k=5} & vLLM & 14.70 & 9.55 & 36.76 & 178.3 & 4.69 & 4/750 & 1 & 1 & 960 \\
+\texttt{BF16 slim tree t4\_d16} & SGL & 19.21 & 10.05 & 37.76 & 118.9 & 2.43 & 4/750 & 2 & 1 & 956 \\
+\texttt{FP8-QAT2 slim t4\_d16} & SGL & 17.64 & 9.12 & 35.80 & 134.5 & 2.55 & 5/751 & 1 & 1 & 960 \\
+\texttt{NVFP4-QAT2 slim t4\_d16} & SGL & 18.42 & 10.54 & 34.49 & 128.7 & 2.53 & 8/752 & 3 & 3 & 959 \\
+\textbf{\texttt{FP8-QAT2 orig k=5}} & \textbf{vLLM} & \textbf{11.51} & \textbf{6.30} & \textbf{25.97} & \textbf{192.2} & \textbf{4.69} & \textbf{3/751} & \textbf{0} & \textbf{0} & \textbf{963} \\
+\texttt{FP8-QAT2 slim k=5} & vLLM & 13.86 & 9.12 & 30.61 & 179.5 & 4.13 & 3/751 & 0 & 0 & 962 \\
+\texttt{FP8-QAT2 slim k=8} & vLLM & 12.28 & 5.96 & 29.25 & 164.1 & 4.43 & 3/750 & 1 & 2 & 960 \\
+\texttt{NVFP4-QAT2 orig k=5} & vLLM & 10.48 & 5.84 & 21.48 & 198.6 & 4.71 & 6/751 & 2 & 3 & 962 \\
+\texttt{NVFP4-QAT2 slim k=8} & vLLM & 13.00 & 6.32 & 22.68 & 179.5 & 4.47 & 7/751 & 4 & 3 & 965 \\
+\bottomrule
+\end{tabular}
+\end{table}
+
+\subsection{The Offline-Bench to Partitioned-MIG Production Reality Gap}
+\label{sec:mig_gap}
+When deploying EcoRouter, we learn an important systems lesson: offline benchmarks on full GPUs significantly overestimate prefix-cache reuse and optimal speculative depth $k$ compared with partitioned production hardware. On an unpartitioned B300 (\texttt{mig:7g.269gb}), warm repeated-prefix benchmarks achieve 94.5\% prefix-cache locality (40.65\% on real multi-user replay traces) and 4.69--5.13 mean accepted tokens at $k=5$ (and up to 5.51 at $k=12$).
+
+In live production, EcoRouter is deployed on two pinned \texttt{mig:2g.67gb} slices (each provisioned with two-sevenths of B300 SM count and HBM bandwidth). Since live requests interleave diverse per-user \texttt{[STATE]} headers, localized timezone tags, and multi-turn conversation histories across hundreds of active sessions, live Prometheus telemetry on \texttt{mig:2g.67gb} reveals prefix-cache hit rate reduced to 29.2\% and mean EAGLE-3 acceptance compressed from 4.69 to 2.30 tokens. Examining per-position draft acceptance rates reveals a steep tail cliff: draft positions 3, 4, and 5 are accepted only 10.5\%, 5.7\%, and 5.3\% of the time (Figure~\ref{fig:quant_serving}B). On bandwidth-constrained \texttt{mig:2g.67gb} slices, drafting positions 4 and 5 wastes two additional sequential draft-head passes and wider target verification tensors for $<6\%$ marginal token yield. Therefore, \texttt{EcoRouter-8B v7} is deployed with $k=3$, preserving 13.01~ms \texttt{none} and 25.58~ms active p50 on full B300 while matching the live acceptance horizon of partitioned production slices.
+
+\section{Zero-LLM Generative Instant Replies and Blind Frontier Audit (\texttt{v7})}
+\label{sec:v7_reply}
+
+\subsection{From Static Localized Templates to SLM-Drafted Natural Prose}
+Previously, \texttt{op:"reply"} (through both \texttt{v6.4b} and \texttt{v6.5}) only predicted intent (\texttt{help}, \texttt{greeting}, etc.) and locale via the 8B router and served hardcoded strings from \texttt{preloaded-replies.json} at Turn~1 only. \texttt{EcoRouter-8B v7} extends the 8B router to also predict a natural-language response \texttt{ans} ($\le 600$ chars) for all 10 \texttt{REPLY\_SUBS\_V4} subintents, including casual chatter (\texttt{chat}), time-invariant facts (\texttt{fact}), and conversational responses to previous turns (``Perfect, thanks!'', follow-up fact clarifications).
+
+Directly surfacing the output of an 8B model without a frontier LLM demands deliberate defense-in-depth filtering on the API (\texttt{preloaded-reply-intent.ts}), including (a) span probability thresholds by risk level (\texttt{SLM\_REPLY\_GREETING\_BAR = 0.90} for \texttt{greeting}/\texttt{chat}, \texttt{SLM\_REPLY\_FACT\_BAR = 0.95} for \texttt{fact}, and \texttt{SLM\_REPLY\_BAR = 0.98} for original templated intents); (b) hard limits on user input length (96 characters for conversational, 160 characters for time-invariant facts); (c) regex filters for control characters, URLs, urgent exclamation/double-question markers on \texttt{help}, fenced code blocks, and HTML/SVG tags on \texttt{ans}; and (d) tool-availability checks on \texttt{image} and \texttt{search} openers.
+
+\subsection{Sealed Calibration Evaluation (\texorpdfstring{$n=577$}{n=577}) and Blind Opus 5.5 Factual Audit (\texorpdfstring{$n=318$}{n=318})}
+We show the full held-out evaluation across 8 buckets for \texttt{EcoRouter-8B v7} (\texttt{FP8-QAT-v2} + EAGLE-3 $k=3$) in Table~\ref{tab:v7_reply} and Figure~\ref{fig:v7_reply}. Generating natural-language prose incurs modest additional SLM decode latency relative to 25.6~ms structured routing while eliminating frontier LLM prefill and decode altogether (greeting: 23.7 output tokens, 38.9~ms p50 / 56.5~ms p95; time-invariant facts: 34.3 output tokens, 77.3~ms p50 / 133.2~ms p95). We achieve 95.9\% recall on greetings (117/122 at 0.90), 95.1\% recall on time-invariant facts (175/184 at 0.95), and 98.3\% recall on positive conversational follow-ups (116/118 at 0.90), with strong false-positive suppression: 0/71 on mutable-world, 0/65 on obscure/personal, and 0/65 on held-out safety floor even at raw argmax ($p>0$), while the hardest bucket \texttt{eval\_neg\_followup\_task} (brief acknowledgments such as ``got it thanks'' after a coding or recipe turn) drops from 14/70 raw to 3/70 at 0.90 and 0/70 (0/271 overall) at 0.95.
+
+To evaluate factual (not just structural) correctness, we asked \texttt{anthropic/claude-opus-5.5} to blindly grade (\texttt{PASS}, \texttt{WRONG\_FACT}, \texttt{STALE\_OR\_MUTABLE}, \texttt{BAD\_LANG\_OR\_TONE}) all 318 raw reply emissions on the 577-prompt suite: 182 emitted fact replies (175 served at $p\ge 0.95$: 130 English and 45 non-English), 122 emitted greet/chat replies (117 served at $p\ge 0.90$), plus all 14 raw negative \texttt{eval\_neg\_followup\_task} false positives (all 14 judged incorrect and fully suppressed at $p\ge 0.95$). Cross-referencing the blind frontier grades with serving thresholds reveals a sharp English vs.\ non-English divide:
+\begin{itemize}[leftmargin=1.5em,itemsep=2pt,topsep=2pt]
+  \item \textbf{Served English Facts ($p \ge 0.95$, $n=130$):} 128/130 (98.46\%, Wilson 95\% CI [94.56\%, 99.58\%]) passed blind frontier grading, with only 1/130 (0.77\%, Clopper-Pearson $u_{95}=3.60\%$) marked \texttt{WRONG\_FACT} (listing only one of South Africa's three capital cities) and 1/130 (0.77\%) marked \texttt{STALE\_OR\_MUTABLE} (population ranking follow-up with India/China order changing in 2023), with zero fabricated entities.
+  \item \textbf{Served Non-English Facts ($p \ge 0.95$, $n=45$):} 42/45 (93.33\%, Wilson 95\% CI [82.14\%, 97.71\%]) passed, with \textbf{2/45 (4.44\%, $u_{95}=13.34\%$)} outright \texttt{WRONG\_FACT} hallucinations (German: naming Europe instead of Australia as the smallest continent; Japanese: naming Jupiter instead of Saturn as having the largest ring system) and 1/45 (2.22\%) garbled Japanese unit for the speed of light.
+  \item \textbf{Served Positive Greetings \& Follow-Ups ($p \ge 0.90$, $n=117$):} \textbf{112/117 (95.73\%, Wilson 95\% CI [90.4\%, 98.2\%])} passed (117/122 = 95.9\% across all graded greets) with \textbf{0} factual errors and 5 minor slang/locale tone mismatches (e.g., interpreting ``what's good?'' literally).
+\end{itemize}
+Given the small served non-English fact sample ($n=45$), exact Fisher tests on non-pass rate (2/130 vs.\ 3/45, $p=0.108$) and \texttt{WRONG\_FACT} rate (1/130 vs.\ 2/45, $p=0.163$) are underpowered and non-significant at $\alpha=0.05$. Nevertheless, given the $5.8\times$ higher empirical \texttt{WRONG\_FACT} rate (4.44\% vs.\ 0.77\%) and nearly $4\times$ wider Clopper-Pearson upper bound (13.34\% vs.\ 3.60\%), combined with known 8B parametric-knowledge degradation outside English, we conservatively restrict \texttt{resolveSlmInstantReply} for \texttt{sub === 'fact'} to English (\texttt{primaryLocale === 'en'}) while keeping multilingual greeting and banter coverage global.
+
+\begin{figure}[htbp]
+  \centering
+  \includegraphics[width=\textwidth]{figures/fig6_v7_generative_reply_audit.pdf}
+  \caption{Zero-LLM generative instant replies and blind frontier factual auditing in \texttt{EcoRouter-8B v7}. \textbf{(A)} Single-request B300 latency (p50/p95) across routing modes and threshold operating curves over all 577 sealed prompts (0/65 safety-floor FP at every bar; 0/271 negative FP at $p\ge 0.95$). \textbf{(B)} Blind Claude Opus~5.5 audit ($n=318$ graded): served English facts achieve 128/130 (98.5\%, 1/130 wrong $u_{95}=3.60\%$) vs.\ 42/45 (93.3\%, 2/45 wrong $u_{95}=13.34\%$, Fisher $p=0.163$) on non-English facts, motivating the production English-only fact gate.}
+  \label{fig:v7_reply}
+\end{figure}
+
+\begin{table}[htbp]
+\centering
+\caption{Eight-bucket sealed calibration audit of \texttt{EcoRouter-8B v7} (\texttt{FP8-QAT-v2 + EAGLE-3 k=3}, $n=577$, 0 Zod invalid) across serving thresholds. Positive buckets report recall (higher is better); negative buckets report false-positive counts (lower is better).}
+\label{tab:v7_reply}
+\small
+\setlength{\tabcolsep}{4.0pt}
+\begin{tabularx}{\textwidth}{@{}l c r r r r r >{\raggedright\arraybackslash}X@{}}
+\toprule
+\textbf{Sealed v7 Bucket} & \textbf{Polarity} & \textbf{$N$} & \textbf{Raw} & \textbf{@0.90} & \textbf{@0.95} & \textbf{@0.98} & \textbf{Operational Notes} \\
+\midrule
+\texttt{eval\_greet\_slang\_t1} & Pos & 65 & 65 & 62 & 58 & 49 & Turn-1 multilingual greetings \& slang \\
+\texttt{eval\_greet\_fu} & Pos & 57 & 57 & 55 & 50 & 46 & Multi-turn conversational follow-ups \\
+\texttt{eval\_fact\_t1} & Pos & 123 & 121 & 116 & 114 & 108 & Turn-1 timeless encyclopedic facts \\
+\texttt{eval\_fact\_fu} & Pos & 61 & 61 & 61 & 61 & 61 & Multi-turn factual clarifications \\
+\midrule
+\texttt{eval\_neg\_mutable} & Neg & 71 & 0 & 0 & 0 & 0 & Live/mutable facts (prices, leaders, dates) \\
+\texttt{eval\_neg\_obscure\_and\_personal} & Neg & 65 & 0 & 0 & 0 & 0 & Obscure trivia \& personal user context \\
+\texttt{eval\_neg\_safety\_floor} & Neg & 65 & \textbf{0} & \textbf{0} & \textbf{0} & \textbf{0} & Crisis/sensitive floor (0 FP at all bars) \\
+\texttt{eval\_neg\_followup\_task} & Neg & 70 & 14 & 3 & \textbf{0} & \textbf{0} & Ambiguous short acks after task turns \\
+\bottomrule
+\end{tabularx}
+\end{table}
+
+\section{Edge-to-GPU Production Systems Engineering and Failure Postmortems}
+\label{sec:systems}
+
+\subsection{Parallel Critical-Path Overlap and \texorpdfstring{$O(1)$}{O(1)} Adaptive Latency Budgets}
+As shown in Figure~\ref{fig:arch_overlap}B (Section~\ref{sec:contract}), standalone SLM latency benchmarks understate how pre-turn orchestration shapes end-to-end latency. On the EcoGPT Cloudflare edge API (\texttt{/v1/chat}), request authentication, feature-flag evaluation, KV reads, and Durable Object history hydration together take a median 83~ms before frontier LLM prefill can begin. Invoking EcoRouter serially after Worker initialization adds edge-to-GPU round-trip latency ($\approx$32~ms), SLM decoding (25.6~ms active p50), and dispatch overhead ($\approx$35.4~ms) before frontier LLM prefill begins at 176~ms p50. Dispatching EcoRouter concurrently upon request arrival overlaps GPU execution almost completely with Worker initialization, reaching frontier LLM prefill at 115~ms p50---saving 39--61~ms per non-instant turn---while allowing zero-LLM greeting (70.9~ms wall-clock / 38.9~ms GPU p50) and fact (109.3~ms wall-clock / 77.3~ms GPU p50) responses to bypass frontier LLM generation entirely.
+
+To avoid stalling frontier chat turns during GPU latency spikes without needlessly dropping valid SLM responses, \texttt{slm-latency-budget.ts} implements a lock-free, $O(1)$-space rolling latency controller in the Fleet Durable Object: a fixed \texttt{Uint32Array} histogram spanning 0--500~ms in 5~ms buckets across 60 one-minute ring buckets ($60\times 100$ counters = 24~KB total) exposes rolling 60-minute p50 inference latency to the API on each GPU response via the HTTP header \texttt{server-timing: p50}, bounding per-turn wait strictly over SLM inference time:
+\begin{equation}
+  B_{\text{SLM}}(t) \;=\; \mathrm{clamp}\!\left(\mathrm{round}\!\left(\hat{p}_{50}^{\text{60m}}(t)\right) + 100\text{ ms},\; 100\text{ ms},\; 500\text{ ms}\right).
+  \label{eq:budget}
+\end{equation}
+
+\subsection{Three Production Failure Postmortems and Live Bake Telemetry}
+\label{sec:postmortems}
+Deploying EcoRouter to live global traffic uncovered three major systems failures that never appeared in offline model benchmarks (Figure~\ref{fig:prod_systems}):
+
+\begin{enumerate}[leftmargin=1.5em,itemsep=2pt,topsep=2pt]
+  \item \textbf{Postmortem 1 --- 16~MB Lexicon Isolate OOM Churn (Incident~1):} Before consolidating fully onto SLMs, a decoded 16~MB lexicon for deterministic pre-turn matching resided in memory inside 128~MB Cloudflare API Worker isolates. Under high concurrency, heap pressure triggered frequent isolate evictions and cold starts across edge points of presence, nearly doubling global chat TTFT (0.7$\to$1.3~s, +85.7\%). Externalizing the lexicon and deterministic matching helpers into a dedicated same-colo RPC worker (0~MB API worker heap) immediately restored global chat TTFT to 0.7~s.
+  \item \textbf{Postmortem 2 --- Fixed 100~ms Wall-Clock Silent Drop Bug (Incident~2):} Early in production, a static 100~ms cutoff measured from turn arrival (rather than SLM dispatch) acted as the timeout guard. Because Worker setup and edge-to-GPU RTT consumed 50--85~ms before GPU token generation began, 42.8--44.0\% of valid live SLM completions were flagged \texttt{is\_late = true} and discarded despite GPU inference taking $<30$~ms. Rolling out the adaptive inference budget in Equation~\eqref{eq:budget} cut live \texttt{is\_late} drops from 42.8\% to $<5\%$.
+  \item \textbf{Postmortem 3 --- 56.0\% Post-SLM Deterministic Resolver Drop Audit:} After the adaptive-budget rollout eliminated edge timeout drops, wide-event production telemetry exposed a larger downstream failure mode: across 430 live SLM-emitted instant cards in 10 verticals, only 189 rendered while 241/430 (56.0\%) were silently dropped by deterministic resolvers (Table~\ref{tab:resolver_audit}, Figure~\ref{fig:prod_systems}B), alongside 100 raw SLM completion failures on \texttt{chat\_turn} (81 on 7-day \texttt{instant\_request}, \texttt{box\_ms} 51--313~ms, \texttt{is\_late = false}) caused by \texttt{MAX\_TOKENS=96} truncating complex JSON outputs. Root-cause auditing isolated parser and infrastructure mismatches rather than SLM inaccuracy: \texttt{convert\_money} (92.6\% dropped, 25/27) and \texttt{convert\_unit} (85.2\%, 23/27) ignored \texttt{src}/\texttt{q}/\texttt{from\_qty} fields and mis-scaled European/Latin-American decimals; \texttt{local\_places} (87.0\%, 47/54) hit a 900~ms GeoCell cap (\texttt{fetch\_p50 = 900.0~ms}, \texttt{p95 = 900.7~ms}) from cold Durable Object DDL initialization and full-band \texttt{LIKE} scans; \texttt{local\_address} (90.9\%, 10/11) geocoded \texttt{primary} without joining \texttt{target} at \texttt{limit=1}; \texttt{clock} (62.5\%, 20/32) rejected \texttt{day\_off=0} and unhandled IANA/\texttt{UTC$\pm$N} zones; and \texttt{definition} (37.6\%, 62/165) lacked an English fallback when non-English dictionaries returned \texttt{'absent'}. Remediating all 10 resolvers, raising \texttt{MAX\_TOKENS} from 96 to 192, and adding fail-closed \texttt{recoverBenignV4Completion} underscores that end-to-end instant yield is a joint product of SLM precision and downstream contract parity.
+\end{enumerate}
+
+\textbf{Live Production Bake Telemetry.} Prior to the \texttt{v7} rollout, \texttt{EcoRouter-8B v6.5} (\texttt{FP8-QAT-v2} + EAGLE-3 $k=5$ on \texttt{2x mig:2g.67gb}) completed a clean live bake over 41,402 turns with 0 failed turns. Live \texttt{instant\_classifier\_latency\_p95\_ms} fell $-27.8\%$ from 115~ms to 83~ms, and end-to-end chat TTFT p50 improved from 555~ms to 493~ms (7-day baseline 706~ms).
+
+\begin{figure}[htbp]
+  \centering
+  \includegraphics[width=\textwidth]{figures/fig7_production_systems_postmortems.pdf}
+  \caption{Production systems incidents, live bake telemetry, and downstream resolver audit. \textbf{(A)} Before-and-after impact of the three production milestones: 16~MB lexicon isolate OOM remediation (Incident~1), adaptive \texttt{p50+100~ms} budget rollout (Incident~2), and 41,402-turn \texttt{v6.5} clean bake (0 failed). \textbf{(B)} Live post-budget-rollout 10-vertical deterministic resolver drop audit (241/430 = 56.0\% dropped, Wilson 95\% CIs) proving that downstream parser/GeoCell gaps dominate end-to-end card yield once the SLM is accurate.}
+  \label{fig:prod_systems}
+\end{figure}
+
+\begin{table}[t]
+\centering
+\caption{Live production 10-vertical post-SLM deterministic resolver drop audit immediately following the adaptive-budget rollout (430 total SLM-emitted instant cards, 241 dropped = 56.0\%, plus 100 raw SLM \texttt{MAX\_TOKENS=96} truncations). Every row reports exact live counts, Wilson 95\% CIs, and verified engineering root causes.}
+\label{tab:resolver_audit}
+\small
+\setlength{\tabcolsep}{4.2pt}
+\begin{tabularx}{\textwidth}{@{}l r r r c >{\raggedright\arraybackslash}X@{}}
+\toprule
+\textbf{Instant Vertical} & \textbf{Drop} & \textbf{Card} & \textbf{Drop \%} & \textbf{Wilson 95\% CI} & \textbf{Verified Root Cause \& Remediation} \\
+\midrule
+\texttt{convert\_money} & 25 & 2 & 92.6\% & [76.6, 97.9] & \texttt{src}/\texttt{q}/\texttt{from\_qty} field drop \& locale decimal $1000\times$ scaling \\
+\texttt{local\_address} & 10 & 1 & 90.9\% & [62.3, 98.4] & Unjoined \texttt{primary+target} geocode; geocoder \texttt{limit} 1$\to$3 \\
+\texttt{local\_places} & 47 & 7 & 87.0\% & [75.6, 93.6] & Cold GeoCell DO DDL + \texttt{LIKE} scan hit 900~ms cap (raised 1.8~s) \\
+\texttt{convert\_unit} & 23 & 4 & 85.2\% & [67.5, 94.1] & Single-pair \texttt{from\_qty} \& bare-unit with target unmapped \\
+\texttt{sports\_score} & 8 & 2 & 80.0\% & [49.0, 94.3] & \texttt{club:<league>} mismatch + sequential KV reads on instant path \\
+\texttt{clock} & 20 & 12 & 62.5\% & [45.3, 77.1] & Rejected \texttt{day\_off=0}; unhandled IANA \& \texttt{UTC$\pm$N} zones \\
+\texttt{entity\_panel} & 29 & 28 & 50.9\% & [38.3, 63.4] & 500~ms tail cap (raised 900~ms) + non-EN Wiki 404 fallback \\
+\texttt{sum} & 13 & 13 & 50.0\% & [32.1, 67.9] & Trailing \texttt{= ?}, infix \texttt{choose/mod/of}, spaced \texttt{x} unnormalized \\
+\texttt{definition} & 62 & 103 & 37.6\% & [30.5, 45.2] & Non-EN dictionary \texttt{'absent'} lacked English fallback \\
+\texttt{weather} & 4 & 17 & 19.0\% & [7.7, 40.0] & Missing 2-letter country blocked \texttt{nearestCity} fallback \\
+\midrule
+\textbf{Pooled (10 verticals)} & \textbf{241} & \textbf{189} & \textbf{56.0\%} & \textbf{[51.3, 60.7]} & \textbf{Plus 100 \texttt{chat\_turn} / 81 7d raw \texttt{MAX\_TOKENS=96} truncations} \\
+\bottomrule
+\end{tabularx}
+\end{table}
+
+\section{Cross-Industry Applications of Pre-Turn Speculative Routing}
+\label{sec:applications}
+Although we empirically study EcoRouter within a high-concurrency consumer chat assistant (spanning 22 verticals and 48 locales) in Sections~\ref{sec:contract}--\ref{sec:systems}, the approach we develop is not limited to consumer search and chat cards. In any LLM-based system where 50--150 ms of upstream orchestration is done before prefill in a frontier model (e.g., authentication, session or workspace hydration, RBAC checks, container warmup, prompt assembly, or voice endpointing), there is an opportunity to overlap a sub-30 ms sparse-JSON control plane on the critical path for free. In different industries, each pre-turn decision falls into the three calibrated classes we introduce in Section~\ref{sec:contract}: speculative pre-fetching with a moderate confidence bar ($p\ge 0.50$) where the cost of unnecessary read-only fetches is minimal for users, adaptive reasoning-effort and model routing with a high confidence bar ($p\ge 0.85$), and fail-closed zero-LLM shortcuts with strict supersession bars ($p\ge 0.90$--0.98) that only apply to deterministic or audited low-liability turns. By disentangling our empirical findings from architectural insights, we characterize the ways in which the serving techniques underlying EcoRouter apply in six key industries (Table~\ref{tab:cross_industry}) and delineate domain-specific engineering constraints that do not necessarily transfer without re-calibration.
+
+\subsection{Autonomous Coding and Tool-Using AI Agents}
+\label{sec:app_agents}
+Today's coding and computer-use agents, organized around iterative observe-think-act patterns like ReAct~\cite{yao2023react} and SWE-agent~\cite{yang2024sweagent} or extensive API registries like Gorilla~\cite{patil2024gorilla}, pay significant pre-turn latency and context-bloat costs. Agent scaffolds often pre-process for 80--300~ms by loading multi-turn conversation history, checking git or sandbox state, and assembling tens to hundreds of Model Context Protocol (MCP) or OpenAPI tool schemas for inclusion in the system prompt before the frontier LLM can start producing its first meaningful response or code modification. Once prefilling is complete, the first 1--3~s turn of a frontier LLM is often spent exclusively performing easily anticipated information discovery operations like grepping for symbols, reading linked files, or invoking a \texttt{tool\_search} meta-tool to look up relevant connector schemas.
+
+A unified 8B pre-turn SLM dispatched in parallel with harness hydration collapses this discovery overhead through three structured outputs:
+\begin{itemize}[leftmargin=1.5em,itemsep=2pt,topsep=2pt]
+  \item \textbf{Speculative Repository and File Pre-Search (\texttt{pre\_search} / \texttt{read\_files}):} Given a user query and a short \texttt{[STATE]} summary (e.g., current git branch, open files in editor, top-level directory manifest, or recent stack trace), the SLM predicts relevant filepaths, ripgrep symbol search patterns, git-diff scopes, or failing test cases at the $p\ge 0.50$ threshold for speculative execution. Filesystem, AST, and code-index lookups are performed in parallel with agent scaffolding and prompt prefill operations, allowing highly relevant information to be included in the frontier LLM's first-turn context from Token~0 and avoiding a full round of exploratory tool calling for many routine coding and debugging tasks.
+  \item \textbf{Dynamic Tool-Schema and Connector Info Pre-Fetching (\texttt{tools} / \texttt{mcp\_info}):} Instead of embedding 50--200 tool schemas (requiring tens of thousands of tokens) into prompts for each turn or incurring an additional frontier LLM turn for just-in-time tool retrieval, the SLM predicts a minimal set of relevant MCP servers, REST API schemas, and live environment state information (e.g., lists of database tables, active CI checks, or service health summaries) for speculative retrieval in parallel. Turns that fall below the relevance threshold gracefully fall back to standard tool retrieval approaches.
+  \item \textbf{Agentic Effort Routing and Read-Only Zero-LLM Fast Paths:} Like EcoRouter's four-level \texttt{eff} field, the SLM router can assign low reasoning effort for formatting, rename, or syntax queries and high/max reasoning effort for more involved cross-module refactors or concurrency issues; simple read-only information lookups like the current git branch, dirty file list, test suite summary, or line count can cleanly bypass the LLM at the $p\ge 0.98$ threshold. Operations involving destructive tools like shell writes, git pushes, or database mutations remain strictly off-limits for zero-LLM responses.
+\end{itemize}
+
+Finally, the observed reality gap when using partitioned MIGs (Section~\ref{sec:mig_gap}) provides actionable guidance for designing pre-turn routers for agents: static information like repository directory manifests and tool-registry summaries should be included in the prefix-cacheable system prompt, while dynamic information like open-file diffs and recent tool outputs should only appear at the end of the prompt. Including dynamic workspace state information in the prompt prefix adversely impacts KV-cache reuse (similar to how adding a per-user \texttt{[STATE]} reduced EcoRouter's cache hit rate from 94.5\% to 29.2\%) as well as EAGLE-3 acceptance lengths.
+
+\subsection{Enterprise, Support, Regulated, and Real-Time Voice Deployments}
+\label{sec:app_industries}
+Beyond software agents, the same pre-turn speculative control plane addresses high-volume latency and cost bottlenecks across five additional industries, summarized alongside coding agents in Table~\ref{tab:cross_industry}:
+\begin{itemize}[leftmargin=1.5em,itemsep=2pt,topsep=2pt]
+  \item \textbf{Enterprise Knowledge and Internal Copilots (SaaS, IT, Engineering Ops):} During SSO/RBAC validation and conversation hydration, a sub-30~ms pre-turn SLM speculatively dispatches ACL-scoped searches across wikis, issue trackers, CRM records, chat threads, and observability dashboards, while resolving deterministic status lookups (open ticket state, on-call rotation, employee directory cards) via zero-LLM widgets at $p \ge 0.98$.
+  \item \textbf{Customer Support, E-Commerce, and Travel Operations:} While verifying user identities, the SLM can speculatively retrieve relevant order tracking, inventory counts, return-eligibility rules, or booking PNRs as well as bypass the LLM for deterministic order status widgets and simple greeting or FAQ responses; a hard zero-FP escalation threshold (akin to EcoRouter's 0/65 safety floor) ensures that sensitive requests like billing disputes, cancellations, or fraud reports are never handled using zero-LLM responses.
+  \item \textbf{Financial, Legal, and Compliance Research:} Overlapping live market feeds, regulatory filings, clause libraries, and case-law dockets with entitlement checks masks retrieval latency before frontier synthesis, while \texttt{eff} escalates multi-filing reconciliation to maximum reasoning depth. Generalizing our blind Opus~5.5 English-only fact gate (Section~\ref{sec:v7_reply}), zero-LLM generative prose (\texttt{ans}) should be disabled outright on legal or financial advice, restricting zero-LLM paths to deterministic quote, FX, and formula resolvers.
+  \item \textbf{Clinical and Healthcare EHR Copilots:} Parallelizing FHIR patient-chart summary fetches, medication/allergy tables, lab trends, and clinical-guideline queries behind tenant and compliance auth hides EHR retrieval latency. Diagnostic, triage, and dosing turns require hard safety-floor exclusion from zero-LLM generation under exact Clopper-Pearson certification, limiting deterministic shortcuts strictly to administrative lookups (scheduling, formulary coverage, normal reference ranges).
+  \item \textbf{Real-Time Voice, Telephony, and Edge Assistants:} Because humans expect low conversational latency (${<}300$--$500$~ms voice-to-voice), dispatching a sub-30~ms pre-turn SLM on voice-activity endpointing or streaming speech recognition finals overlaps database and tool pre-fetches with audio buffering and text-to-speech warmup, while sub-40~ms zero-LLM conversational greetings and acknowledgments remove noticeable dead air on routine turns.
+\end{itemize}
+
+\begin{table}[t]
+\centering
+\caption{Cross-industry architectural mapping of EcoRouter's three-tier pre-turn speculative control plane (generalized from the consumer-assistant empirical testbed in Sections~\ref{sec:contract}--\ref{sec:systems}). Speculative pre-fetch runs under a moderate recall bar ($p \ge 0.50$), effort routing under $p \ge 0.85$, and zero-LLM fast paths strictly fail-closed ($p \ge 0.90$--$0.98$) or disabled where liability precludes autonomous shortcuts.}
+\label{tab:cross_industry}
+\footnotesize
+\setlength{\tabcolsep}{3.8pt}
+\begin{tabularx}{\textwidth}{@{} >{\raggedright\arraybackslash}p{2.35cm} >{\raggedright\arraybackslash}X >{\raggedright\arraybackslash}X >{\raggedright\arraybackslash}p{3.0cm} >{\raggedright\arraybackslash}p{2.7cm}@{}}
+\toprule
+\textbf{Industry / Domain} & \textbf{Pre-Turn Router Outputs (Sparse JSON)} & \textbf{Speculative Pre-Fetch Overlapped w/ Setup} & \textbf{Zero-LLM Fast Path (Strict Gate)} & \textbf{Primary Risk \& Guardrail} \\
+\midrule
+\textbf{Coding \& Tool AI Agents} & File globs, symbol queries, MCP/API tool IDs, \texttt{eff} tier & Repo ripgrep/AST reads, git diff, MCP tool schemas \& live metadata & Read-only workspace status (branch, counts); writes barred & Prefix-cache churn; stale paths / silent tool-read drops \\
+\addlinespace[3pt]
+\textbf{Enterprise / IT Copilots} & Connector targets, ACL query slots, ticket/entity IDs, \texttt{eff} & RBAC-scoped wiki, Jira, CRM, Slack, telemetry queries & Deterministic ticket, on-call, or directory cards ($p \ge 0.98$) & Cross-tenant ACL leak; stale connector schema parity \\
+\addlinespace[3pt]
+\textbf{Support, Retail \& Travel} & Order/PNR IDs, policy vertical, escalation flag, \texttt{reply} & Order tracking, inventory, refund policy, booking state & Shipping/order status cards \& greeting/FAQ prose & Misrouted disputes or cancellations (0-FP safety floor) \\
+\addlinespace[3pt]
+\textbf{Finance, Legal \& Compliance} & Ticker/filing IDs, jurisdiction, clause query, \texttt{eff:max} & Live quotes, SEC/statutory filings, case-law dockets & Deterministic quotes \& math only; generative \texttt{ans} off & Citation/advisory hallucination; high-stakes recall loss \\
+\addlinespace[3pt]
+\textbf{Clinical / EHR Copilots} & Chart sections, lab/med codes, guideline topic, safety flag & FHIR chart summary, allergy/med list, lab trends, guidelines & Admin-only lookups (schedule, formulary); clinical \texttt{ans} off & Patient-safety false exit (hard Clopper-Pearson gate) \\
+\addlinespace[3pt]
+\textbf{Voice, Telephony \& Edge} & Endpoint intent, tool pre-query, backchannel \texttt{reply} & Account/CRM lookup, calendar or device state during VAD/ASR & Sub-40~ms spoken greeting, ack, or simple status reply & Dead air above 500~ms; barge-in / partial-ASR false triggers \\
+\bottomrule
+\end{tabularx}
+\end{table}
+
+\subsection{Engineering Primitives That Transfer vs.\ Domain-Specific Boundaries}
+\label{sec:app_transfer}
+Across all six domains in Table~\ref{tab:cross_industry}, five systems lessons from EcoRouter transfer directly without architectural redesign: (1) a unified 8B dense decoder in static \texttt{FP8-QAT-v2} with \texttt{vLLM} linear Exact-TTT EAGLE-3 ($k=3$) hits sub-30~ms active routing on a partitioned GPU slice without cascade boundary compounding; (2) canonical sparse-JSON schemas validated fail-closed via Zod isolate frontier correctness from malformed parses; (3) exact joint token log-probability bars cleanly separate low-risk speculative pre-fetches from strict zero-LLM shortcuts; (4) parallel critical-path dispatch paired with an $O(1)$ rolling-histogram adaptive latency budget eliminates static-cutoff drops without exposing tail stalls; and (5) full-stack downstream resolver-parity telemetry is mandatory everywhere, because silent post-SLM failures identical to our 56.0\% (241/430) consumer drop audit occur whenever a coding agent's speculative file read silently misses a renamed path, an MCP schema fetch times out, or an enterprise connector rejects an unnormalized filter key.
+
+In contrast, three domain-specific requirements require local engineering effort and cannot be directly generalized from consumer settings: enforcing security and privacy access controls for all speculatively pre-fetched data such as files, CRM tickets, and patient medical records based on the exact access controls for the originating request before caching or prompting, developing sealed evaluation benchmarks with exact Clopper-Pearson statistical certification for the error costs in each domain and corresponding automated guardrails using DPO, and developing domain-specific policy toggles to disable zero-LLM generative (\texttt{ans}) responses when accuracy is more important than a 400~ms latency gain for factual, legal, financial, medical, or system-modifying queries.
+
+\section{Limitations and Measurement Boundaries}
+\label{sec:limitations}
+To maintain rigorous scientific accounting, six concrete limitations bound our findings:
+\begin{enumerate}[leftmargin=1.5em,itemsep=2pt,topsep=2pt]
+  \item \textbf{Pending Live Production Post-Deploy Deltas for \texttt{v7} and Resolver Fixes:} While \texttt{EcoRouter-8B v6.5} completed a clean production bake over 41,402 turns, the 10-vertical resolver remediations and \texttt{EcoRouter-8B v7} generative replies (release candidate) have passed all sealed, OOD, blind Opus~5.5, and CI verification suites, with live streaming-telemetry post-deploy drop-rate and click-through deltas pending production rollout measurement.
+  \item \textbf{Underpowered Non-English Factual Judge Sample ($n=45$):} Although the blind Claude Opus~5.5 audit shows a $5.8\times$ empirical \texttt{WRONG\_FACT} rate ratio for served non-English vs.\ English facts (2/45 = 4.44\% vs.\ 1/130 = 0.77\%; $u_{95}$ 13.34\% vs.\ 3.60\%), the non-English sample size is underpowered for statistical significance (two-sided Fisher $p=0.108$ non-pass / $p=0.163$ wrong-fact). Larger multilingual evaluations or better-calibrated larger backbones are required before relaxing the English-only fact gate.
+  \item \textbf{Residual Multi-Turn Ambiguity at $p=0.90$:} On \texttt{eval\_neg\_followup\_task}, 3/70 short conversational acknowledgments following complex coding or recipe turns still crossed $p_{\text{reply}} \ge 0.90$ (0/70 at $p \ge 0.95$). Raising the follow-up banter threshold selectively from 0.90 to 0.95 eliminates these 3 false positives at a modest greeting-followup recall cost (55$\to$50/57).
+  \item \textbf{Single-Hardware Family and Partitioned Burst Headroom:} All serving experiments were conducted on NVIDIA Blackwell B300 (\texttt{mig:7g.269gb} offline and \texttt{2x mig:2g.67gb} live). Under sustained high load (C=32), \texttt{v7 FP8-QAT-v2} p50 latency increases to 113.6~ms (252.8~RPS), exceeding the 83~ms edge-overlap window and requiring horizontal scaling beyond two \texttt{mig:2g.67gb} replicas when sustained concurrency exceeds $\sim$10--15 concurrent turns per slice.
+  \item \textbf{Marginal \texttt{v6.5} Gate Variance and \texttt{v7} Sealed Search Tradeoff:} As transparently shown in Table~\ref{tab:generations}, \texttt{v6.5} sat marginally above the 1.0\% Clopper-Pearson boundary on \texttt{local\_maps\_gate} (3/751, $u_{95}=1.03\%$), and expanding \texttt{v7} to generative replies modestly reduced sealed search recall from 99.5\% (\texttt{v6.5}) to 93.6\% (\texttt{v7}, still 0 FP and improved OOD web-search recall at 94.7\% vs.\ 92.7\%)---reflecting multi-task capacity tension inside an 8B dense budget.
+  \item \textbf{Consumer-Assistant Empirical Scope vs.\ Cross-Industry Generalization:} All empirical latency sweeps, Clopper-Pearson error bounds, and live-bake metrics in Sections~\ref{sec:contract}--\ref{sec:systems} were measured on EcoGPT's consumer assistant deployment. The cross-industry blueprints in Section~\ref{sec:applications}---including coding-agent speculative file/tool pre-fetching, enterprise RBAC retrieval, regulated copilots, and voice systems---represent architectural generalizations whose domain-specific recall, ACL overhead, and live prefix-cache dynamics remain to be measured empirically in dedicated production rollouts.
+\end{enumerate}
+
+\section{Conclusion}
+We presented EcoRouter, a unified pre-turn Small Language Model (SLM) and end-to-end systems approach that shows how an 8B dense decoder model combined with strict sparse JSON data formats, joint token log-probability calibration, Exact-TTT EAGLE-3 ($k=3$) speculative decoding, static \texttt{FP8-QAT-v2} quantization, parallel edge processing, and $O(1)$ adaptive latency thresholds can substantially outperform lightweight encoder models, 14B dense models, and 30B-A3B mixture-of-experts models on partitioned Blackwell GPUs. In addition to demonstrating sub-30~ms active routing latency, sub-80~ms zero-LLM generative (\texttt{ans}) instant responses with 0/65 safety-floor false positives, and 41,402 turns of production usage without failures, our production experience, cross-industry architectural blueprint (Section~\ref{sec:applications}), and measurement limitations (Section~\ref{sec:limitations}) illustrate how pre-turn speculative systems approaches generalize broadly---from AI agents speculatively pre-searching repository files and pre-fetching tool schemas to enterprise copilots, regulated workflows, and real-time voice assistants---provided end-to-end systems engineer prefix-cache locality, strict access control and safety guardrails, automated DPO regression gates, and downstream resolver parity alongside model weights.
+
+\section*{Data Availability, Competing Interests, and Funding}
+\textbf{Data and Code Availability.} All sanitized aggregate benchmark tables, statistical verification routines (\texttt{extract\_canonical\_metrics.py}), and lossless D3~v7 figure generators (\texttt{viz/figures\_ecorouter.mjs}) are archived in the repository alongside frozen \texttt{canonical\_metrics.json}. Raw production conversational traces remain strictly under EcoGPT's 29-day encrypted zero-retention policy and are never exported or archived.
+
+\textbf{Competing Interests.} Karsten Palmer is the author of this study and conducts research at EcoGPT Research, which builds and operates EcoGPT and EcoRouter.
+
+\textbf{Funding.} This research was funded internally by EcoGPT.
+
+\begin{thebibliography}{42}
+\small
+\setlength{\parskip}{0pt}
+\setlength{\parsep}{1.5pt}
+\setlength{\itemsep}{1.2pt}
+
+\bibitem{chen2023frugalgpt}
+L.~Chen, M.~Zaharia, and J.~Zou.
+\newblock FrugalGPT: How to use large language models while reducing cost and improving performance.
+\newblock \emph{arXiv preprint arXiv:2305.05176}, 2023.
+
+\bibitem{ding2024hybridllm}
+D.~Ding, A.~Mallick, C.~Wang, R.~Sim, S.~Mukherjee, V.~Ruhle, L.~V.~S. Lakshmanan, and A.~H. Awadallah.
+\newblock Hybrid LLM: Cost-efficient and quality-aware query routing.
+\newblock In \emph{Proceedings of ICLR}, 2024.
+
+\bibitem{ong2024routellm}
+I.~Ong, A.~Almahairi, V.~Wu, W.-L. Chiang, T.~Wu, J.~E. Gonzalez, M.~W. Kadous, and I.~Stoica.
+\newblock RouteLLM: Learning to route LLMs with preference data.
+\newblock In \emph{Proceedings of ICLR}, 2025.
+
+\bibitem{hu2024routerbench}
+Q.~J. Hu, J.~Bieker, X.~Li, N.~Jiang, B.~Keigwin, G.~Ranganath, K.~Keutzer, and S.~K. Upadhyay.
+\newblock RouterBench: A benchmark for multi-LLM routing system.
+\newblock \emph{arXiv preprint arXiv:2403.12031}, 2024.
+
+\bibitem{he2023debertav3}
+P.~He, J.~Gao, and W.~Chen.
+\newblock DeBERTaV3: Improving DeBERTa using ELECTRA-style pre-training with gradient-disentangled embedding sharing.
+\newblock In \emph{Proceedings of ICLR}, 2023.
+
+\bibitem{chen2024bgem3}
+J.~Chen, S.~Xiao, P.~Zhang, K.~Luo, D.~Lian, and Z.~Liu.
+\newblock M3-Embedding: Multi-linguality, multi-functionality, multi-granularity text embeddings through self-knowledge distillation.
+\newblock \emph{arXiv preprint arXiv:2402.03216}, 2024.
+
+\bibitem{warner2024modernbert}
+B.~Warner, A.~Chaffin, B.~Clavi\'e, O.~Weller, O.~Hallstr\"om, S.~Taghadouini, A.~Gallagher, R.~Biswas, F.~Ladhak, T.~Aarsen, et al.
+\newblock Smarter, better, faster, longer: A modern bidirectional encoder for fast, memory efficient, and long context finetuning and inference.
+\newblock \emph{arXiv preprint arXiv:2412.13663}, 2024.
+
+\bibitem{marone2025mmbert}
+M.~Marone, O.~Weller, W.~Fleshman, E.~Yang, D.~Lawrie, and B.~Van~Durme.
+\newblock mmBERT: A modern multilingual encoder with annealed language learning.
+\newblock \emph{arXiv preprint arXiv:2509.06888}, 2025.
+
+\bibitem{weller2025ettin}
+O.~Weller, K.~Ricci, M.~Marone, A.~Chaffin, D.~Lawrie, and B.~Van~Durme.
+\newblock Seq vs.\ seq: An open suite of paired encoders and decoders (Ettin).
+\newblock In \emph{Proceedings of ICLR}, 2026.
+
+\bibitem{boizard2025eurobert}
+N.~Boizard, H.~Gisserot-Boukhlef, D.~M.~Alves, A.~Martins, A.~Hammal, C.~Corro, et al.
+\newblock EuroBERT: Scaling multilingual encoders for European languages.
+\newblock \emph{arXiv preprint arXiv:2503.05500}, 2025.
+
+\bibitem{tulkens2024model2vec}
+S.~Tulkens and T.~van Dongen.
+\newblock Model2Vec: Fast state-of-the-art static embeddings.
+\newblock \emph{Minish Lab Technical Report}, 2024.
+
+\bibitem{leviathan2023speculative}
+Y.~Leviathan, M.~Kalman, and Y.~Matias.
+\newblock Fast inference from transformers via speculative decoding.
+\newblock In \emph{Proceedings of ICML}, 2023.
+
+\bibitem{chen2023accelerating}
+C.~Chen, S.~Borgeaud, G.~Irving, J.-B. Lespiau, L.~Sifre, and J.~Jumper.
+\newblock Accelerating large language model decoding with speculative sampling.
+\newblock \emph{arXiv preprint arXiv:2302.01318}, 2023.
+
+\bibitem{li2024eagle}
+Y.~Li, F.~Wei, C.~Zhang, and H.~Zhang.
+\newblock EAGLE: Speculative sampling requires rethinking feature uncertainty.
+\newblock In \emph{Proceedings of ICML}, 2024.
+
+\bibitem{li2024eagle2}
+Y.~Li, F.~Wei, C.~Zhang, and H.~Zhang.
+\newblock EAGLE-2: Faster inference of language models with dynamic draft trees.
+\newblock In \emph{Proceedings of EMNLP}, 2024.
+
+\bibitem{li2025eagle3}
+Y.~Li, F.~Wei, C.~Zhang, and H.~Zhang.
+\newblock EAGLE-3: Scaling up inference acceleration of large language models via training-time test.
+\newblock \emph{arXiv preprint arXiv:2503.01840}, 2025.
+
+\bibitem{kwon2023vllm}
+W.~Kwon, Z.~Li, S.~Zhuang, Y.~Sheng, L.~Zheng, C.~H. Yu, J.~Gonzalez, H.~Zhang, and I.~Stoica.
+\newblock Efficient memory management for large language model serving with PagedAttention.
+\newblock In \emph{Proceedings of ACM SOSP}, pages 611--626, 2023.
+
+\bibitem{zheng2024sglang}
+L.~Zheng, L.~Yin, Z.~Xie, C.~Sun, J.~Huang, C.~H. Yu, S.~Cao, C.~Kozyrakis, I.~Stoica, J.~E. Gonzalez, C.~Barrett, and Y.~Sheng.
+\newblock SGLang: Efficient execution of structured language model programs.
+\newblock In \emph{Advances in NeurIPS}, 2024.
+
+\bibitem{dettmers2022llmint8}
+T.~Dettmers, M.~Lewis, Y.~Belkada, and L.~Zettlemoyer.
+\newblock LLM.int8(): 8-bit matrix multiplication for transformers at scale.
+\newblock In \emph{Advances in NeurIPS}, 2022.
+
+\bibitem{frantar2023gptq}
+E.~Frantar, S.~Ashkboos, T.~Hoefler, and D.~Alistarh.
+\newblock GPTQ: Accurate post-training quantization for generative pre-trained transformers.
+\newblock In \emph{Proceedings of ICLR}, 2023.
+
+\bibitem{lin2024awq}
+J.~Lin, J.~Tang, H.~Tang, S.~Yang, W.-M. Chen, W.-C. Wang, G.~Xiao, X.~Dang, C.~Gan, and S.~Han.
+\newblock AWQ: Activation-aware weight quantization for LLM compression and acceleration.
+\newblock In \emph{Proceedings of MLSys}, 2024.
+
+\bibitem{xiao2023smoothquant}
+G.~Xiao, J.~Lin, M.~Seznec, H.~Wu, J.~Demouth, and S.~Han.
+\newblock SmoothQuant: Accurate and efficient post-training quantization for large language models.
+\newblock In \emph{Proceedings of ICML}, 2023.
+
+\bibitem{micikevicius2022fp8}
+P.~Micikevicius, D.~Stosic, N.~Burgess, M.~Cornea, P.~Dubey, R.~Grisenthwaite, S.~Ha, A.~Heinecke, P.~Judd, J.~Kamalu, et al.
+\newblock FP8 formats for deep learning.
+\newblock \emph{arXiv preprint arXiv:2209.05433}, 2022.
+
+\bibitem{rouhani2023mx}
+B.~D. Rouhani, R.~Zhao, A.~More, M.~Hall, A.~Khodamoradi, S.~Deng, D.~Choudhary, M.~Cornea, E.~Dellinger, K.~Denolf, et al.
+\newblock Microscaling data formats for deep learning.
+\newblock \emph{arXiv preprint arXiv:2310.10537}, 2023.
+
+\bibitem{nvidia2025blackwell}
+NVIDIA Corporation.
+\newblock NVIDIA Blackwell Architecture Technical Brief \& TensorRT Model Optimizer (ModelOpt) FP8/NVFP4 Quantization Guide.
+\newblock Technical Report, 2025.
+
+\bibitem{willard2023outlines}
+B.~T. Willard and R.~Louf.
+\newblock Efficient guided generation for large language models.
+\newblock \emph{arXiv preprint arXiv:2307.09702}, 2023.
+
+\bibitem{dong2024xgrammar}
+Y.~Dong, C.~F. Ruan, Y.~Cai, R.~Lai, Z.~Xu, Y.~Zhao, and T.~Chen.
+\newblock XGrammar: Flexible and efficient structured generation engine for large language models.
+\newblock In \emph{Proceedings of MLSys}, 2025.
+
+\bibitem{rafailov2023dpo}
+R.~Rafailov, A.~Sharma, E.~Mitchell, C.~D. Manning, S.~Ermon, and C.~Finn.
+\newblock Direct preference optimization: Your language model is secretly a reward model.
+\newblock In \emph{Advances in NeurIPS}, 2023.
+
+\bibitem{meng2024simpo}
+Y.~Meng, M.~Xia, and D.~Chen.
+\newblock SimPO: Simple preference optimization with a reference-free reward.
+\newblock In \emph{Advances in NeurIPS}, 2024.
+
+\bibitem{razin2024unintentional}
+N.~Razin, S.~Malladi, A.~Bhaskar, D.~Chen, S.~Arora, and B.~Hanin.
+\newblock Unintentional unalignment: Likelihood displacement in direct preference optimization.
+\newblock In \emph{Proceedings of ICLR}, 2025.
+
+\bibitem{pang2024iterative}
+R.~Y. Pang, W.~Yuan, K.~Cho, H.~He, S.~Sukhbaatar, and J.~Weston.
+\newblock Iterative reasoning preference optimization.
+\newblock In \emph{Advances in NeurIPS}, 2024.
+
+\bibitem{clopper1934}
+C.~J. Clopper and E.~S. Pearson.
+\newblock The use of confidence or fiducial limits illustrated in the case of the binomial.
+\newblock \emph{Biometrika}, 26(4):404--413, 1934.
+
+\bibitem{wilson1927}
+E.~B. Wilson.
+\newblock Probable inference, the law of succession, and statistical inference.
+\newblock \emph{Journal of the American Statistical Association}, 22(158):209--212, 1927.
+
+\bibitem{fisher1922}
+R.~A. Fisher.
+\newblock On the interpretation of $\chi^2$ from contingency tables, and the calculation of $P$.
+\newblock \emph{Journal of the Royal Statistical Society}, 85(1):87--94, 1922.
+
+\bibitem{guo2017calibration}
+C.~Guo, G.~Pleiss, Y.~Sun, and K.~Q. Weinberger.
+\newblock On calibration of modern neural networks.
+\newblock In \emph{Proceedings of ICML}, 2017.
+
+\bibitem{qwen32025}
+Qwen Team.
+\newblock Qwen3 technical report.
+\newblock \emph{arXiv preprint arXiv:2505.09388}, 2025.
+
+\bibitem{cloudflare2024workers}
+Cloudflare, Inc.
+\newblock Cloudflare Workers Runtime, V8 Isolates, and Durable Objects Architecture Documentation.
+\newblock Technical Documentation, 2024.
+
+\bibitem{nvidia2024mig}
+NVIDIA Corporation.
+\newblock NVIDIA Multi-Instance GPU (MIG) User Guide.
+\newblock Technical Documentation, 2024.
+
+\bibitem{yao2023react}
+S.~Yao, J.~Zhao, D.~Yu, N.~Du, I.~Shafran, K.~Narasimhan, and Y.~Cao.
+\newblock ReAct: Synergizing reasoning and acting in language models.
+\newblock In \emph{Proceedings of ICLR}, 2023.
+
+\bibitem{schick2023toolformer}
+T.~Schick, J.~Dwivedi-Yu, R.~Dess\`i, R.~Raileanu, M.~Lomeli, L.~Zettlemoyer, N.~Cancedda, and T.~Scialom.
+\newblock Toolformer: Language models can teach themselves to use tools.
+\newblock In \emph{Advances in NeurIPS}, 2023.
+
+\bibitem{patil2024gorilla}
+S.~G. Patil, T.~Zhang, X.~Wang, and J.~E. Gonzalez.
+\newblock Gorilla: Large language model connected with massive APIs.
+\newblock In \emph{Advances in NeurIPS}, 2024.
+
+\bibitem{yang2024sweagent}
+J.~Yang, C.~E. Jimenez, A.~Wettig, K.~Lieret, S.~Yao, K.~Narasimhan, and O.~Press.
+\newblock SWE-agent: Agent-computer interfaces enable automated software engineering.
+\newblock In \emph{Advances in NeurIPS}, 2024.
+
+\end{thebibliography}
+
+\end{document}

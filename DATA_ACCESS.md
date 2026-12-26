@@ -55,3 +55,7 @@ python3 papers/humanizer-detection-coevolution/scripts/extract_humanizereval_met
   - `EcoSlop-9B` (`DualDet-v3-9B`): https://huggingface.co/ecogpt/dualdet-v3-9b (EcoGPT Attribution License v1.0)
 
 Re-running `extract_canonical_metrics.py` from raw evaluation directories requires access to the local 195-iteration experiment cache (`$HUMANIZER_WORKTREE` and `$HUMANIZER_SCRATCH`); all 9 publication figures regenerate directly from the included frozen JSON files.
+
+## Paper #5: EcoRouter Pre-Turn SLM Routing & Serving
+
+Paper #5 (`ecorouter-slm`) ships the complete frozen canonical aggregate benchmark ledger (`papers/ecorouter-slm/data/canonical_metrics.json`), D3 v7 vector figure script (`viz/figures_ecorouter.mjs`), all 7 lossless PDF + 3x PNG figures, and reproducible packaging/extraction scripts. Raw encrypted production turn logs operate under a zero-retention privacy pipeline and are never committed or redistributed; all 7 publication figures and LaTeX builds regenerate directly from the included frozen JSON aggregates.
