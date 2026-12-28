@@ -1,75 +1,324 @@
-# Research Papers — Public Companion Repository (2026)
+# Research
 
-Public replication package containing final preprint PDFs, 1-page research abstracts, LaTeX sources, codebooks, aggregate JSON tables, reproducible analysis scripts, and D3 v7 vector figure pipelines for five 2026 studies in web security measurement, pharmacoepidemiology, adversarial NLP / AI text detection, and sub-30ms pre-turn SLM routing & serving.
+Preprints, 1-page abstracts, LaTeX sources, frozen canonical aggregates, and 32 D3 v7 vector figures across five 2026 studies in ML systems, adversarial NLP, pharmacoepidemiology, and empirical web security.
 
-- **Papers #1–#2:** Karsten Palmer (`me@karstenpalmer.com`) and Nickita Khylkouski (`nickitakhy@gmail.com`) — *Peak Security*.
-- **Paper #3:** Karsten Palmer (`me@karstenpalmer.com`) and Nickita Khylkouski (`nickitakhy@gmail.com`) — *Sequoia High School*.
-- **Papers #4–#5:** Karsten Palmer (`me@karstenpalmer.com`) — *EcoGPT Research*.
+[Papers](#papers) · [Open Weights](#open-weights) · [Highlights](#highlights) · [Reproduce](#reproducing-figures-and-pdfs) · [Citation](#citation) · [Data Access](DATA_ACCESS.md) · [License](LICENSE) · [karstenpalmer.com](https://karstenpalmer.com)
 
-Raw third-party review shards and restricted assessment snapshots are excluded from this public release; see [DATA_ACCESS.md](DATA_ACCESS.md) for authorized data-access instructions and [LICENSE](LICENSE) for manuscript, code, and model-weight licensing terms.
+---
 
-## Flagship Papers
+## Papers
 
-| # | Study | Edition / Scope | Zenodo DOI | Preprint PDF | 1-Page Abstract | Aggregate Data & Figures |
-| :--- | :--- | :--- | :--- | :--- | :--- | :--- |
-| **1** | **Does a Public Trust-Center SOC 2 Type II Claim Predict Fewer Web Vulnerabilities or Stronger Disclosure Intake?** *(Karsten Palmer, Nickita Khylkouski)* | V3 (17 pp., 6 vector figs, 29 refs) | [![DOI](https://zenodo.org/badge/DOI/10.5281/zenodo.25583081.svg)](https://doi.org/10.5281/zenodo.25583081) | [PDF](papers/soc2-type2-outcomes/Palmer-Khylkouski-2026-SOC2-Type-II-Web-Security.pdf) · [TeX](papers/soc2-type2-outcomes/Palmer-Khylkouski-2026-SOC2-Type-II-Web-Security.tex) | [1-Page PDF](papers/soc2-type2-outcomes/Palmer-Khylkouski-2026-SOC2-Type-II-Web-Security-1Page-Abstract.pdf) | [v2_canonical_results.json](papers/soc2-type2-outcomes/v2_flagship/v2_canonical_results.json) · [figures_soc2.mjs](viz/figures_soc2.mjs) |
-| **2** | **Comparing Industries in Automated Web Security Assessments: Measurement, Standardization, and Blinded Archive Audit** *(Nickita Khylkouski, Karsten Palmer)* | V4 (14 pp., 4 vector figs, 24 refs) | [![DOI](https://zenodo.org/badge/DOI/10.5281/zenodo.25583092.svg)](https://doi.org/10.5281/zenodo.25583092) | [PDF](papers/industry-web-vulnerabilities/Khylkouski-Palmer-2026-Industry-Web-Security-Assessments.pdf) · [TeX](papers/industry-web-vulnerabilities/Khylkouski-Palmer-2026-Industry-Web-Security-Assessments.tex) | [1-Page PDF](papers/industry-web-vulnerabilities/Khylkouski-Palmer-2026-Industry-Web-Security-Assessments-1Page-Abstract.pdf) | [v4_canonical_results.json](papers/industry-web-vulnerabilities/v4_definitive/v4_canonical_results.json) · [figures_industry.mjs](viz/figures_industry.mjs) |
-| **3** | **Can Patient Reviews Predict New Uses for Existing Drugs?** *(Karsten Palmer, Nickita Khylkouski)* | V2 (19 pp., 6 vector figs, 32 refs) | [![DOI](https://zenodo.org/badge/DOI/10.5281/zenodo.25583094.svg)](https://doi.org/10.5281/zenodo.25583094) | [PDF](papers/drug-repurposing/Palmer-Khylkouski-2026-Patient-Reviews-Drug-Repurposing.pdf) · [TeX](papers/drug-repurposing/Palmer-Khylkouski-2026-Patient-Reviews-Drug-Repurposing.tex) | [1-Page PDF](papers/drug-repurposing/Palmer-Khylkouski-2026-Patient-Reviews-Drug-Repurposing-1Page-Abstract.pdf) | [v2_canonical_results.json](papers/drug-repurposing/v2_flagship/v2_canonical_results.json) · [figures_drug.mjs](viz/figures_drug.mjs) |
-| **4** | **Co-Evolution of Fidelity-Preserving Adversarial Style Transfer and Multi-Head AI Text Detection** *(Karsten Palmer)* | V3 (38 pp., 9 D3 v7 vector figs, 12 tables, 43 refs) | [![DOI](https://zenodo.org/badge/DOI/10.5281/zenodo.25583100.svg)](https://doi.org/10.5281/zenodo.25583100) | [PDF](papers/humanizer-detection-coevolution/Palmer-2026-Adversarial-Style-Transfer-and-AI-Text-Detection.pdf) · [TeX](papers/humanizer-detection-coevolution/Palmer-2026-Adversarial-Style-Transfer-and-AI-Text-Detection.tex) | [1-Page PDF](papers/humanizer-detection-coevolution/Palmer-2026-Adversarial-Style-Transfer-and-AI-Text-Detection-1Page-Abstract.pdf) | [canonical_metrics.json](papers/humanizer-detection-coevolution/data/canonical_metrics.json) · [humanizereval_2026_12_19.json](papers/humanizer-detection-coevolution/data/humanizereval_2026_12_19.json) · [figures_humanizer.mjs](viz/figures_humanizer.mjs) |
-| **5** | **EcoRouter: Sub-30ms Unified Pre-Turn Routing, Adaptive Reasoning Effort, and Zero-LLM Generative Instant Replies on Partitioned Blackwell GPUs** *(Karsten Palmer)* | V1 (32 pp., 7 D3 v7 vector figs, 10 tables, 42 refs) | [![DOI](https://zenodo.org/badge/DOI/10.5281/zenodo.25643475.svg)](https://doi.org/10.5281/zenodo.25643475) | [PDF](papers/ecorouter-slm/Palmer-2026-EcoRouter-Pre-Turn-SLM-Routing-and-Sub-30ms-Serving.pdf) · [TeX](papers/ecorouter-slm/Palmer-2026-EcoRouter-Pre-Turn-SLM-Routing-and-Sub-30ms-Serving.tex) | [1-Page PDF](papers/ecorouter-slm/Palmer-2026-EcoRouter-Pre-Turn-SLM-Routing-and-Sub-30ms-Serving-1Page-Abstract.pdf) | [canonical_metrics.json](papers/ecorouter-slm/data/canonical_metrics.json) · [figures_ecorouter.mjs](viz/figures_ecorouter.mjs) |
-
-### Study Highlights
-
-- **Paper #1 — SOC 2 Type II Outcomes ([README](papers/soc2-type2-outcomes/README.md)):** Wildcard-DNS-sanitized (`324` union / `209` pooled false positives reclassified; `35` OneTrust cookie-banner matches excluded) evaluation across **4,435** unique domains (`25,485` reports, `5,673` external disclosure family rows, disjoint Oct 2026 holdout). Wave-adjusted Gelbach controls attenuate the findings gap to `−0.63 pp` (`p = 0.90`), while IPW disclosure engagement rises `+17.2 pp` (`25.9% → 43.1%`, `p = 0.0001`). Accessible `security.txt` is the sole posture cue linked to both lower findings (`−15.9 pp`) and higher engagement (`+22.6 pp`).
-- **Paper #2 — Industry Web Security Assessments ([README](papers/industry-web-vulnerabilities/README.md)):** Retrospective audit of **5,660** November 2026 AI-assisted web assessments (`4,488` two-hour lead, `1,172` 3.5-hour enterprise) separating outcome-blind standardization (`+18.2 pp`) from post-outcome `assessed_surface` collider conditioning (`+12.5 pp`), post-stratifying `240` blinded multi-LLM packets (`44.0% → 35.5% [32.2%, 38.8%]`), and mapping `n_eff >= 60` semantic micro-niches.
-- **Paper #3 — Patient Reviews & Drug Repurposing ([README](papers/drug-repurposing/README.md)):** Unified two-stage header-stripped deduplication across **501,411** raw reviews (`401,272` unique bodies → `397,223` clean), DuMouchel Gamma-Poisson EB-PRR walk-forward audit & Schuemie empirical null across **30** historical FDA expansions (`245` pre-approval pairs, `76` unique moieties), cross-platform replication (`ρ = 0.660`, `r = 0.750`), and active-moiety-isolated ML (`M1` AUC `0.796`, `+18.3%` Brier skill; chrono `M4` `0.796`).
-- **Paper #4 — Adversarial Style Transfer & AI Text Detection ([README](papers/humanizer-detection-coevolution/README.md)):** 195-iteration empirical and systems monograph grounded in **106,100** cached live GPTZero/Pangram API calls (`104,749` valid GZ5; `1,344` valid PG41), **257** strictly held-out live Morph Prism comparisons, **59,822** quote-verified `gpt-4.1` audits, **373** live serving requests, and StealthGPT Labs' Dec 19 SHA-256-verified `HumanizerEval` external audit (`24` tools, `7` detectors, `1,200` rewrites) where quantized `EcoHuman-1` ranks **#4/24 overall (`77.80`)**, **#1/24 readability (`75.6`)**, **#3/24 quality (`75.00`)** (#1 among tools >20% bypass), and **tied #1/24 factual consistency (`98.0%`)** on the 4-point Pareto frontier. Open defensive detector `EcoSlop-9B` (`DualDet-v3-9B`) reaches `0.9470` GZ5 AUC (`n = 33,127`) and beats paid Morph Prism on unseen humanized text (`0.9506` vs `0.8046` AUC, `p = 5.73e-4`; `87.7%` vs `56.1%` recall@5% FPR) at `18.8x` lower batched latency (`16.4 ms` vs `307.5 ms`), co-locating with NVFP4-PTQ `EcoHuman-1` on one Blackwell B300 GPU.
-- **Paper #5 — EcoRouter Pre-Turn SLM Routing & Serving ([README](papers/ecorouter-slm/README.md)):** Seven-generation (`v4.8.1–v7`) empirical and systems monograph on partitioned Blackwell B300 GPUs (`2x mig:2g.67gb`), plus a six-industry architectural blueprint extending pre-turn speculative routing to autonomous coding/tool AI agents (pre-searching repository files and MCP/API tool schemas ahead of frontier prefill), enterprise RAG, support, finance/legal, clinical EHR, and voice. Across **26** `v6.1` neural architectures (+1 TF-IDF) and `4B–30B-A3B` scaling, matched unified `v6.1 S2-8B` doubles `mmBERT-base` OOD search recall (`70.0%` vs `34.0%`, `p = 6.00e-10`) while 4B cascades incur `14–32` local-maps FPs vs `0` (`p = 2.94e-5`; `v7` hits `94.7%`, `p = 4.57e-16`), and dense `Qwen3-8B` beats `14B` on local-maps errors (`0/795` vs `8/801`, `p = 7.68e-3`) and `30B-A3B` by `1.88x` at C=8 in `9.5–9.6 GiB`. Across **27** B300 serving sweeps, static ModelOpt `FP8-QAT-v2` + `vLLM` linear Exact-TTT EAGLE-3 speeds active decode `2.91x` (`75.64 -> 25.97 ms`, `192.2 RPS`) over `SGLang` trees (`35.80 ms`, `134.5 RPS`) while exposing 4-bit collapse in `MXFP4` (`0/1,000`) and `NVFP4-PTQ` (`658/1,000`, `p = 1.04e-71`). Documents the live MIG cache/acceptance gap (`94.5% -> 29.2%`, `4.69 -> 2.30`), `v7` zero-LLM generative instant replies (`38.9 ms` greet, `77.3 ms` fact, `0/65` safety FP, `128/130` EN vs `42/45` non-EN blind Opus 5.5 pass), a `41,402`-turn zero-failure bake (`p95 115 -> 83 ms`), and a `56.0%` (`241/430`) downstream resolver drop audit.
-
-## Public Open-Weights Releases (Paper #4)
-
-| Model | Hugging Face Repository | Format / Footprint | License |
+| Paper | Area | Artifacts | Zenodo DOI |
 | :--- | :--- | :--- | :--- |
-| **`EcoHuman-1`** (`Humanizer-v195b-NVFP4`) | [ecogpt/humanizer-v195b-nvfp4](https://huggingface.co/ecogpt/humanizer-v195b-nvfp4) | 122.6B dense NVFP4+FP8 hybrid (`79.64 GiB` / `85.51 GB`, `486.0 tok/s`, ships `chat_template.jinja`) | **Mistral Research License (MRL-0.1)** (non-commercial research unless separately licensed) |
-| **`EcoSlop-9B`** (`DualDet-v3-9B`) | [ecogpt/dualdet-v3-9b](https://huggingface.co/ecogpt/dualdet-v3-9b) | `587 MB` rank-32 LoRA + `MultiScalePool` + 3 heads + OOF Platt `meta.json` + standalone FP8 `detector.py` (`9.41 GB` weights, `13.28 GB` peak VRAM) | **EcoGPT Attribution License v1.0** (commercial & non-commercial use with attribution; adapts Apache-2.0 `Qwen/Qwen3.5-9B-Base`) |
+| **[#5 EcoRouter: Sub-30ms Unified Pre-Turn Routing, Adaptive Reasoning Effort, and Zero-LLM Generative Instant Replies on Partitioned Blackwell GPUs](#5-ecorouter)**<br><sub>Karsten Palmer · EcoGPT Research · 32 pp., 7 figures, 10 tables · Under review at JMLR</sub> | ML Systems | [PDF](papers/ecorouter-slm/Palmer-2026-EcoRouter-Pre-Turn-SLM-Routing-and-Sub-30ms-Serving.pdf) · [1-Page](papers/ecorouter-slm/Palmer-2026-EcoRouter-Pre-Turn-SLM-Routing-and-Sub-30ms-Serving-1Page-Abstract.pdf) · [TeX](papers/ecorouter-slm/Palmer-2026-EcoRouter-Pre-Turn-SLM-Routing-and-Sub-30ms-Serving.tex) · [README](papers/ecorouter-slm/README.md) | [`10.5281/zenodo.25643475`](https://doi.org/10.5281/zenodo.25643475) |
+| **[#4 Co-Evolution of Fidelity-Preserving Adversarial Style Transfer and Multi-Head AI Text Detection](#4-adversarial-style-transfer-and-ai-text-detection)**<br><sub>Karsten Palmer · EcoGPT Research · 38 pp., 9 figures, 12 tables · Under review at JMLR</sub> | Adversarial NLP | [PDF](papers/humanizer-detection-coevolution/Palmer-2026-Adversarial-Style-Transfer-and-AI-Text-Detection.pdf) · [1-Page](papers/humanizer-detection-coevolution/Palmer-2026-Adversarial-Style-Transfer-and-AI-Text-Detection-1Page-Abstract.pdf) · [TeX](papers/humanizer-detection-coevolution/Palmer-2026-Adversarial-Style-Transfer-and-AI-Text-Detection.tex) · [README](papers/humanizer-detection-coevolution/README.md) | [`10.5281/zenodo.25583100`](https://doi.org/10.5281/zenodo.25583100) |
+| **[#3 Can Patient Reviews Predict New Uses for Existing Drugs?](#3-patient-reviews-and-drug-repurposing)**<br><sub>Karsten Palmer, Nickita Khylkouski · Sequoia High School · 19 pp., 6 figures · Under review at JAMIA · Submitted to arXiv (`q-bio.QM`)</sub> | Pharmacoepidemiology | [PDF](papers/drug-repurposing/Palmer-Khylkouski-2026-Patient-Reviews-Drug-Repurposing.pdf) · [1-Page](papers/drug-repurposing/Palmer-Khylkouski-2026-Patient-Reviews-Drug-Repurposing-1Page-Abstract.pdf) · [TeX](papers/drug-repurposing/Palmer-Khylkouski-2026-Patient-Reviews-Drug-Repurposing.tex) · [README](papers/drug-repurposing/README.md) | [`10.5281/zenodo.25583094`](https://doi.org/10.5281/zenodo.25583094) |
+| **[#1 Does a Public Trust-Center SOC 2 Type II Claim Predict Fewer Web Vulnerabilities or Stronger Disclosure Intake?](#1-soc-2-type-ii-and-web-security)**<br><sub>Karsten Palmer, Nickita Khylkouski · Peak Security · 17 pp., 6 figures · Under review at Computers & Security</sub> | Web Security | [PDF](papers/soc2-type2-outcomes/Palmer-Khylkouski-2026-SOC2-Type-II-Web-Security.pdf) · [1-Page](papers/soc2-type2-outcomes/Palmer-Khylkouski-2026-SOC2-Type-II-Web-Security-1Page-Abstract.pdf) · [TeX](papers/soc2-type2-outcomes/Palmer-Khylkouski-2026-SOC2-Type-II-Web-Security.tex) · [README](papers/soc2-type2-outcomes/README.md) | [`10.5281/zenodo.25583081`](https://doi.org/10.5281/zenodo.25583081) |
+| **[#2 Comparing Industries in Automated Web Security Assessments](#2-industry-web-security-assessments)**<br><sub>Nickita Khylkouski, Karsten Palmer · Peak Security · 14 pp., 4 figures · Under review at Computers & Security</sub> | Web Security | [PDF](papers/industry-web-vulnerabilities/Khylkouski-Palmer-2026-Industry-Web-Security-Assessments.pdf) · [1-Page](papers/industry-web-vulnerabilities/Khylkouski-Palmer-2026-Industry-Web-Security-Assessments-1Page-Abstract.pdf) · [TeX](papers/industry-web-vulnerabilities/Khylkouski-Palmer-2026-Industry-Web-Security-Assessments.tex) · [README](papers/industry-web-vulnerabilities/README.md) | [`10.5281/zenodo.25583092`](https://doi.org/10.5281/zenodo.25583092) |
+
+---
+
+## Open Weights
+
+Public checkpoints released alongside Paper #4 on Hugging Face:
+
+| Model | Hugging Face | Footprint & Speed | License |
+| :--- | :--- | :--- | :--- |
+| **`EcoHuman-1`** (`Humanizer-v195b-NVFP4`) | [`ecogpt/humanizer-v195b-nvfp4`](https://huggingface.co/ecogpt/humanizer-v195b-nvfp4) | 122.6B dense NVFP4+FP8 hybrid · `79.64 GiB` · `486.0 tok/s` on B300 · ships `chat_template.jinja` | Mistral Research License (`MRL-0.1`) |
+| **`EcoSlop-9B`** (`DualDet-v3-9B`) | [`ecogpt/dualdet-v3-9b`](https://huggingface.co/ecogpt/dualdet-v3-9b) | `587 MB` rank-32 LoRA + `MultiScalePool` + 3 heads + standalone FP8 `detector.py` · `9.41 GB` weights · `16.4 ms` batched p50 | EcoGPT Attribution License v1.0 |
+
+---
+
+## Highlights
+
+### #5 EcoRouter
+
+<sub>Karsten Palmer · EcoGPT Research · V1 (32 pp., 7 figures, 10 tables, 42 refs) · [Full PDF](papers/ecorouter-slm/Palmer-2026-EcoRouter-Pre-Turn-SLM-Routing-and-Sub-30ms-Serving.pdf) · [1-Page Abstract](papers/ecorouter-slm/Palmer-2026-EcoRouter-Pre-Turn-SLM-Routing-and-Sub-30ms-Serving-1Page-Abstract.pdf) · [Paper README](papers/ecorouter-slm/README.md) · [Metrics JSON](papers/ecorouter-slm/data/canonical_metrics.json) · [Zenodo DOI](https://doi.org/10.5281/zenodo.25643475)</sub>
+
+- **Architecture and scaling (26 neural routers + 4B to 30B-A3B):** Unified `v6.1 S2-8B` doubles `mmBERT-base` out-of-distribution search recall (`70.0%` vs `34.0%`, `p = 6.00e-10`; `v7` hits `94.7%`, `p = 4.57e-16`), eliminates 4B cascade local-maps false positives (`0` vs `14-32`, `p = 2.94e-5`), beats `14B` on local-maps errors (`0/795` vs `8/801`), and outperforms `30B-A3B` by `1.88x` at `C=8` in `9.5-9.6 GiB`.
+- **Blackwell B300 serving (27 sweeps + live MIG telemetry):** Static ModelOpt `FP8-QAT-v2` with `vLLM` linear Exact-TTT EAGLE-3 speeds active decode `2.91x` vs BF16 without speculation (`75.64 -> 25.97 ms`, `192.2 RPS`), beats SGLang trees (`35.80 ms`, `134.5 RPS`), and exposes 4-bit collapse in `MXFP4` (`0/1,000`) and `NVFP4-PTQ` (`658/1,000`, `p = 1.04e-71`). Live `2x mig:2g.67gb` telemetry exposes the offline-to-prod cache gap (`94.5% -> 29.2%`, accept len `4.69 -> 2.30`), motivating `k=3` in `v7`.
+- **Zero-LLM instant replies and production bake:** `v7` drafts greetings in `38.9 ms` GPU and factual answers in `77.3 ms` GPU (`0/65` safety FP, `128/130` EN vs `42/45` non-EN blind Opus 5.5 pass). Live `v6.5` served `41,402` turns with `0` failures (`p95 115 -> 83 ms`), paired with a `56.0%` (`241/430`) downstream resolver drop audit and a six-industry extension to AI coding/tool agents, RAG, support, finance/legal, clinical EHR, and voice.
+
+![EcoRouter Figure 1: Parallel Edge-to-GPU Pre-Turn Routing and Critical-Path Timing](papers/ecorouter-slm/figures/fig1_architecture_overlap.png)
+
+<details>
+<summary>More EcoRouter figures (6)</summary>
+
+**Figure 5: Quantization, Speculative Decoding, and Live MIG Telemetry on B300**
+![EcoRouter Figure 5: Quantization and Serving Co-Design](papers/ecorouter-slm/figures/fig5_quantization_serving_codesign.png)
+
+**Figure 2: 26-Architecture Exploration and 4B to 30B-A3B Scaling**
+![EcoRouter Figure 2: Architecture Exploration](papers/ecorouter-slm/figures/fig2_architecture_exploration.png)
+
+**Figure 3: Seven-Generation Evolution (v4.8.1 to v7)**
+![EcoRouter Figure 3: Generation Evolution](papers/ecorouter-slm/figures/fig3_generation_evolution.png)
+
+**Figure 4: Training Flywheel and Calibration Pipeline**
+![EcoRouter Figure 4: Training Flywheel Pipeline](papers/ecorouter-slm/figures/fig4_training_flywheel_pipeline.png)
+
+**Figure 6: v7 Zero-LLM Generative Instant Reply Audit**
+![EcoRouter Figure 6: v7 Generative Reply Audit](papers/ecorouter-slm/figures/fig6_v7_generative_reply_audit.png)
+
+**Figure 7: Production Bake, Isolate OOM, and Resolver Drop Postmortems**
+![EcoRouter Figure 7: Production Systems Postmortems](papers/ecorouter-slm/figures/fig7_production_systems_postmortems.png)
+
+</details>
+
+---
+
+### #4 Adversarial Style Transfer and AI Text Detection
+
+<sub>Karsten Palmer · EcoGPT Research · V3 (38 pp., 9 figures, 12 tables, 43 refs) · [Full PDF](papers/humanizer-detection-coevolution/Palmer-2026-Adversarial-Style-Transfer-and-AI-Text-Detection.pdf) · [1-Page Abstract](papers/humanizer-detection-coevolution/Palmer-2026-Adversarial-Style-Transfer-and-AI-Text-Detection-1Page-Abstract.pdf) · [Paper README](papers/humanizer-detection-coevolution/README.md) · [EcoHuman-1](https://huggingface.co/ecogpt/humanizer-v195b-nvfp4) · [EcoSlop-9B](https://huggingface.co/ecogpt/dualdet-v3-9b) · [Zenodo DOI](https://doi.org/10.5281/zenodo.25583100)</sub>
+
+- **Independent external validation (`HumanizerEval`, 24 tools, 7 detectors, 1,200 rewrites):** On StealthGPT Labs' SHA-256-verified Dec 19 benchmark, single-pass quantized `EcoHuman-1` is the sole open-weights model among 24 tools, ranking **#4/24 overall (`77.80`)**, **#1/24 readability (`75.6`)**, **#3/24 quality (`75.00`; #1 above 20% bypass)**, and **tied #1/24 factual consistency (`98.0%`)**, beating `Emulate` by `+15.42` quality (`48/50` wins, `p = 2.27e-12`) with `100%` Copyleaks and `98%` Winston zero-shot transfer.
+- **Capacity law, alignment cures, and detector forensics (106,093 valid live calls, 59,822 audits):** Dense `122.6B` capacity breaks the sparse MoE factual ceiling (`57.3-60.4% -> 87.5%`), cuts Matched-27 hallucinations `11.0x` vs `emulate.so` (`40.7% -> 3.7%`, `+51.9 pp` facts, `3.4x` All-4 Joint), cures DPO `[sic]` spillover (`57/112 -> 0/112`, `p = 1.39e-17`), and isolates GPTZero post-2021 date and `MEMO` header shortcuts (`88.96%` extreme bimodality; 11-genre Fisher `p = 5.63e-6`).
+- **Open defensive detector (`EcoSlop-9B` / `DualDet-v3-9B`) vs paid Morph Prism (`n = 257`):** Reaches `0.9470` held-out GZ5 AUC (`n = 33,127`) and decisively beats paid Morph Prism on unseen humanized text (`0.9506` vs `0.8046` AUC, `p = 5.73e-4`; `87.7%` vs `56.1%` recall at 5% FPR) at `18.8x` lower batched latency (`16.4 ms` vs `307.5 ms`), co-locating with `NVFP4-PTQ` `EcoHuman-1` on one Blackwell B300 GPU.
+
+![Paper 4 Figure 9: Independent 24-Tool, 7-Detector HumanizerEval External Benchmark](papers/humanizer-detection-coevolution/figures/fig_9_humanizereval_external.png)
+
+<details>
+<summary>More Adversarial Style Transfer & Detection figures (8)</summary>
+
+**Figure 1: 195-Iteration Fidelity-Stealth Frontier and Matched Commercial Comparison**
+![Paper 4 Figure 1: Pareto Trajectory](papers/humanizer-detection-coevolution/figures/fig_1_pareto_trajectory.png)
+
+**Figure 7: Open-Weights DualDet-v3-9B vs Paid Morph Prism (n = 257)**
+![Paper 4 Figure 7: Morph Prism Head-to-Head](papers/humanizer-detection-coevolution/figures/fig_7_prism_head_to_head.png)
+
+**Figure 2: Active-Parameter Capacity Law (2B to 122.6B) and Short-Passage Trap**
+![Paper 4 Figure 2: Capacity Scaling](papers/humanizer-detection-coevolution/figures/fig_2_capacity_scaling.png)
+
+**Figure 3: Four Alignment Pathologies and Surgical Fixes**
+![Paper 4 Figure 3: Alignment Pathologies](papers/humanizer-detection-coevolution/figures/fig_3_alignment_pathologies.png)
+
+**Figure 4: Quote-Verified Error Anatomy (59,822 Audits)**
+![Paper 4 Figure 4: Error Anatomy](papers/humanizer-detection-coevolution/figures/fig_4_error_anatomy.png)
+
+**Figure 5: Commercial Detector Bimodality, Minimal-Pair Probes, and 11-Genre Matrix**
+![Paper 4 Figure 5: Detector Shortcuts](papers/humanizer-detection-coevolution/figures/fig_5_detector_shortcuts.png)
+
+**Figure 6: DualDet-v3-9B Scaling and Calibration (n = 33,127)**
+![Paper 4 Figure 6: DualDet-v3 Scaling](papers/humanizer-detection-coevolution/figures/fig_6_dualdet_v3_scaling.png)
+
+**Figure 8: Blackwell B300 Co-Location (NVFP4-PTQ + FP8 W8A16) and Live Telemetry**
+![Paper 4 Figure 8: Blackwell Quantization](papers/humanizer-detection-coevolution/figures/fig_8_blackwell_quantization.png)
+
+</details>
+
+---
+
+### #3 Patient Reviews and Drug Repurposing
+
+<sub>Karsten Palmer, Nickita Khylkouski · Sequoia High School · V2 (19 pp., 6 figures, 32 refs) · Submitted to arXiv (`q-bio.QM`) · [Full PDF](papers/drug-repurposing/Palmer-Khylkouski-2026-Patient-Reviews-Drug-Repurposing.pdf) · [1-Page Abstract](papers/drug-repurposing/Palmer-Khylkouski-2026-Patient-Reviews-Drug-Repurposing-1Page-Abstract.pdf) · [Paper README](papers/drug-repurposing/README.md) · [Results JSON](papers/drug-repurposing/v2_flagship/v2_canonical_results.json) · [Zenodo DOI](https://doi.org/10.5281/zenodo.25583094)</sub>
+
+- **Clean multi-platform corpus (501,411 raw to 397,223 clean reviews):** Two-stage header-stripped deduplication across Drugs.com, WebMD, and Erowid (2000-2026) removes cross-drug duplicates, `4,048` HTML pagination/concatenation artifacts, and `1` impossible pre-launch timestamp while preserving earliest publication dates.
+- **Perceptibility boundary across 30 FDA expansions (245 pre-approval pairs, 76 active moieties):** Using strictly non-target-condition pre-approval reviews and DuMouchel Gamma-Poisson EB-PRR persistence checks, organic narratives alert on `4/21` perceptible expansions (`3/4` pre-Phase-3; control FAR `5.3%`, `p = 0.0470`) and combined channels reach `8/21` (`9.9%` FAR, `p = 0.0023`), vs `0/9` silent organ/CV/renal endpoints.
+- **Cross-platform replication and moiety-isolated ML:** Non-target EB-PRR signals replicate independently across Drugs.com and WebMD (`n = 23`, Spearman `rho = 0.660`, `p = 0.0006`; Pearson `r = 0.750`). Active-moiety-grouped five-fold CV reaches ROC-AUC `0.796` (`+18.3%` Brier skill; chronological 2016-2023 ensemble `0.796`).
+
+![Paper 3 Figure 2: Patient-Perceptible vs Organ Endpoints and Pre-FDA Lead Times](papers/drug-repurposing/figures/fig_v2_2_perceptibility_and_leadtime.png)
+
+<details>
+<summary>More Drug Repurposing figures (5)</summary>
+
+**Figure 1: Unified Deduplication Flow and Platform Timeline**
+![Paper 3 Figure 1: Corpus Flow and Timeline](papers/drug-repurposing/figures/fig_v2_1_corpus_flow_and_timeline.png)
+
+**Figure 3: Balanced Event-Study Discontinuity (-12Q to +8Q) and Spillover**
+![Paper 3 Figure 3: Event Study and Spillover](papers/drug-repurposing/figures/fig_v2_3_event_study_and_spillover.png)
+
+**Figure 4: Polarity Trap Filtering and Drugs.com vs WebMD Replication**
+![Paper 3 Figure 4: Polarity Trap and Replication](papers/drug-repurposing/figures/fig_v2_4_polarity_trap_and_replication.png)
+
+**Figure 5: Active-Moiety-Isolated ML Benchmark and Signal Capture**
+![Paper 3 Figure 5: Nested Prediction and Capture](papers/drug-repurposing/figures/fig_v2_5_nested_prediction_and_capture.png)
+
+**Figure 6: 14 Pre-Specified Off-Label Hypotheses and Semantic Map**
+![Paper 3 Figure 6: Off-Label Frontier and Semantic Map](papers/drug-repurposing/figures/fig_v2_6_offlabel_frontier_and_semantic_map.png)
+
+</details>
+
+---
+
+### #1 SOC 2 Type II and Web Security
+
+<sub>Karsten Palmer, Nickita Khylkouski · Peak Security · V3 (17 pp., 6 figures, 29 refs) · [Full PDF](papers/soc2-type2-outcomes/Palmer-Khylkouski-2026-SOC2-Type-II-Web-Security.pdf) · [1-Page Abstract](papers/soc2-type2-outcomes/Palmer-Khylkouski-2026-SOC2-Type-II-Web-Security-1Page-Abstract.pdf) · [Paper README](papers/soc2-type2-outcomes/README.md) · [Results JSON](papers/soc2-type2-outcomes/v2_flagship/v2_canonical_results.json) · [Zenodo DOI](https://doi.org/10.5281/zenodo.25583081)</sub>
+
+- **Wildcard-DNS-sanitized population:** Links `25,485` Peak Security assessment reports and `5,673` external disclosure records (`3,237` unique contacted organizations, `157` bounty awards) to a Dec 2026 outcome-blind HTTP/DNS audit of `4,435` apex domains, sanitizing `522` wildcard-DNS domains (`324` union / `209` pooled false positives) and `35` OneTrust cookie-banner matches.
+- **Web vulnerability findings attenuate near zero:** A modest November contrast (`36.5%` vs `46.2%`, `-9.7 pp`, `q = 0.087`) fails to replicate in the disjoint October holdout (`+4.8 pp`, `p = 0.59`) and attenuates to `-5.5 pp` pooled (`p = 0.16`) and `-0.63 pp` (`p = 0.90`) under wave-adjusted Gelbach controls (`AUC 0.505` OOD for SOC 2 tiers alone).
+- **Disclosure intake separates strongly, while `security.txt` leads both axes:** IPW disclosure engagement rises `+17.2 pp` (`25.9% -> 43.1%`, `p = 0.0001`; `+16.4 pp` with timing/operator/severity controls) and closure more than doubles (`4.8% -> 10.9%`). Accessible `security.txt` is the sole posture signal linked to both fewer findings (`-15.9 pp`) and higher intake (`+22.6 pp`).
+
+![Paper 1 Figure 6: Joint Posture Quadrant, Closure Funnel, and Bounty Lorenz Curve](papers/soc2-type2-outcomes/figures/fig_v2_6_joint_quadrant_and_bounty_funnel.png)
+
+<details>
+<summary>More SOC 2 Type II figures (5)</summary>
+
+**Figure 1: Study Population, Waves, and Wildcard-DNS Sanitization**
+![Paper 1 Figure 1: Population and Timing](papers/soc2-type2-outcomes/figures/fig_v2_1_population_and_timing.png)
+
+**Figure 2: Public Attestation Tiers and Trust-Center Platforms**
+![Paper 1 Figure 2: Attestation and Vendors](papers/soc2-type2-outcomes/figures/fig_v2_2_attestation_and_vendors.png)
+
+**Figure 3: Ascertainment Interaction and Gelbach Decomposition**
+![Paper 1 Figure 3: Gelbach Decomposition](papers/soc2-type2-outcomes/figures/fig_v2_3_ascertainment_interaction_gelbach.png)
+
+**Figure 4: Disclosure Engagement Survival and Manski Speed Bounds**
+![Paper 1 Figure 4: Handling Survival and Manski](papers/soc2-type2-outcomes/figures/fig_v2_4_handling_survival_and_manski.png)
+
+**Figure 5: Nested Out-of-Distribution Prediction and Calibration**
+![Paper 1 Figure 5: Prediction Calibration](papers/soc2-type2-outcomes/figures/fig_v2_5_nested_prediction_calibration.png)
+
+</details>
+
+---
+
+### #2 Industry Web Security Assessments
+
+<sub>Nickita Khylkouski, Karsten Palmer · Peak Security · V4 (14 pp., 4 figures, 24 refs) · [Full PDF](papers/industry-web-vulnerabilities/Khylkouski-Palmer-2026-Industry-Web-Security-Assessments.pdf) · [1-Page Abstract](papers/industry-web-vulnerabilities/Khylkouski-Palmer-2026-Industry-Web-Security-Assessments-1Page-Abstract.pdf) · [Paper README](papers/industry-web-vulnerabilities/README.md) · [Results JSON](papers/industry-web-vulnerabilities/v4_definitive/v4_canonical_results.json) · [Zenodo DOI](https://doi.org/10.5281/zenodo.25583092)</sub>
+
+- **Two-cohort measurement across 10 verticals (5,660 assessments):** High/Critical report yield was `+21.5 pp` higher in Real Estate & Hospitality (`57.7%`) than Finance & Insurance (`36.2%`) across `4,488` two-hour lead runs and `+14.7 pp` (`42.4%` vs `27.7%`) across `1,172` 3.5-hour enterprise runs.
+- **Outcome-blind standardization vs post-outcome collider bias:** Direct standardization on outcome-blind homepage archetype and achieved access retains `+18.2 pp` (`95% CI [9.4, 24.8]`), whereas conditioning on report-derived `assessed_surface` (a post-outcome collider with `60%` transcript concordance) compresses the contrast to `+12.5 pp`.
+- **Blinded archive audit and intra-sector micro-niches:** Post-stratifying `240` blinded multi-LLM packets adjusts lead yield from `44.0%` to `35.5%` (`95% CI [32.2%, 38.8%]`, `7.1 pp` inter-reviewer gap). `384`-d business embeddings reveal `35-38 pp` spreads inside single verticals (Public REITs `29.5%` vs PropTech SaaS `65.1%`).
+
+![Paper 2 Figure 1: Reported High or Critical Yield Across Ten Industries](papers/industry-web-vulnerabilities/figures/industry-by-cohort.png)
+
+<details>
+<summary>More Industry Web Security figures (3)</summary>
+
+**Figure 4: 384-D Business Embedding Landscape and 27 Semantic Micro-Niches**
+![Paper 2 Figure 4: Business Description Map](papers/industry-web-vulnerabilities/figures/business-description-map.png)
+
+**Figure 2: Outcome-Blind Standardization vs Post-Outcome Collider Gap**
+![Paper 2 Figure 2: Paired Sector Gap](papers/industry-web-vulnerabilities/figures/paired-sector-gap.png)
+
+**Figure 3: Blinded Multi-LLM Archive Audit and Reviewer Sensitivity**
+![Paper 2 Figure 3: Reviewer Comparison](papers/industry-web-vulnerabilities/figures/reviewer-comparison.png)
+
+</details>
+
+---
+
+## Repository Structure
+
+```text
+.
+├── papers/
+│   ├── ecorouter-slm/                     # Paper #5: PDF, 1-page abstract, TeX, 7 figures, canonical JSON
+│   ├── humanizer-detection-coevolution/   # Paper #4: PDF, 1-page abstract, TeX, 9 figures, metrics & HumanizerEval JSON
+│   ├── drug-repurposing/                  # Paper #3: PDF, 1-page abstract, TeX, 6 figures, codebooks, scripts
+│   ├── soc2-type2-outcomes/               # Paper #1: PDF, 1-page abstract, TeX, 6 figures, codebooks, scripts
+│   └── industry-web-vulnerabilities/      # Paper #2: PDF, 1-page abstract, TeX, 4 figures, codebooks, scripts
+├── viz/                                   # Shared D3 v7 lossless vector figure pipeline (PDF + 3x PNG)
+├── scripts/                               # LaTeX renderer and public drug-corpus fetch helpers
+├── CITATION.cff                           # Machine-readable GitHub citation metadata
+├── references.bib                         # Ready-to-paste BibTeX for all five papers
+├── DATA_ACCESS.md                         # Public release boundaries and controlled-access protocol
+└── LICENSE                                # CC BY 4.0 (papers/figures) · MIT (code)
+```
+
+---
 
 ## Reproducing Figures and PDFs
 
-All D3 v7 lossless vector figures bind directly to the frozen canonical JSON aggregates included in this repository:
+Every D3 v7 lossless vector figure binds directly to the frozen canonical JSON aggregates in this repository:
 
 ```bash
 # Install JS figure dependencies once
 cd viz && bun install --frozen-lockfile && cd ..
 
-# Regenerate all 7 Paper #5 (EcoRouter) figures from canonical_metrics.json
+# Paper #5 (EcoRouter): 7 vector figures
 bun viz/figures_ecorouter.mjs
 uv run --with playwright python3 viz/export.py viz/.tmp/ecorouter/manifest.json
 
-# Regenerate all 9 Paper #4 figures from canonical_metrics.json + humanizereval_2026_12_19.json
+# Paper #4 (Adversarial Style Transfer & Detection): 9 vector figures
 bun viz/figures_humanizer.mjs
 uv run --with playwright python3 viz/export.py viz/.tmp/humanizer/manifest.json
 
-# Verify SHA-256 integrity of StealthGPT Labs' public HumanizerEval (2026-12-19) release
+# Verify SHA-256 integrity of StealthGPT Labs' HumanizerEval (2026-12-19) release
 python3 papers/humanizer-detection-coevolution/scripts/extract_humanizereval_metrics.py
 
-# Regenerate Papers #1-#3 vector figures from their frozen canonical JSON aggregates
+# Papers #1-#3: 16 vector figures
 bun viz/figures_soc2.mjs && uv run --with playwright python3 viz/export.py viz/.tmp/soc2/manifest.json
 bun viz/figures_industry.mjs && uv run --with playwright python3 viz/export.py viz/.tmp/industry/manifest.json
 bun viz/figures_drug.mjs && uv run --with playwright python3 viz/export.py viz/.tmp/drug/manifest.json
 ```
 
-Compile any LaTeX manuscript to PDF with `tectonic`:
+Compile any LaTeX manuscript with `tectonic`:
 
 ```bash
 tectonic -X compile papers/ecorouter-slm/Palmer-2026-EcoRouter-Pre-Turn-SLM-Routing-and-Sub-30ms-Serving.tex   --outdir papers/ecorouter-slm
 ```
 
+---
+
 ## Citation
 
-Machine-readable citation metadata is provided in [CITATION.cff](CITATION.cff) and ready-to-paste BibTeX entries for all five papers are provided in [references.bib](references.bib).
+Use GitHub's **Cite this repository** sidebar ([CITATION.cff](CITATION.cff)) or copy directly from [references.bib](references.bib).
 
-## Licensing
+<details>
+<summary>BibTeX entries for all five papers</summary>
 
-- **Manuscripts, abstracts, figures, and documentation:** [CC BY 4.0](LICENSE)
-- **Analysis, figure-generation, and build scripts:** [MIT License](LICENSE)
-- **Open-weights models on Hugging Face:** `EcoHuman-1` under **Mistral Research License (MRL-0.1)**; `EcoSlop-9B` under **EcoGPT Attribution License v1.0** (see [LICENSE](LICENSE))
+```bibtex
+@misc{palmer2026ecorouter,
+  title        = {EcoRouter: Sub-30ms Unified Pre-Turn Routing, Adaptive Reasoning Effort, and Zero-LLM Generative Instant Replies on Partitioned Blackwell GPUs},
+  author       = {Palmer, Karsten},
+  year         = {2026},
+  month        = dec,
+  publisher    = {Zenodo},
+  doi          = {10.5281/zenodo.25643475},
+  url          = {https://doi.org/10.5281/zenodo.25643475}
+}
+
+@misc{palmer2026coevolution,
+  title        = {Co-Evolution of Fidelity-Preserving Adversarial Style Transfer and Multi-Head AI Text Detection: Scaling Laws, Alignment Pathologies, Commercial Forensics, and Mixed-Precision Deployment},
+  author       = {Palmer, Karsten},
+  year         = {2026},
+  month        = dec,
+  publisher    = {Zenodo},
+  doi          = {10.5281/zenodo.25583100},
+  url          = {https://doi.org/10.5281/zenodo.25583100}
+}
+
+@misc{palmer2026drugrepurposing,
+  title        = {Can Patient Reviews Predict New Uses for Existing Drugs? A Temporal Benchmark Across 397,223 Deduplicated Multi-Platform Medication Reviews},
+  author       = {Palmer, Karsten and Khylkouski, Nickita},
+  year         = {2026},
+  month        = dec,
+  publisher    = {Zenodo},
+  doi          = {10.5281/zenodo.25583094},
+  url          = {https://doi.org/10.5281/zenodo.25583094}
+}
+
+@misc{palmer2026soc2,
+  title        = {Does a Public Trust-Center SOC 2 Type II Claim Predict Fewer Web Vulnerabilities or Stronger Disclosure Intake?},
+  author       = {Palmer, Karsten and Khylkouski, Nickita},
+  year         = {2026},
+  month        = dec,
+  publisher    = {Zenodo},
+  doi          = {10.5281/zenodo.25583081},
+  url          = {https://doi.org/10.5281/zenodo.25583081}
+}
+
+@misc{khylkouski2026industry,
+  title        = {Comparing Industries in Automated Web Security Assessments: Measurement, Standardization, and Blinded Archive Audit},
+  author       = {Khylkouski, Nickita and Palmer, Karsten},
+  year         = {2026},
+  month        = dec,
+  publisher    = {Zenodo},
+  doi          = {10.5281/zenodo.25583092},
+  url          = {https://doi.org/10.5281/zenodo.25583092}
+}
+```
+
+</details>
+
+---
+
+## Licensing & Data Access
+
+| Artifact | Terms |
+| :--- | :--- |
+| Manuscripts, 1-page abstracts, figures, aggregates, docs | [CC BY 4.0](LICENSE) |
+| Analysis, figure-generation, and build scripts | [MIT License](LICENSE) |
+| `EcoHuman-1` / `EcoSlop-9B` weights on Hugging Face | `MRL-0.1` / `EcoGPT Attribution License v1.0` ([LICENSE](LICENSE)) |
+
+Raw third-party review shards and restricted assessment snapshots are excluded from this public release; see [DATA_ACCESS.md](DATA_ACCESS.md) for data-access boundaries and controlled-access verification.
