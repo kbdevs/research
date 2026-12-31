@@ -2,7 +2,7 @@
 
 # Paper #6: Preemptive Prompting: On-Device Keystroke and Cursor Prediction for Pre-Send Speculative Execution in Production LLM Serving
 
-**Karsten Palmer** (me@karstenpalmer.com) · **EcoGPT Research** · December 2026 · Preprint V1 · [Zenodo 10.5281/zenodo.25841019](https://doi.org/10.5281/zenodo.25841019)
+**Karsten Palmer** (me@karstenpalmer.com) · **EcoGPT Research** · December 2026 · Under review at JMLR · [Zenodo 10.5281/zenodo.25841019](https://doi.org/10.5281/zenodo.25841019)
 
 [Full PDF (24 pp.)](Palmer-2026-Preemptive-Prompting-Speculative-LLM-Serving.pdf) · [1-Page Abstract](Palmer-2026-Preemptive-Prompting-Speculative-LLM-Serving-1Page-Abstract.pdf) · [LaTeX Source](Palmer-2026-Preemptive-Prompting-Speculative-LLM-Serving.tex) · [Metrics JSON](data/canonical_metrics.json) · [Zenodo 10.5281/zenodo.25841019](https://doi.org/10.5281/zenodo.25841019)
 
