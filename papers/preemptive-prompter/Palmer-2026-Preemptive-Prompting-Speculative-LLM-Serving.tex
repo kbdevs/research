@@ -1,0 +1,784 @@
+\ifx\XeTeXrevision\undefined\ifx\directlua\undefined\pdfoutput=1\fi\fi
+\documentclass[11pt,letterpaper]{article}
+\usepackage[top=0.92in,bottom=0.92in,left=0.95in,right=0.95in,headheight=21pt,headsep=16pt,footskip=24pt]{geometry}
+\usepackage{iftex}
+\ifPDFTeX
+  \usepackage[T1]{fontenc}
+  \usepackage[utf8]{inputenc}
+  \usepackage{lmodern}
+  \usepackage{XCharter}
+  \usepackage[scale=0.88]{tgheros}
+\else
+  \usepackage{fontspec}
+  \setmainfont{XCharter-Roman.otf}[
+    BoldFont = XCharter-Bold.otf,
+    ItalicFont = XCharter-Italic.otf,
+    BoldItalicFont = XCharter-BoldItalic.otf,
+  ]
+  \setsansfont{texgyreheros-regular.otf}[
+    Scale = 0.88,
+    BoldFont = texgyreheros-bold.otf,
+    ItalicFont = texgyreheros-italic.otf,
+  ]
+  \setmonofont{lmmono10-regular.otf}[Scale = 0.88]
+\fi
+\usepackage{microtype}
+\usepackage{amsmath,amssymb}
+\usepackage{graphicx}
+\usepackage{booktabs}
+\usepackage{tabularx}
+\usepackage{array}
+\newcolumntype{L}{>{\raggedright\arraybackslash}X}
+\usepackage{xcolor}
+\usepackage{caption}
+\usepackage{fancyhdr}
+\usepackage[nobottomtitles*]{titlesec}
+\usepackage{enumitem}
+\usepackage{float}
+\usepackage{cite}
+\usepackage[colorlinks=true,linkcolor=inkblack,citecolor=inkblack,urlcolor=mutedgray]{hyperref}
+\usepackage{xurl}
+\hypersetup{
+  pdftitle={Preemptive Prompting: On-Device Keystroke and Cursor Prediction for Pre-Send Speculative Execution in Production LLM Serving},
+  pdfauthor={Karsten Palmer},
+  pdfkeywords={speculative execution, LLM serving, time to first token, keystroke prediction, cursor kinematics, load-adaptive queueing, on-device GRU, semantic equivalence, pre-send execution}
+}
+
+% Strict black & greyscale document typography (embedded figures retain full color)
+\definecolor{inkblack}{gray}{0.0}
+\definecolor{mutedgray}{gray}{0.32}
+\definecolor{rulegray}{gray}{0.76}
+
+\color{inkblack}
+\linespread{1.07}
+\setlength{\parskip}{4.0pt}
+\setlength{\parindent}{0pt}
+\setlength{\emergencystretch}{2.0em}
+\clubpenalty=10000
+\widowpenalty=10000
+\displaywidowpenalty=10000
+
+% Section typography (crisp numbered bold serif, zero web boxes)
+\titleformat{\section}{\large\bfseries\color{inkblack}}{\thesection.}{0.55em}{}
+\titlespacing*{\section}{0pt}{14pt plus 3pt minus 2pt}{5pt plus 1pt}
+\titleformat{\subsection}{\normalsize\bfseries\color{inkblack}}{\thesubsection}{0.55em}{}
+\titlespacing*{\subsection}{0pt}{10pt plus 2pt minus 1pt}{3pt plus 1pt}
+
+% Captions: crisp 9pt serif with bold label
+\captionsetup{font={small},labelfont={bf},textfont={normalfont},skip=6pt,justification=justified,singlelinecheck=false}
+\captionsetup[table]{position=top,skip=5pt}
+\captionsetup[figure]{position=bottom,skip=6pt}
+
+% Running header and footer (pure greyscale)
+\pagestyle{fancy}
+\fancyhf{}
+\fancyhead[L]{\fontsize{8.2}{10}\selectfont\sffamily\color{mutedgray} Preemptive Prompting: Pre-Send Speculative Execution for LLM Serving}
+\fancyhead[R]{\fontsize{8.2}{10}\selectfont\sffamily\color{mutedgray} Karsten Palmer}
+\fancyfoot[C]{\fontsize{8.8}{10}\selectfont\color{mutedgray}\thepage}
+\renewcommand{\headrulewidth}{0.4pt}
+\renewcommand{\footrulewidth}{0.4pt}
+\renewcommand{\headrule}{\hbox to\headwidth{\color{rulegray}\leaders\hrule height \headrulewidth\hfill}}
+\renewcommand{\footrule}{\hbox to\headwidth{\color{rulegray}\leaders\hrule height \footrulewidth\hfill}}
+
+% First-page masthead style (monochrome series header + correspondence footer)
+\fancypagestyle{firstpage}{
+  \fancyhf{}
+  \fancyhead[L]{\fontsize{8.4}{10}\selectfont\sffamily\bfseries\color{inkblack} Machine Learning Systems \& HCI $\cdot$ Research Preprint}
+  \fancyhead[R]{\fontsize{8.4}{10}\selectfont\sffamily\color{mutedgray} December 2026}
+  \fancyfoot[L]{\fontsize{7.8}{10}\selectfont\color{mutedgray} Correspondence: \texttt{me@karstenpalmer.com}}
+  \fancyfoot[R]{\fontsize{8.5}{10}\selectfont\color{mutedgray} 1}
+  \renewcommand{\headrulewidth}{0.6pt}
+  \renewcommand{\footrulewidth}{0.4pt}
+}
+
+\begin{document}
+\thispagestyle{firstpage}
+
+% --- TITLE & AUTHOR BLOCK ---
+\vspace*{4pt}
+\begin{center}
+  {\fontsize{15.4}{19.4}\selectfont\bfseries\color{inkblack} Preemptive Prompting: On-Device Keystroke and Cursor Prediction for Pre-Send Speculative Execution in Production LLM Serving \par}
+  \vspace{11pt}
+  \begin{tabular}{c}\textbf{Karsten Palmer} \\[-1pt] {\small\texttt{me@karstenpalmer.com}}\end{tabular} \par
+  \vspace{5pt}
+  {\small\itshape\color{mutedgray} EcoGPT Research \par}
+\end{center}
+\vspace{5pt}
+
+% --- ABSTRACT BLOCK ---
+\noindent{\color{rulegray}\rule{\textwidth}{0.5pt}}\par
+\vspace{-2pt}
+\begin{center}\textbf{\normalsize Abstract}\end{center}
+\vspace{-4pt}
+{\small\linespread{1.08}\selectfont
+Every LLM serving optimization---prefix caching, prefill-decode disaggregation, and speculative decoding---begins only after the user presses Send, leaving transit, auth, routing, and prefill on the post-Send critical path. We present \textbf{Preemptive Prompting}, a production system shifting setup, routing, and up to 64 tokens of frontier LLM generation \emph{ahead of Send} with zero pre-Send side effects. A 1.11M-parameter \texttt{int16} on-device predictor (2.11~MiB; $\sim$0.07~ms/key native, $\sim$0.5~ms Web Worker; parity $\le 5\times 10^{-5}$ across PyTorch, JS, Swift, and Kotlin) fuses an incremental 512-unit text GRU, a 148.6K-parameter prior-reply encoder (\texttt{a96}), a 56-unit event GRU, a factorized \texttt{still/wait} head (\texttt{k11b}), and a 257-parameter mouse-kinematics residual net. Trained via differentiable episode replay against post-Send wait and GPU burn across 228,246 chronological traces (after WildChat-1M/4.8M pretraining), it beats pause timers by $10.5\times$ at matched waste (200 vs.\ 19~ms) and saturates early (23.5k traces recover 95.7\% of 187.2k). A four-stage server lattice isolates DB writes, quotas, ads, and tools behind atomic Send commit, paired with deterministic semantic verification (\texttt{same-meaning}, 20/20 adversarial pairs refused) and a load-adaptive bar from 5.48M turns that prevents fixed-fleet queueing collapse (378~ms mean at +16\% GPU vs.\ 1,146~ms static aggressive). In live previews ($n=24$/arm), mean TTFT falls 426$\to$111~ms ($<100$~ms: 0/24$\to$18/24, Fisher $p=3.68\times 10^{-8}$); across a 100\% web rollout, fleet web p50 drops 597--619$\to$490--521~ms ($\sim$100~ms raw, $\sim$70~ms DiD vs.\ untreated mobile 592--638$\to$562--603~ms), with 235 vs.\ 579~ms stratified p50 and non-inferior errors (0.18\% vs.\ 0.23\%, $p=1.000$).
+\par}
+\vspace{4pt}
+{\footnotesize\color{mutedgray}\textbf{Keywords:} speculative execution, LLM serving, time to first token, keystroke prediction, cursor kinematics, load-adaptive queueing, on-device GRU, semantic equivalence, pre-send execution\par}
+\vspace{3pt}
+\noindent{\color{rulegray}\rule{\textwidth}{0.5pt}}\par
+\vspace{8pt}
+
+\section{Introduction}
+\label{sec:intro}
+
+Interactive large language model (LLM) assistants face a stubborn perceptual floor. Human-computer interaction studies establish that responses arriving within roughly 100~ms feel instantaneous, whereas waits beyond 300--500~ms register as a noticeable interruption in conversational flow~\cite{nielsen1993usability}. Over the past three years, serving systems have aggressively compressed post-Send inference time via PagedAttention~\cite{kwon2023vllm}, RadixAttention and prefix caching~\cite{zheng2024sglang,gim2024promptcache}, chunked prefill~\cite{agrawal2024sarathi}, prefill-decode disaggregation~\cite{zhong2024distserve,patel2024splitwise}, EAGLE-3 speculative decoding~\cite{li2025eagle3}, and sub-30~ms pre-turn small language model (SLM) routing~\cite{palmer2026ecorouter}. Yet every one of those optimizations begins at $t = 0$: the instant the user presses Enter or clicks Send. On a real consumer assistant handling millions of daily turns, edge TLS and authentication, conversation-state hydration, pre-turn routing, queueing on busy GPU clusters, and frontier LLM prefill still impose a 400--620~ms median time-to-first-token (TTFT) even when the inference engine itself is heavily tuned.
+
+\textbf{Moving the Starting Line Ahead of Send.} What happens in the 300--1,000~ms \emph{before} $t = 0$? Users finish typing the semantic core of a message, pause briefly to read what they wrote, append a trailing question mark or final word suffix, or move their desktop pointer toward the Send button (taking a median of 420~ms from hover to click). If a tiny, strictly on-device model predicts---at each keystroke, pause tick, and cursor sample---the probability that the current draft (or its greedy word completion) will still have the same meaning when Send is pressed, the client can launch server setup, pre-turn routing, and up to 64 tokens of frontier LLM generation \emph{before} Send ever occurs, holding the generated tokens off-screen and flushing them instantaneously the moment Send arrives.
+
+Realizing pre-Send speculative execution in production is substantially harder than building an offline keystroke classifier. It imposes a tight \textbf{Pre-Send Speculation Trilemma}:
+\begin{enumerate}[leftmargin=1.5em,itemsep=2pt,topsep=2pt]
+  \item \textbf{Human Intent Ambiguity Under Sub-Millisecond Client Budgets:} Users routinely pause mid-sentence to think, reword partial thoughts, delete words, or press Enter without terminal punctuation. Static pause timers waste massive compute for negligible gain. Worse, the predictor must run locally on browsers and mobile phones in under a millisecond per keystroke without transmitting unsubmitted keystrokes to the server until speculation crosses a calibrated confidence gate.
+  \item \textbf{Fixed-Fleet Queueing Collapse:} Speculative starts that are later invalidated by an edit consume real prefill and decode GPU cycles before cancellation arrives ($\sim$120~ms stop delay). While moderate speculation cuts TTFT on a quiet cluster, naively deploying aggressive confidence thresholds onto a fixed-capacity GPU fleet triggers superlinear queueing congestion: as we prove via full-day empirical queueing simulation over 5.48M production turns, an unconstrained threshold that reaches 0~ms median wait on an elastically scaled cluster instead drives fixed-fleet mean TTFT from 580~ms to a catastrophic 1,146~ms.
+  \item \textbf{Zero Pre-Send Side Effects and Semantic Integrity:} A speculative turn has not been submitted by the user. It must never lock a conversation, persist database rows, deduct usage quotas, request advertisements, or invoke external tools (web search, connectors, code execution) before Send arrives and commits atomically. At Send, the server---never trusting the client---must verify that the submitted prompt is semantically identical to the speculated prompt, refusing subtle meaning flips such as \texttt{"5 MB"} vs.\ \texttt{"5 Mb"}, \texttt{"5!"} vs.\ \texttt{"5"}, or \texttt{"nfl"} vs.\ \texttt{"nflx"}.
+\end{enumerate}
+
+We present \textbf{Preemptive Prompting}, the end-to-end client, training, queueing-control, and server-isolation system deployed to 100\% of web traffic at EcoGPT on December 29, 2026. Our empirical study spans 228,246 chronological production typing traces, 5,484,238 fleet serving turns, 57,509 desktop cursor traces, 86,900 multi-turn public follow-up pairs from WildChat-4.8M~\cite{zhao2024wildchat}, live side-by-side preview runs, and live post-launch production telemetry. We make six primary contributions:
+
+\begin{enumerate}[leftmargin=1.5em,itemsep=3pt,topsep=3pt]
+  \item \textbf{Compact Cross-Platform On-Device Architecture (Section~\ref{sec:system}):} We design a 1,106,720-parameter \texttt{int16}-quantized neural predictor (2.11~MiB raw) combining an incremental 512-unit character GRU (64-char window, 32-char stride for $O(1)$ per-keystroke prefix reuse), a weight-tied 148,576-parameter prior-reply attention encoder (\texttt{a96}), a 56-unit event GRU, a factorized \texttt{still/wait} policy head (\texttt{k11b}) that evaluates idle pause ticks in microseconds, and a 257-parameter mouse-kinematics residual network. Verified implementations in PyTorch, Web Worker TypeScript, iOS Swift, and Android Kotlin agree to $\le 5\times 10^{-5}$ across 17 fixed tests and 176,673 replayed random frames, executing in $\sim$0.07~ms/keystroke natively and $\sim$0.5~ms in a browser worker.
+  \item \textbf{Side-Effect-Isolated Four-Stage Server Lattice and Deterministic Semantic Survival (Section~\ref{sec:server}):} We formalize a strictly monotonic server state machine (\texttt{setup} $\to$ \texttt{answer} $\to$ \texttt{sent} $\mid$ \texttt{dropped}) that gates database writes, concurrency claims, quotas, ads, and external tools (\texttt{heldTools}) behind atomic Send commit, paired with a 64-token cut-answer buffer, fail-closed abuse caps (60 starts/day $+$ 10 per sent message), and a deterministic server-verified semantic-equivalence engine (\texttt{same-meaning}) that refuses 20/20 adversarial pairs and expands usable pre-Send lead time from 578 to 716~ms ($+138$~ms).
+  \item \textbf{Direct Cost-Weighted Episode Replay and a Six-Bug Leakage Taxonomy (Section~\ref{sec:training}):} Replacing flat cross-entropy with two-stage training---Stage~1 BCE with 50\% masked-character dropout followed by Stage~2 differentiable whole-message episode replay optimizing $J(\lambda)=\mathrm{WaitSaved}-\lambda\cdot\mathrm{ExtraGPUWork}$ over log-uniform shadow prices $\lambda\in[25, 2000]$~ms/answer---strictly dominates flat-penalty baselines across every GPU budget (73 vs.\ 84~ms at $+77\%$, 37 vs.\ 43~ms at $+192\%$). We document six subtle real-world training and evaluation leakage bugs encountered and fixed in production, including deleted-character oracle leakage and browser click-induced focus-loss (\texttt{blur}) leakage.
+  \item \textbf{Empirical Queueing Collapse, Load-Adaptive Control, and Data Scaling Saturation (Section~\ref{sec:offline}):} On a 13-bucket empirical load curve measured over 5,484,238 production turns on a 22-GPU fleet, we show why fixed aggressive thresholds suffer queueing collapse (1,146~ms mean TTFT at $+92\%$ GPU burn) and derive a 7-knot server-side load-adaptive bar (\texttt{early-bar}) with a 700~ms circuit breaker that achieves 345~ms median / 378~ms mean wait (30\% under 100~ms) at $+16\%$ GPU burn with zero added hardware. Across 23.5k--187.2k training traces, performance saturates quickly (23.5k traces recover 95.7\% of 187.2k), and a targeted slice regression audit catches a statistically significant degradation on natural questionless prompts ($12$ slower vs.\ $2$ faster, exact sign test $p=0.0129$), preventing a bad model promotion.
+  \item \textbf{Multi-Modal Intent Signals, Residual Ceilings, and Honest Negative Results (Section~\ref{sec:multimodal}):} Adding 13 desktop cursor kinematic features via a 257-parameter residual head cuts click-sent wait from 125 to 90~ms at $+7\%$ fleet GPU (54~ms at the 0.40 bar) while costing only $+1\%$ fleet GPU and beating hand-crafted rules (84 vs.\ 103~ms). Conditioning on the prior assistant reply (\texttt{a96}) cuts follow-up wait from 111 to 82~ms overall and from 84 to 8~ms on affirmative offer replies ($n=96$), whereas synthetic head fine-tuning exhibits negative transfer on 9,133 real follow-ups (270$\to$285~ms) and is rejected. Voice-silence pre-transcription saves 0.57~s in live tests (1.54$\to$0.97~s). A full residual ceiling audit ($n=2,839$) decomposes the remaining 112~ms gap to the 78~ms oracle floor and reports negative results for per-user habit tracking (degraded online latency), caret-elsewhere heuristics (only 2/793 false starts), and 600M-parameter LLM readers ($+3$--$6\%$ ceiling gain, prohibitively heavy on device).
+  \item \textbf{Controlled Live Previews and 100\% Production Web Deployment (Section~\ref{sec:live}):} In controlled side-by-side preview trials ($n=24$/arm), Preemptive Prompting cuts mean TTFT from 426 to 188~ms (\texttt{0.06/0.40}) and 111~ms (\texttt{0.05/0.20}; median 406$\to$63~ms), lifting sub-100~ms responses from 0/24 to 14/24 (Fisher $p=8.13\times 10^{-6}$) and 18/24 ($p=3.68\times 10^{-8}$), complemented by $-65$~ms direct-host routing and $-64$~ms CORS preflight warming. Across a 100\% web production launch, fleet web TTFT p50 shifts from 597--619 to 490--521~ms ($\sim$100~ms raw drop, $\sim$70~ms excess Difference-in-Differences reduction relative to untreated mobile control 592--638$\to$562--603~ms). Stratified early-triggered turns ($\sim$25\% of eligible web turns) deliver 235~ms p50 vs.\ 579~ms non-early (p95 1,170 vs.\ 1,640~ms) with non-inferior error rates (0.18\% [3/1,651 pooled] vs.\ 0.23\% [4/1,776], Fisher $p=1.000$), and we explicitly separate these observational metrics from our planned randomized 90/10 causal A/B experiment.
+\end{enumerate}
+
+\section{System Architecture, On-Device Model, and Speculative Isolation}
+\label{sec:system}
+
+\subsection{End-to-End Two-Stage Speculative Pipeline}
+
+\begin{figure}[t]
+  \centering
+  \includegraphics[width=\textwidth]{figures/fig1_architecture_timeline.pdf}
+  \caption{\textbf{System architecture and millisecond execution waterfall around Send.} \textbf{(A)} A 1.11M-parameter \texttt{int16} on-device predictor fuses incremental character context (64-char window, 32-char stride, plus 160-char prior-reply encoder \texttt{a96}) and 24-step interaction event history into a factorized \texttt{still/wait} head (\texttt{k11b}), followed on desktop by a 257-parameter mouse-kinematics residual network adding $\Delta z$ to \texttt{k11b}'s log-odds before gating two speculative tiers: cheap read-only setup plus SLM routing ($p \ge 0.05$) and full LLM prefill plus up to 64 held tokens ($p \ge \mathrm{earlyBar}$). A four-stage server lattice (\texttt{setup} $\to$ \texttt{answer} $\to$ \texttt{sent} $\mid$ \texttt{dropped}) enforces deterministic semantic verification (\texttt{same-meaning}) and zero pre-Send side effects. \textbf{(B)} Execution waterfall contrasting post-Send serving (515~ms median) against preemptive execution (0--63~ms), desktop cursor approach (35--44~ms click wait), and fail-closed divergent-edit cancellation ($\sim$120~ms GPU stop, 4.4\% prefill/SLM cost).}
+  \label{fig:arch}
+\end{figure}
+
+Figure~\ref{fig:arch} illustrates the complete client-server execution loop. Rather than making a single binary bet before Send, Preemptive Prompting decouples cheap control-plane preparation from expensive frontier GPU execution through a \textbf{two-stage speculative ladder}:
+
+\begin{itemize}[leftmargin=1.5em,itemsep=2pt,topsep=2pt]
+  \item \textbf{Tier 1 --- Read-Only Setup and Pre-Turn SLM Routing ($p \ge p_{\mathrm{small}}$, default $0.05$):} Once either the as-typed probability $p_{\mathrm{typed}}$ or the word-completed probability $p_{\mathrm{finished}}$ crosses a permissive threshold ($p_{\mathrm{small}} \in [0.04, 0.06]$), the client transmits the candidate draft over an already-warmed connection to open a speculative turn in state \texttt{0: setup}. The server performs read-only conversation hydration, fetches context metadata, and runs the fast pre-turn SLM router~\cite{palmer2026ecorouter} (consuming $\approx 1.5\%$ of a full frontier turn's GPU cost) without touching any frontier LLM worker.
+  \item \textbf{Tier 2 --- Frontier LLM Prefill and Buffered Decode ($p \ge \mathrm{earlyBar}$):} When predicted confidence crosses the server-supplied load-adaptive threshold $\mathrm{earlyBar}$ (ranging from $0.08$ on quiet nodes to $0.55$ under heavy load, and $1.0$ when circuit-broken), the speculative turn transitions to state \texttt{1: answer}. The server launches frontier LLM prefill and begins decoding into an isolated in-memory ring buffer, pausing after at most 64 tokens so an abandoned speculation cannot run away while the user pauses.
+  \item \textbf{Instantaneous Flush or Fail-Closed Cancellation:} When the user presses Send, the client sends the final prompt with the speculative turn handle. If the server's deterministic \texttt{isSameMeaning} check passes, the server executes an atomic database commit and immediately flushes the buffered tokens to the UI, then resumes generation past token 64 (resuming within 100~ms if paused). If the user edits the draft so that \texttt{canBecome(asked, typed)} becomes false before Send, the client immediately fires an abort signal, transitioning the turn to terminal state \texttt{3: dropped} and halting GPU decode within $\sim$120~ms.
+\end{itemize}
+
+\subsection{Compact 1.11M-Parameter \texttt{int16} On-Device Predictor (\texttt{2026-12-28-n})}
+
+To execute locally on every keystroke, 50~ms cursor sample, and idle pause tick without perceptible UI jank or excessive bundle download, the deployed model (\texttt{2026-12-28-n}) totals exactly \textbf{1,106,720 parameters} across 32 tensors quantized via signed symmetric per-tensor \texttt{int16} scaling (\textbf{2,213,440 raw bytes = 2.11~MiB}; 2,951,256 base64 characters in JSON transport). Table~\ref{tab:tensors} summarizes the five architectural submodules (the full 32-tensor inventory appears in Appendix Table~\ref{tab:app_tensors}).
+
+\begin{table}[t]
+\centering
+\caption{\textbf{Deployed on-device predictor architecture (\texttt{2026-12-28-n}).} Total footprint is 1,106,720 parameters (2.11~MiB raw \texttt{int16}) across 32 tensors, verified to $\le 5\times 10^{-5}$ max absolute deviation across PyTorch, Web Worker TypeScript, iOS Swift, and Android Kotlin.}
+\label{tab:tensors}
+\footnotesize
+\setlength{\tabcolsep}{4.5pt}
+\begin{tabularx}{\textwidth}{l r r r L}
+\toprule
+\textbf{Submodule} & \textbf{Tensors} & \textbf{Params} & \textbf{Raw \texttt{int16}} & \textbf{Functional Role \& Runtime Schedule} \\
+\midrule
+Core Text GRU + Completion & 9 & 885,377 & 1.69~MiB & 128-vocab 16-d embed + 2 case/accent bits $\to$ 512-d GRU (64c/32s incremental cache); greedy word-end head ($\le$14 chars). \\
+Event GRU (\texttt{kind}/\texttt{event}) & 5 & 12,316 & 24.1~KiB & 22 interaction kinds (10-d embed) + 4 log-scaled timing/edit scalars $\to$ 56-d GRU over last 24 events. \\
+Factorized Policy Head (\texttt{k11b}) & 9 & 60,194 & 117.6~KiB & \texttt{gist} (512$\to$32) + \texttt{still} (159$\to$192, once/edit) + \texttt{wait} (3$\to$192, on idle ticks) $\to$ \texttt{mid} (64) $\to$ $(p_{\mathrm{typed}}, p_{\mathrm{finished}})$. \\
+Prior-Reply Encoder (\texttt{a96}) & 5 & 148,576 & 290.2~KiB & Weight-tied 512-d GRU over last 160 chars of prior assistant reply + scalar attention \texttt{look} + 1024$\to$96$\to$512 $h_0$ init. \\
+Mouse Residual Net (\texttt{way}/\texttt{odds}) & 4 & 257 & 0.5~KiB & 13 kinematic features (200~ms window) + $\mathrm{logit}(\max p)/5 \to$ 16-d ReLU $\to$ zero-init $\Delta z$ log-odds shift. \\
+\midrule
+\textbf{Total Deployed Model} & \textbf{32} & \textbf{1,106,720} & \textbf{2.11~MiB} & \textbf{$\sim$0.07~ms/key native; $\sim$0.5~ms Web Worker; parity $\le 5\times 10^{-5}$.} \\
+\bottomrule
+\end{tabularx}
+\end{table}
+
+Five architectural choices are essential to its speed and predictive accuracy:
+
+\textbf{1. Strided Incremental Character GRU ($O(1)$ per Keystroke).} The character encoder maps ASCII and folded characters into a 128-symbol embedding table (\texttt{letter.weight}, $128\times 16$) concatenated with two binary flag bits (\texttt{IS\_UPPER}, \texttt{IS\_ACCENTED}) to form an 18-dimensional input to a single-layer 512-unit GRU~\cite{cho2014gru} (\texttt{text}, 817,152 parameters). Rather than re-reading the full 64-character suffix on every keystroke, the runtime maintains a sliding anchor \texttt{windowStart} that advances in \textbf{32-character strides}. Appending a character inside the active 32-character span requires exactly one 512-unit GRU step ($O(1)$ work); only deletions crossing the anchor or crossing a 32-character boundary trigger a bounded 32--64 step replay.
+
+\textbf{2. Weight-Tied Prior-Reply Attention Initializer (\texttt{a96}).} In multi-turn conversations, short replies such as \texttt{"yes"} or \texttt{"2"} are ambiguous in isolation but almost certainly final when the prior assistant turn ended with an explicit yes/no offer or numbered choice. To encode the prior assistant turn without adding a second recurrent backbone, \texttt{a96} runs the \emph{same} 512-unit text GRU over the trailing 160 characters of the preceding assistant reply (evaluated once per turn when the reply finishes), pools all hidden states with an additive scalar attention vector \texttt{look} ($1\times 512$) concatenated with the final hidden state (1,024 dims total), and projects through a 2-layer $\tanh$ bottleneck (\texttt{into}: $1024\to 96$, \texttt{start}: $96\to 512$; 148,576 parameters total) to initialize the draft GRU's starting hidden state $h_0$.
+
+\textbf{3. Joint Greedy Word Completion.} Users frequently trigger speculation while typing the final 2--6 characters of the last word. From the current text hidden state $h_t$, two lightweight heads---\texttt{next} ($512\to 128$) and \texttt{over} ($512\to 1$)---greedily unroll up to 14 characters to complete the active word, stopping as soon as the end-of-word probability $P(\mathrm{whole}) = P(\mathrm{over}) + (1 - P(\mathrm{over})) P(\mathrm{gap}) \ge 0.5$. The completed word is fed through the same text GRU to produce a second hidden state $h_t^{\mathrm{done}}$, along with three summary features (availability flag, cumulative completion certainty, and $\min(\mathrm{added}, 8)/8$).
+
+\textbf{4. Factorized \texttt{still/wait} Policy Head (\texttt{k11b}).} Alongside the text state, a 56-unit \texttt{event} GRU (12,316 parameters) processes the last 24 interaction events across 22 event kinds (edits, deletions, cursor moves, focus changes, paste, hover on/off Send) plus 4 log-scaled timing and edit-magnitude scalars, concatenated with a 34-dimensional static context vector (device class, platform, power-of-two coarsened turn count, message length, reply presence). Critically, the first hidden layer of the decision MLP (192 ReLU units) is factorized additively into:
+\begin{equation}
+  u(t, \Delta) = \mathrm{ReLU}\!\Big(W_{\mathrm{still}}\, x_{\mathrm{still}}(t) + b_{\mathrm{still}} + W_{\mathrm{wait}}\, w(\Delta)\Big),
+\end{equation}
+where $x_{\mathrm{still}}(t) \in \mathbb{R}^{159}$ collects the projected 32-d text \texttt{gist} (for both as-typed and completed drafts), \texttt{over} logits, event GRU state, context vector, and completion features, while $w(\Delta) \in \mathbb{R}^3$ encodes only elapsed pause timing (in ms) since the last event: $\ln(1+\Delta)/8$, relative cadence $\ln((\Delta + 30)/(\mathrm{letterGap} + 30))/4$ (where $\mathrm{letterGap}$ is the preceding inter-keystroke interval in ms), and total quiet time $\ln(1+\mathrm{sinceChange} + \Delta)/10$ (where $\mathrm{sinceChange}$ is ms elapsed since the last text mutation). Because $W_{\mathrm{still}} x_{\mathrm{still}}(t) + b_{\mathrm{still}}$ is cached per keystroke, evaluating $u(t, \Delta)$ on idle pause timers requires only a $192\times 3$ matrix-vector product plus the $192\to 64\to 2$ output layers (\texttt{mid}/\texttt{out}), costing microseconds per tick and outputting both $(p_{\mathrm{typed}}, p_{\mathrm{finished}})$.
+
+\textbf{5. Zero-Initialized Mouse-to-Send Residual Network.} On desktop, whenever pointer motion is observed after typing stops, a 257-parameter MLP (\texttt{way}: $14\to 16$ ReLU, \texttt{odds}: $16\to 1$) consumes 13 kinematic features over a 200~ms rolling window (50~ms sampling) plus $\mathrm{logit}(\max(p_{\mathrm{typed}}, p_{\mathrm{finished}}))/5$, outputting an additive log-odds correction $\Delta z$ applied directly to the primary confidence score. Zero-initializing \texttt{odds} guarantees smooth residual learning starting identically from the typing-only policy.
+
+\textbf{Cross-Platform Latency and Bit-Parity.} Executed in native Swift/Kotlin, the full model runs in $\sim$0.07~ms per keystroke and 1.3~ms for a fresh 64-character window; inside a browser Web Worker, it takes $\sim$0.5~ms per keystroke and 20--50~ms for a fresh full window. Deterministic golden-fixture testing verifies maximum absolute output discrepancy $\le 5\times 10^{-5}$ across all four runtimes (PyTorch, TypeScript Web Worker, Swift, and Kotlin) on 17 hand-crafted edge cases and 176,673 replayed random production frames.
+
+\subsection{Server Speculative Lattice, Semantic Verification, and Privacy Governance}
+\label{sec:server}
+
+\textbf{Four-Stage Strictly Monotonic Lattice.} On the server, every speculative turn is managed by an explicit state machine (\texttt{early-turn}) whose state index only increases:
+\begin{equation*}
+  \texttt{setup (0)} \;\longrightarrow\; \texttt{answer (1)} \;\longrightarrow\; \texttt{sent (2)}, \qquad \text{or terminal } \texttt{dropped (3)}.
+\end{equation*}
+Transitions enforce strict operational invariants: a 90~s maximum TTL so abandoned drafts cannot leak memory; a 2~s rendezvous wait when Send arrives while setup is still in flight; a cap of 3 consecutive follow-up stream failures before self-termination; a 64-token pre-Send decode ceiling that pauses generation cleanly and resumes within 100~ms upon Send; and $\sim$120~ms end-to-end GPU cancellation latency when the draft diverges.
+
+\textbf{Zero Pre-Send Side Effects and Atomic Commit.} Until a real Send request arrives and verifies semantic identity, the speculative turn is strictly read-only with respect to external state:
+\begin{itemize}[leftmargin=1.5em,itemsep=1.5pt,topsep=1.5pt]
+  \item \emph{No conversation lock, database write, quota charge, or ad call:} All state lives ephemerally in coordinator memory. If the user closes the tab, edits away, or hits TTL, zero rows are ever written and zero quota is consumed.
+  \item \emph{Gated tool execution (\texttt{heldTools}):} Any tool call requested by the frontier model (web search, external connectors, code sandbox) awaits an explicit \texttt{until('sent')} promise barrier. Once Send commits, held tools release immediately; if dropped, they never execute.
+  \item \emph{Atomic concurrency verification:} When Send commits, the server records optimistic concurrency \texttt{claims} checking the conversation's \texttt{readAt} timestamp. If another tab or device mutated the conversation while the user was typing, \texttt{rows.undo()} rolls back cleanly and falls back to a standard fresh turn.
+  \item \emph{Fail-closed abuse and surface controls:} Speculative starts are restricted to an explicit allowlist of 12 plain-message fields (excluding attachments, multi-modal uploads, or custom tool overrides) and rate-limited to \textbf{60 speculative starts per day plus 10 per actually sent message}, failing closed whenever the rate limiter is unavailable.
+\end{itemize}
+
+\textbf{Deterministic Server-Verified Semantic Equivalence (\texttt{same-meaning}).} At Send, the server never trusts the client's assertion that the draft matches; instead, client, server, training replay, and mobile apps execute the exact same deterministic equivalence predicate over Unicode NFC-normalized text:
+\begin{itemize}[leftmargin=1.5em,itemsep=1.5pt,topsep=1.5pt]
+  \item \emph{Allowed invariance:} Leading/trailing whitespace, outer opening/closing quotes and multilingual terminal punctuation (\texttt{.,?!:;}, ellipsis, smart quotes, \texttt{U+00BF}, \texttt{U+00A1}, \texttt{U+3002}, \texttt{U+FF01}, \texttt{U+FF0C}, \texttt{U+FF1F}, \texttt{U+060C}, \texttt{U+061F}), letter casing on non-unit words, and apostrophes on non-homograph words.
+  \item \emph{Strict semantic guards:} Trailing \texttt{!} is \emph{preserved} whenever preceded by a digit, closing parenthesis, or isolated single-letter variable so mathematical factorials (\texttt{"5!"}, \texttt{"n!"}, \texttt{"f(x)!"}) never match their bare arguments. Tokens containing digits (\texttt{"5'10"}) or immediately following digits (\texttt{"5 MB"} vs.\ \texttt{"5 Mb"}) preserve exact casing and punctuation. Apostrophe stripping is guarded by an 8-word English homograph list (\texttt{hell}, \texttt{id}, \texttt{ill}, \texttt{shed}, \texttt{shell}, \texttt{wed}, \texttt{well}, \texttt{were}) so \texttt{"he'll"} never collides with \texttt{"hell"} or \texttt{"we're"} with \texttt{"were"}. Internal commas (\texttt{"No, quiero ir"} vs.\ \texttt{"No quiero ir"}) and URL schemes (\texttt{"http"} vs.\ \texttt{"https"}) remain exact.
+  \item \emph{Prefix continuation vs.\ Send commit:} While typing continues, \texttt{canBecome(asked, typed)} keeps a running speculative answer alive whenever the current draft is either equivalent or lacks only the suffix of the completed last word; at Send, only strict \texttt{isSameMeaning(asked, final)} allows committing the buffered answer.
+  \item \emph{Empirical validation:} All 20/20 adversarial test pairs are strictly refused. Allowing a 1-character suffix mismatch was ablated on $n=9,536$ messages and rejected: it saved only 2~ms while conflating distinct entities such as \texttt{"nfl"} and \texttt{"nflx"}.
+\end{itemize}
+
+\textbf{Privacy and Data Governance.} Because keystroke traces are uniquely sensitive behavioral data, training trace collection operates under strict architectural minimization rather than post-hoc filtering: (i) collection is disabled entirely for opted-out users, Global Privacy Control (\texttt{Sec-GPC}) signals, EU/EEA/UK/Switzerland consent regions, under-18 accounts, private/incognito sessions, and connector-enabled chats; (ii) traces store \emph{zero} user identifiers and record only day-level timestamps and power-of-two coarsened turn counts; (iii) sensitive tokens are scrubbed via length-preserving \texttt{x}/\texttt{0} masking before storage; (iv) all raw traces carry a hard 29-day auto-deletion TTL; and (v) after scaling saturation was observed on December 28, 2026 (Section~\ref{sec:scaling}), web sampling was reduced to 5\% while mobile remained at 100\% to support upcoming native app training.
+
+\section{Direct Cost-Weighted Episode Replay and Leakage Audit}
+\label{sec:training}
+
+\subsection{Public Pretraining and Two-Stage Cost-Weighted Policy Training}
+
+Training proceeds in three phases designed to separate general language structure from hardware-aware speculation timing:
+
+\textbf{Phase 0 --- Public Character LM Pretraining.} The 512-unit character GRU backbone (\texttt{r10}) and its \texttt{next}/\texttt{over} word-completion heads are first pretrained on 815,696 prompts from \textbf{WildChat-1M} (ODC-BY)~\cite{zhao2024wildchat} so the character model acquires broad multilingual vocabulary, syntax, and sentence-boundary completion priors before touching any private keystroke logs. Separately, the prior-reply attention encoder (\texttt{a96}) is trained on 77,700 multi-turn prompt pairs (with 9,200 held-out test pairs) from \textbf{WildChat-4.8M} (ODC-BY)~\cite{zhao2024wildchat}, completing in 2 minutes on Apple Silicon. Public pretraining reduces character negative log-likelihood by 5--8\%.
+
+\textbf{Phase 1 --- Survival-Probability Pretraining (Stage 1 BCE).} Freezing the character reader \texttt{r10} (projected into a 128-d SVD basis augmented with the reader's own \texttt{gist} directions for fast GPU replay), we train the event GRU and factorized \texttt{still/wait} head \texttt{k11b} via binary cross-entropy to predict $(p_{\mathrm{typed}}, p_{\mathrm{finished}})$: the probability that a speculative turn launched at moment $t$ after pause $\Delta$ will still satisfy \texttt{isSameMeaning} when Send arrives (either verbatim or using the greedy word completion). To prevent deleted-character oracle leakage (Section~\ref{sec:leakage}), 50\% of training moments use masked character sequences matching deleted-text visibility.
+
+\textbf{Phase 2 --- Direct Differentiable Episode Replay (Stage 2).} Standard cross-entropy treats every false positive identically. In production, however, two false starts have radically different GPU costs: a speculative start invalidated 80~ms later by the user's next keystroke costs only $\approx 4.4\%$ of a full answer (prefilling $\sim$100 new prompt tokens out of a 1,700-token average prompt, plus $1.5\%$ SLM routing work), whereas a start launched during a 2-second mid-thought pause decodes hundreds of tokens before cancellation in uncapped training replay ($\sim$40\% of a full answer's GPU compute; production additionally enforces the 64-token buffer cap, bounding per-miss cost below $\sim$15\%). Conversely, starting 400~ms before Send saves nearly the entire post-Send wait, whereas starting 40~ms before Send saves almost nothing.
+
+We therefore fine-tune \texttt{k11b} directly via differentiable whole-message episode replay in PyTorch paired with a compiled C replay evaluator, optimizing the shadow-priced utility objective:
+\begin{equation}
+  J(\lambda) = \mathbb{E}_{\tau}\!\left[\,\mathrm{WaitSaved}(\tau;\, \theta, \lambda) - \lambda \cdot \mathrm{ExtraGPUWork}(\tau;\, \theta, \lambda)\,\right],
+  \label{eq:direct_obj}
+\end{equation}
+where $\lambda$ is sampled log-uniformly across $\lambda \in [25, 2000]$~ms per full answer of wasted GPU work so a single calibrated score spans the entire conservative-to-aggressive operating frontier. For each replayed episode $\tau$, post-Send need is modeled from empirical cluster parameters assuming an equal 50\%/50\% prefill-versus-decode compute split across an average 1,700-prompt / 319-output-token turn: one-way network latency $40$~ms, setup + SLM preparation $80$~ms ($\times \exp(\mathcal{N}(0, 0.3^2))$), bimodal quiet/busy frontier TTFT $\{150, 350\}$~ms ($\times \exp(\mathcal{N}(0, 0.42^2))$), GPU cancel stop delay $120$~ms, decode pace $4.72$~ms/token, and output length $L \sim \mathrm{LogNormal}(\ln 216, 0.883^2)$ (mean 319 tokens). Let $t_{\mathrm{lead}} = \max(0,\, t_{\mathrm{send}} - t_{\mathrm{start}})$ (capped to the replay horizon) and $t_{\mathrm{need}} = 2\cdot 40 + t_{\mathrm{prep}} + t_{\mathrm{ttft}}$. A surviving start earns reward $\min(t_{\mathrm{lead}}, t_{\mathrm{need}}) + 0.15\,(t_{\mathrm{lead}} - \min(t_{\mathrm{lead}}, t_{\mathrm{need}}))$ (giving mild credit for pre-buffered tokens beyond TTFT), whereas an invalidated start pays fractional uncapped answer cost:
+\begin{equation}
+\begin{aligned}
+  c_{\mathrm{waste}}(\Delta t_{\mathrm{alive}}) &= \underbrace{\frac{0.5 \cdot 100}{1700} + 0.015}_{0.0444\text{ (prefill + SLM)}} \\
+  &\quad + \frac{0.5}{319}\,\mathbb{E}_{L}\!\left[\min\!\left(\frac{\max(0,\, \Delta t_{\mathrm{alive}} + 120 - 40 - t_{\mathrm{prep}} - t_{\mathrm{ttft}})}{4.72},\; L\right)\right].
+\end{aligned}
+  \label{eq:waste_cost}
+\end{equation}
+During Stage~2 training, discrete threshold crossings are smoothed with logistic noise annealed linearly from $\sigma = 0.6$ down to $0.15$, anchored with a $0.05$ BCE retention term and $0.997$ exponential moving average (EMA) weights so predicted scores remain well-calibrated across all thresholds.
+
+\subsection{Six Real-World Leakage and Evaluation Bugs Caught in Production}
+\label{sec:leakage}
+
+Offline pre-Send prediction is unusually vulnerable to subtle target leakage because training traces are reconstructed after Send. Across twelve iterative training rounds, we discovered and eliminated six distinct leakage and bias mechanisms (Table~\ref{tab:leakage}). Ignoring even one of the first two artificially inflated offline savings by tens of milliseconds while collapsing live precision.
+
+\begin{table}[t]
+\centering
+\caption{\textbf{Six training and evaluation leakage/bias failure modes encountered and resolved.} Every production evaluation in Sections~\ref{sec:offline}--\ref{sec:multimodal} enforces strict chronological splitting and causal replay.}
+\label{tab:leakage}
+\footnotesize
+\setlength{\tabcolsep}{4.5pt}
+\begin{tabularx}{\textwidth}{l L L}
+\toprule
+\textbf{Failure Mode} & \textbf{Mechanism of Leakage / Bias} & \textbf{Implemented Remedy} \\
+\midrule
+1. Deleted-char oracle & Characters typed and later deleted are unknown when reconstructing partial drafts from final text; missing characters implicitly signal that the draft will change later. & 50\% matched random character masking (\texttt{differs}) during Stage-1 BCE training so hidden characters carry zero oracle signal. \\
+2. Click-induced \texttt{blur} & Clicking the browser Send button fires DOM \texttt{blur}/\texttt{away} milliseconds before \texttt{send}, teaching the event GRU that losing focus predicts imminent Send. & Suppress \texttt{away} emission whenever pointer state is \texttt{isOnSend} in client recorder and training replay. \\
+3. Random message split & Ephemeral logs contain zero user IDs; random train/test splitting places consecutive turns from the same user/session in both splits. & Enforced strict chronological 82\% / 8\% / 10\% train / validation / test split across all rounds. \\
+4. Prefix boundary drift & Mid-word prefixes (e.g., \texttt{"peru"} $\to$ \texttt{"peruption"}) or future-edit lookahead falsely mark intermediate drafts as matching final text. & Exact causal replay enforcing \texttt{canBecome} for continuation and \texttt{isSameMeaning} at Send across training and evaluation. \\
+5. Test threshold tuning & Tuning operating bars or model selection directly on the chronological test set overestimates Pareto frontier performance. & Dedicated 8\% chronological validation split for all threshold/head selection; 10\% test split evaluated once. \\
+6. Unsent survivorship & Logged traces capture only messages eventually sent; abandoned/unsent drafts are absent, slightly overstating offline net savings. & Validated end-to-end in live preview and 100\% web production; enforced $60 + 10/\text{sent}$ fail-closed daily rate cap. \\
+\bottomrule
+\end{tabularx}
+\end{table}
+
+\section{Queueing Collapse, Load-Adaptive Control, and Offline Scaling Laws}
+\label{sec:offline}
+
+\subsection{Queueing Collapse on Fixed GPU Fleets and Load-Adaptive Control}
+\label{sec:queueing}
+
+\begin{figure}[t]
+  \centering
+  \includegraphics[width=\textwidth]{figures/fig2_queueing_collapse_pareto.pdf}
+  \caption{\textbf{Fixed-fleet queueing collapse and load-adaptive control across 5.48M empirical turns.} \textbf{(A)} Full-day 22-GPU queueing simulation: on an elastically scaled fleet (dashed teal), pushing thresholds from \texttt{Off} to \texttt{0.02/0.04} drives mean wait monotonically down from 580 to 195~ms (median 0~ms) at the cost of $+$20.2 GPUs. On the actual fixed 22-GPU fleet (solid red), wasted starts push peak load up the nonlinear queueing knee, collapsing \texttt{0.02/0.04} to 1,146~ms mean / 900~ms median. The server-driven \textbf{Load-Adaptive Bar} (\texttt{early-bar}, blue diamond) cuts fixed-fleet mean wait to \textbf{378~ms} (median 345~ms, 30\% $<100$~ms) at $+$16\% GPU with zero added hardware. \textbf{(B)} Empirical 13-bucket production load curve over 5,484,238 turns (Dec 25--27, 2026) overlaid with the 7-knot \texttt{early-bar} schedule and 700~ms circuit breaker.}
+  \label{fig:queueing}
+\end{figure}
+
+Evaluating speculative execution under a fixed constant TTFT (as in quiet-server offline replays) hides the single most dangerous systems failure in production: \textbf{speculative queueing collapse}. To model fleet feedback faithfully, we measured the empirical 13-bucket production load curve across \textbf{5,484,238 real turns} (5-minute buckets from December 25--27, 2026, augmented with three peak buckets from the 7-day window) on our 22-GPU serving fleet (which reaches 19--21/22 GPUs used at peak load). As per-node arrival rate climbs from 566 to 1,333 turns/min, median TTFT rises smoothly from 220 to 464~ms (p95: 542$\to$1,141~ms; decode pace: 4.12$\to$4.85~ms/tok); beyond 1,443 turns/min, queueing enters a steep nonlinear knee, jumping to 602, 718, 768, and \textbf{986~ms median} (p95: \textbf{2,427~ms}) at 1,726 turns/min (Figure~\ref{fig:queueing}B).
+
+We couple this empirical load curve to a full-day diurnal traffic replay, computing how extra speculative GPU work at each 5-minute interval shifts effective arrival load on either a \emph{fixed 22-GPU fleet} or an \emph{elastically scaled fleet} that adds peak-hour GPUs to hold baseline queue depth constant. (As noted in Table~\ref{tab:leakage}, the offline replay covers sent messages; unsent abandoned drafts add a modest unmodeled GPU margin bounded in production by the $60+10/\text{sent}$ rate cap and closed-loop \texttt{early-bar}.) Table~\ref{tab:queueing} and Figure~\ref{fig:queueing}A expose a striking divergence:
+
+\begin{table}[t!]
+\centering
+\caption{\textbf{Full-day 22-GPU queueing simulation over 5.48M empirical production turns.} Static aggressive speculation causes catastrophic queueing collapse on a fixed fleet (1,146~ms mean vs.\ 580~ms baseline), whereas the 7-knot Load-Adaptive Bar achieves the lowest fixed-fleet mean wait (378~ms) with zero extra GPUs. \emph{Added GPUs} reflects peak-hour capacity needed to hold baseline queue depth constant.}
+\label{tab:queueing}
+\footnotesize
+\setlength{\tabcolsep}{3.5pt}
+\begin{tabularx}{\textwidth}{L r r r r r r r}
+\toprule
+\textbf{Policy (\texttt{small/full})} & \textbf{Extra GPU} & \textbf{Fixed p50} & \textbf{Fixed Mean} & \textbf{Scaled p50} & \textbf{Scaled Mean} & \textbf{Scaled $<$100~ms} & \textbf{Added GPUs} \\
+\midrule
+Off (Baseline) & 0\% & 515~ms & 580~ms & 515~ms & 580~ms & 0\% & 0.0 \\
+0.06 / 0.55 & $+$4\% & 365~ms & 397~ms & 350~ms & 376~ms & 21\% & $+$0.9 \\
+0.06 / 0.40 & $+$7\% & 350~ms & 390~ms & 325~ms & 349~ms & 27\% & $+$1.8 \\
+0.06 / 0.30 & $+$13\% & 345~ms & 405~ms & 290~ms & 321~ms & 32\% & $+$2.9 \\
+0.05 / 0.20 (Demo) & $+$26\% & 365~ms & 473~ms & 225~ms & 281~ms & 40\% & $+$5.5 \\
+0.04 / 0.15 & $+$37\% & 405~ms & 559~ms & 165~ms & 255~ms & 46\% & $+$8.1 \\
+0.04 / 0.10 & $+$54\% & 520~ms & 716~ms & 85~ms & 231~ms & 51\% & $+$11.9 \\
+0.02 / 0.04 (Collapse) & $+$92\% & 900~ms & 1,146~ms & 0~ms & 195~ms & 58\% & $+$20.2 \\
+\midrule
+\textbf{Load-Adaptive Bar} & \textbf{$+$16\%} & \textbf{345~ms} & \textbf{378~ms} & --- & --- & \textbf{30\%$^\dagger$} & \textbf{0.0} \\
+\bottomrule
+\multicolumn{8}{@{}p{\textwidth}@{}}{\scriptsize $^\dagger$Fixed 22-GPU fleet share completing under 100~ms; all static-policy percentages in this column correspond to the elastically scaled fleet.}
+\end{tabularx}
+\end{table}
+
+\begin{itemize}[leftmargin=1.5em,itemsep=1.5pt,topsep=1.5pt]
+  \item \textbf{Sweet spot for static bars on fixed GPUs:} Tightening from \texttt{Off} (515~ms p50 / 580~ms mean) to \texttt{0.06/0.40} ($+$7\% GPU) cuts fixed-fleet mean wait by 190~ms (to 390~ms; p50 350~ms; on an elastically scaled fleet adding 1.8 GPUs, mean wait reaches 349~ms with 27\% $<100$~ms). Beyond $+$13\% extra GPU (\texttt{0.06/0.30}, 405~ms mean), additional speculation slows peak traffic faster than it helps off-peak traffic.
+  \item \textbf{Catastrophic collapse:} At \texttt{0.04/0.10} ($+$54\% GPU), fixed-fleet mean wait (716~ms) is already worse than turning the feature off completely; at \texttt{0.02/0.04} ($+$92\% GPU), fixed-fleet wait explodes to \textbf{900~ms median / 1,146~ms mean}---nearly $2\times$ worse than baseline---even though an elastically scaled cluster adding 20.2 GPUs would see 0~ms median / 195~ms mean.
+  \item \textbf{Closed-Loop Load-Adaptive Bar (\texttt{early-bar}):} Because traffic varies dramatically across hours of the day, any static threshold leaves off-peak headroom unused or overloads peak hours. Our production controller tracks a sliding 5-minute window of each server replica's recent frontier first-word latencies (requiring at least 8 samples, capped at the latest 50; defaulting conservatively to $0.55$ while cold) and maps the observed median TTFT via piecewise linear interpolation across 7 simulation-optimal knots (exact table in Appendix~\ref{app:early_bar}): $220\text{ ms}\!\to\!0.08$, $244\!\to\!0.10$, $259\!\to\!0.15$, $279\!\to\!0.20$, $301\!\to\!0.30$, $379\!\to\!0.40$, and $464\!\to\!0.55$, with a hard circuit breaker at $\ge 700\text{ ms} \to 1.0$ (completely disabling pre-Send LLM starts because no predicted probability reaches $1.0$). Across the full simulated day, this simple zero-coordination feedback loop achieves \textbf{345~ms median / 378~ms mean wait (30\% under 100~ms)} at $+$16\% daily GPU work on the fixed 22-GPU fleet---strictly dominating every static threshold on fixed hardware.
+\end{itemize}
+
+\subsection{Pilot Baselines, Semantic Survival, and Direct-Objective Gains}
+
+\begin{figure}[t]
+  \centering
+  \includegraphics[width=\textwidth]{figures/fig3_objective_and_scaling.pdf}
+  \caption{\textbf{Direct cost-weighted objective gains and data scaling saturation.} \textbf{(A)} Chronological holdout ($n=12,932$ words-only messages, 330~ms quiet baseline): direct episode replay (\texttt{k11b}) strictly dominates flat-penalty \texttt{h10a} at every matched GPU work budget ($+77\%$ to $+192\%$, cutting post-Send wait by 6--11~ms uniformly), accompanied by Round~1 pilot ablations ($10.5\times$ over pause timers and $+68$~ms from semantic survival + word completion). \textbf{(B)} Scaling training traces $8\times$ from 23,470 to 187,161 lifts saved wait at $+7\%$ GPU work only from 157 to 164~ms (95.7\% already recovered at 23.5k), leaving a 219~ms gap to the 383~ms omniscient oracle driven by irreducible human ambiguity rather than sample scarcity.}
+  \label{fig:obj_scaling}
+\end{figure}
+
+\textbf{Neural Prediction vs.\ Pause Timers (Round 1 Pilot).} On the initial pilot cohort (20,774 training / 3,117 test messages; 599~ms theoretical upper bound), a naive pause timer matched to 0.33 wasted starts per message saves just \textbf{19~ms} of post-Send wait because users pause frequently mid-sentence. At the exact same 0.33 waste budget (threshold 0.30), the character-plus-event neural predictor saves \textbf{200~ms}---\textbf{10.5$\times$ more wait reduction} (21\% of turns started $\ge 300$~ms early). Sweeping the bar from 0.50 down to 0.10 traces a smooth tradeoff: 170~ms saved at 0.14 waste (bar 0.50), 200~ms at 0.33 (bar 0.30), 240~ms at 0.83 (bar 0.20), and 345~ms at 3.22 waste (bar 0.10, 42\% $\ge 300$~ms early).
+
+\textbf{Semantic Survival + Greedy Word Completion.} On a dedicated $n=7,016$ holdout ablation, replacing strict character-for-character equality with deterministic \texttt{same-meaning} verification plus greedy word completion raises the theoretical pre-Send upper bound from \textbf{578~ms to 716~ms ($+138$~ms)} and lifts actual model wait saved (at 2.0 wasted starts/message) from \textbf{310~ms to 378~ms ($+68$~ms)} without loosening semantic safety.
+
+\textbf{Direct Episode Replay (\texttt{k11b}) vs.\ Flat-Penalty Head (\texttt{h10a}).} On Round 11 (144,791 messages collected Dec 26--28, 2026; strict 82/8/10 chronological split; 14,480 total test messages / 12,932 words-only test messages; 330~ms quiet-server baseline), Figure~\ref{fig:obj_scaling}A shows that training \texttt{k11b} directly on post-Send wait and GPU burn (Eqs.~\ref{eq:direct_obj}--\ref{eq:waste_cost}) strictly outperforms the prior flat-penalty head \texttt{h10a} across every matched GPU-work level: \textbf{73 vs.\ 84~ms} at $+77\%$ extra GPU work, \textbf{54 vs.\ 64~ms} at $+115\%$, \textbf{44 vs.\ 51~ms} at $+153\%$, and \textbf{37 vs.\ 43~ms} at $+192\%$ (overall direct-objective gain 4--5\%; episode replay over BCE 3--5\%). In an unconstrained demo regime (\texttt{0.02/0.04}, burning $\approx 10$ wasted LLM starts and 14 SLM reads/message on an uncongested cluster), \texttt{k11b} reduces mean post-Send wait from \textbf{318 to 26~ms on phones} (vs.\ 31~ms for \texttt{h10a}; 90\% under 100~ms; residual clock floor 4~ms vs.\ 21~ms achieved) and from \textbf{316 to 63~ms on desktop} (vs.\ 72~ms; 76\% under 100~ms; oracle floor 25~ms vs.\ 54~ms achieved).
+
+\subsection{Data Scaling Saturation and Slice-Regression Model Governance}
+\label{sec:scaling}
+
+By Round 12 (228,246 messages through December 28, 2026; 22,825 chronological test messages), we evaluated whether collecting orders of magnitude more typing traces would materially close the remaining gap to the oracle. Figure~\ref{fig:obj_scaling}B and Table~\ref{tab:scaling} reveal rapid sample saturation:
+
+\begin{table}[h!]
+\centering
+\caption{\textbf{Data scaling saturation (Round 12, 22,825 test messages, $+$7\% GPU work) and \texttt{k11b} vs.\ \texttt{k12a} slice-regression audit.} Doubling traces yields only $\sim$2\% additional gain; a statistically significant slice regression on natural questionless prompts ($p=0.0129$) caused us to reject \texttt{k12a}.}
+\label{tab:scaling}
+\footnotesize
+\setlength{\tabcolsep}{4.5pt}
+\begin{tabularx}{\textwidth}{L r r r r}
+\toprule
+\textbf{Training Subset / Slice Audit} & \textbf{Pairwise Rank} & \textbf{Wait Saved (@7\%)} & \textbf{Begun Pre-Send} & \textbf{Precision} \\
+\midrule
+23,470 messages ($1\times$) & 91.0\% & 157~ms & 58.9\% & 63.6\% \\
+46,707 messages ($2\times$) & 92.2\% & 159~ms & 59.5\% & 63.9\% \\
+93,340 messages ($4\times$) & 93.2\% & 163~ms & 59.9\% & 64.2\% \\
+187,161 messages ($8\times$) & 93.7\% & 164~ms & 59.9\% & 64.8\% \\
+\midrule
+\multicolumn{2}{l}{\textbf{Oracle-gap eval (full model vs.\ omniscient oracle, @7\%):}} & \multicolumn{3}{r}{\textbf{167~ms achieved vs.\ 383~ms oracle (43.6\% of ceiling)}} \\
+\midrule
+\multicolumn{5}{l}{\emph{Slice Audit (\texttt{k11b} vs.\ \texttt{k12a}):} Real short ($n=951$): 230 vs.\ 233~ms (unrounded diff $2\pm 3$~ms). Natural no-\texttt{?} ($n=50$):} \\
+\multicolumn{5}{l}{desktop 388 vs.\ 411~ms, mobile 363 vs.\ 398~ms; \textbf{12 slower vs.\ 2 faster} (36 ties; sign test $p=0.0129$) $\to$ \textbf{keep \texttt{k11b}}.} \\
+\bottomrule
+\end{tabularx}
+\end{table}
+
+An $8\times$ increase in training data from 23,470 to 187,161 messages moves pairwise ranking from 91.0\% to 93.7\% and lifts saved wait at $+7\%$ GPU work by only 7~ms (157$\to$164~ms; 23.5k messages already recover \textbf{95.7\%} of full-scale performance, with $\sim$2\% gain per doubling). Full-model training takes just \textbf{35 minutes and \$1.30} on a rented GPU. Comparing the full-checkpoint oracle-gap evaluation (167~ms saved vs.\ 164~ms in the matched subset-scaling retrain) against the omniscient oracle ceiling (383~ms, 43.6\% attained; 216~ms gap at full model, 219~ms in the scaling retrain) confirms that the remaining gap is bounded not by training set size, but by intrinsic human unpredictability given keystrokes alone---directly motivating both our 5\% web telemetry reduction (privacy minimization) and our multi-modal signal investigation (Section~\ref{sec:multimodal}).
+
+\textbf{Caught Slice Regression (\texttt{k12a} Rejected in Favor of \texttt{k11b}).} Across the full Round 12 test set (22,825 messages), a newly retrained head \texttt{k12a} edged out \texttt{k11b} by $+1$--$2$~ms at every matched GPU work point: 144 vs.\ 142~ms ($+4\%$), 164 vs.\ 163~ms ($+7\%$), 190 vs.\ 188~ms ($+12\%$), 219 vs.\ 217~ms ($+20\%$), and 281 vs.\ 280~ms ($+50\%$), and differed insignificantly on 951 real short questions (233 vs.\ 230~ms, unrounded difference $2 \pm 3$~ms). However, on a curated 50-prompt diagnostic slice of everyday natural questions typed \emph{without} a trailing question mark under recorded human typing rhythm, \texttt{k12a} regressed substantially on both desktop (\textbf{411 vs.\ 388~ms}, $+23$~ms worse) and mobile (\textbf{398 vs.\ 363~ms}, $+35$~ms worse), slowing down on \textbf{12 prompts vs.\ improving on only 2} across the 50-prompt set (36 ties; two-sided exact binomial sign test over 14 changed items, \textbf{$p = 0.0129$}). Following strict slice-gated promotion discipline, we rejected \texttt{k12a} and retained \texttt{k11b} on \texttt{r10} in production.
+
+\section{Multi-Modal Intent Signals, Residual Ceilings, and Negative Results}
+\label{sec:multimodal}
+
+Because text-plus-keystroke timing alone saturates at 43.6\% of the oracle ceiling, we systematically audited every additional client-side behavioral and conversational modality available before Send. Figure~\ref{fig:multimodal} and Table~\ref{tab:multimodal} summarize all shipped gains and negative findings.
+
+\begin{figure}[t]
+  \centering
+  \includegraphics[width=\textwidth]{figures/fig4_multimodal_signals.pdf}
+  \caption{\textbf{Multi-modal pre-Send signals and residual ceiling decomposition.} \textbf{(A)} Learned 257-parameter mouse residual network (5-fold CV, 1,729 click-sent messages) cuts click-sent wait from 125 to 90~ms at $+$7\% GPU and 90 to 54~ms at the 0.40 bar while beating hand-crafted rules (84 vs.\ 103~ms). \textbf{(B)} Prior-reply encoder \texttt{a96} lowers follow-up wait from 111 to 82~ms (98~ms at matched GPU waste) and slashes affirmative offer replies from 84 to 8~ms ($n=96$). \textbf{(C)} Voice-silence pre-transcription saves 570~ms (1.54$\to$0.97~s, $n=9$) and decomposition of the 112~ms residual ceiling ($n=2,839$, 190~ms current vs.\ 78~ms oracle) confirms that prior reply captures up to 34~ms (shipped), whereas per-user habits (5~ms oracle, degraded online), Shift-before-punctuation (3~ms), paste (1~ms), Send click (1~ms), and web voice stop ($<$1~ms fleet; mobile trailing space 0~ms in Table~\ref{tab:multimodal}) offer minimal fleet-wide return.}
+  \label{fig:multimodal}
+\end{figure}
+
+\subsection{Desktop Cursor Kinematics (\texttt{send-approach})}
+
+Across 57,509 desktop production messages, 91.4\% are submitted via Enter and \textbf{8.6\% via clicking the Send button}. Crucially, when the pointer enters the Send button region, \textbf{71.0\% of hovers culminate in a click}, with a median hover-to-click lead time of \textbf{0.42~s}---nearly the entire frontier TTFT budget. Even before reaching the button, ballistic cursor acceleration toward Send (consistent with Fitts's law~\cite{fitts1954,mackenzie1992fitts} and kinematic endpoint prediction~\cite{pasqual2014endpoint}) disambiguates unfinished-sounding drafts that the text GRU rightly scores low.
+
+We record cursor distance to Send and path length every 50~ms after typing stops and compute 13 scale-normalized kinematic features over a 200~ms rolling window (exact formulas in Appendix~\ref{app:mouse}): log-distance, fraction of distance traversed from farthest point, path straightness (cosine-like radial displacement over arc length), radial approach velocity ($\mathrm{asinh}(4v)/4$), total cursor speed, rest duration, motion duration, cumulative path length, distance closed, sample count, time since last keystroke, log time-to-arrival (assigned a 10~s sentinel whenever radial approach velocity $v \le 0.01$~px/ms), and prior \texttt{wasOnSend} flag. Fed alongside $\mathrm{logit}(\max p)/5$ into the 257-parameter residual MLP (\texttt{way}/\texttt{odds}), 5-fold cross-validation across the December 28 cross-platform corpus (48,420 messages total; 6,756 [14.0\%] with pointer motion while text was present; 1,729 click-sent; 350~ms simulated TTFT) shows:
+\begin{itemize}[leftmargin=1.5em,itemsep=1.5pt,topsep=1.5pt]
+  \item \textbf{Large click-sent speedup at $+$1\% fleet GPU:} Evaluated over the 6,756 mouse-moved messages, at $+7\%$ GPU work click-sent wait falls from \textbf{125 to 90~ms} ($-35$~ms) while overall mouse-moved wait improves from 389 to 386~ms. At a fixed 0.40 threshold, click-sent wait drops from \textbf{90 to 54~ms} ($-36$~ms; all mouse-moved messages 341$\to$323~ms; GPU burn 17\%$\to$26\% on the 14.0\% mouse-moved subset, corresponding to $\approx +1.0\%$ across all messages).
+  \item \textbf{Learned residual net beats hand-crafted rules:} In a head-to-head comparison on Round 12 mouse-moved traces, a hand-crafted heuristic rule slightly degraded overall wait (\textbf{397~ms} vs.\ 385~ms no-mouse, click 103 vs.\ 118~ms) due to false triggers when users moved the mouse past Send toward scrollbars or browser tabs, whereas the learned 257-parameter network preserved overall wait (\textbf{386~ms}) while slashing click wait to \textbf{84~ms} (also beating a two-step mixture at 388 / 93~ms).
+  \item \textbf{Live preview confirmation:} Across 4 deliberately unfinished-sounding prompts clicked after 0.42~s pointer approach, speculation triggered 0--166~px away from Send and delivered live TTFT of \textbf{35--44~ms} versus \textbf{820--1,070~ms} when submitted via Enter.
+\end{itemize}
+
+\subsection{Prior-Reply Context Conditioning (\texttt{a96}) and Synthetic Negative Transfer}
+
+Evaluating \texttt{a96} on 9,200 held-out WildChat-4.8M~\cite{zhao2024wildchat} follow-up pairs cuts first-12-character negative log-likelihood from \textbf{1.71 to 1.63 nats}. In live multi-turn session replays ($n=228$ all follow-ups), conditioning draft $h_0$ on the prior 160 characters of the assistant's reply cuts wait from \textbf{111 to 82~ms} (reducing turns $>100$~ms from 39\% to 30\%; at matched GPU waste [324 vs.\ 328~ms GPU waste, bar 0.25], wait drops cleanly from 111 to \textbf{98~ms}, $>100$~ms: 39\%$\to$36\%). The impact concentrates dramatically on \textbf{affirmative replies to assistant offers ($n=96$)}, where post-Send wait collapses from \textbf{84 to 8~ms} ($>100$~ms turns drop from 32\% to \textbf{4\%}) while \emph{simultaneously reducing} GPU waste from 98 to 81~ms!
+
+\textbf{Negative Result --- Synthetic Head Fine-Tuning Transfers Negatively.} We also tested fine-tuning the policy head \texttt{k11b} jointly with \texttt{a96} on synthetic follow-up timing traces generated from public WildChat-4.8M pairs. While this looked strongly positive on the public holdout (141$\to$112~ms), evaluating it on \textbf{9,133 real production follow-ups} exposed clear negative transfer: wait \emph{worsened} from 134 to \textbf{142~ms} at 150~ms TTFT and from 270 to \textbf{285~ms} at 350~ms TTFT. Because real human pause rhythms differ structurally from synthetic typing timings, we kept \texttt{a96} trained purely as a next-character language-model initializer without modifying \texttt{k11b}'s real-trace timing policy.
+
+\subsection{Voice-Silence Pre-Transcription and Residual Ceiling Audit}
+
+\textbf{Voice-Silence Pre-Transcription (\texttt{voice-ear}).} Dictated messages defeat keystroke prediction because speech-to-text (STT) dumps the entire transcript into the composer at once: on Android, voice accounts for \textbf{16\% of traffic} (50,000 of 85,000 dictated turns in a 6-hour sample) with a median delay of only \textbf{13~ms} between STT arrival and Send, leaving 498~ms average wait. Detecting conversational silence on-device ($200\text{ ms} + 1\%$ of utterance duration) allows streaming pre-transcription to start before the user taps Stop. In live tests ($n=9$ turns, Stop tapped 0.7~s after last word), transcript landing dropped from \textbf{0.75 to 0.28~s} and end-to-end TTFT fell from \textbf{1.54 to 0.97~s ($-0.57$~s saved)}.
+
+\begin{table}[t!]
+\centering
+\caption{\textbf{Residual signal ceiling audit ($n=2,839$, Dec 28, 2026, 350~ms TTFT) and empirical negative results.} Current \texttt{0.05/0.20} wait is 190~ms (48\% $<100$~ms; 2.1 LLM / 9 SLM wasted) vs.\ 78~ms oracle floor (112~ms residual gap; 61~ms desktop no-mark, 36~ms phone no-mark).}
+\label{tab:multimodal}
+\footnotesize
+\setlength{\tabcolsep}{4pt}
+\begin{tabularx}{\textwidth}{l r r l L}
+\toprule
+\textbf{Candidate Signal / Method} & \textbf{Share} & \textbf{Max Save} & \textbf{Status} & \textbf{Empirical Verdict} \\
+\midrule
+Prior assistant reply (\texttt{a96}) & 31\% (6\% short) & 34~ms (7~ms) & \textbf{Shipped} & 111$\to$82~ms follow-ups; 84$\to$8~ms offers ($n=96$). \\
+Mouse-to-Send kinematics & 8.6\% desk. & 35--36~ms* & \textbf{Shipped} & *Click subset (125$\to$90~ms @7\% GPU); $+1\%$ fleet GPU. \\
+Voice-silence pre-STT & 3\% web / 16\% Andr. & 570~ms* & \textbf{Shipped} & *Live voice turns (1.54$\to$0.97~s, $n=9$); 0.5~ms web fleet. \\
+Shift keydown before \texttt{?}/\texttt{!} & 7\% & 3~ms & Rejected & Tiny fleet ceiling; keystroke-only signal too brief. \\
+Paste event & 10\% & 1~ms & Rejected & Already captured implicitly by event GRU jump. \\
+Send click event alone & 5\% all-plat. & 1~ms & Rejected & Click occurs too late; cursor approach supersedes it. \\
+Mobile trailing space & 7\% & 0~ms & Rejected & Zero incremental signal beyond existing GRU state. \\
+Per-user typing habits ($n=551$) & All & 5~ms oracle & Rejected & Degraded live online latency at matched GPU work. \\
+Caret-elsewhere guard ($n=379$) & Edits & --- & Rejected & Only 2/793 (0.25\%, CI 0.07--0.91\%) false starts. \\
+600M LLM reader backbone & All & $+3$--$6\%$ & Rejected & Too large/slow for browser \& mobile client execution. \\
+\bottomrule
+\end{tabularx}
+\end{table}
+
+\textbf{Residual Ceiling Audit and Honest Negative Results.} Auditing 2,839 production messages (Dec 28, 2026 19:30--21:30 UTC; 350~ms simulated TTFT; 86\% total platform traffic on mobile apps; 351 Android messages in subset, where Android wait is 273~ms at \texttt{0.05/0.20} and 328~ms at \texttt{0.06/0.40} due to web-heavy training data) shows that \texttt{0.05/0.20} achieves 190~ms average wait (48\% $<100$~ms; 2.1 wasted LLM starts, 9 SLM reads) and \texttt{0.06/0.40} achieves 263~ms (31\% $<100$~ms; 0.5 LLM, 8 SLM) against a \textbf{78~ms omniscient oracle floor}. Of the remaining \textbf{112~ms gap} (61~ms on desktop questionless prompts, 36~ms on mobile questionless prompts), prior-reply context (\texttt{a96}) had the single largest ceiling (34~ms across the 31\% multi-turn slice, 7~ms on the 6\% short-reply slice) and was shipped. Four intuitively appealing ideas were rigorously tested and \emph{rejected}:
+\begin{enumerate}[leftmargin=1.5em,itemsep=1.5pt,topsep=1.5pt]
+  \item \emph{Per-user habit tracking ($n=551$):} Conditioning on a user's historical mean pause, punctuation rate, and message length had an oracle upper bound of only 5~ms and \emph{degraded} latency when evaluated online at matched GPU work due to variance across tasks within the same user.
+  \item \emph{Caret-elsewhere suppression ($n=379$):} Suppressing speculation whenever the text cursor sits inside rather than at the end of the draft prevented only \textbf{2 out of 793 false starts} (0.25\%, Wilson 95\% CI $[0.07\%, 0.91\%]$).
+  \item \emph{Scaling the client backbone to a 600M-parameter LLM reader:} Benchmarking a 600M causal LLM as the draft reader yielded only $+3$--$6\%$ additional accuracy at orders-of-magnitude higher memory and latency, making a 2.11~MiB GRU decisively Pareto-optimal on device.
+  \item \emph{Low-leverage UI micro-signals:} Detecting Shift keydown before \texttt{?}/\texttt{!} (3~ms ceiling), explicit paste hooks (1~ms), bare click events (1~ms), and mobile keyboard auto-spaces (0~ms) did not justify added client complexity.
+\end{enumerate}
+
+\section{Live Preview Benchmarks and 100\% Production Web Deployment}
+\label{sec:live}
+
+\begin{figure}[t]
+  \centering
+  \includegraphics[width=\textwidth]{figures/fig5_live_preview_and_production.pdf}
+  \caption{\textbf{Controlled live preview benchmarks and 100\% production web launch.} \textbf{(A)} Side-by-side live preview ($n=24$ runs/arm, 12 questions, 300~ms send pause): mean TTFT drops from 426~ms (\texttt{Off}) to 188~ms (\texttt{0.06/0.40}) and \textbf{111~ms} (\texttt{0.05/0.20}; median 406$\to$79$\to$63~ms), raising $<100$~ms share from 0/24 to 14/24 (Fisher $p=8.13\times 10^{-6}$) and 18/24 ($p=3.68\times 10^{-8}$), alongside send-path micro-optimizations (60~ms pause). \textbf{(B)} 100\% web production launch (Dec 29, 2026 18:23 UTC; 14:30--14:45 ET day-over-day): fleet web p50 falls from 597--619 to 490--521~ms ($\sim$100~ms raw, $\sim$70~ms DiD excess over untreated mobile 592--638$\to$562--603~ms); stratified early-triggered web turns ($\sim$25\% share) achieve \textbf{235~ms p50 / 1,170~ms p95} vs.\ 579~ms / 1,640~ms non-early with non-inferior error rates (0.18\% vs.\ 0.23\%, Fisher $p=1.000$).}
+  \label{fig:live}
+\end{figure}
+
+\subsection{Controlled Side-by-Side Preview Trials and Send-Path Profiling}
+
+Before global rollout, we ran controlled side-by-side live preview trials (December 28, 2026, 16:50 ET) across 12 representative prompts executed twice per arm ($n=24$ runs/arm) with a realistic 300~ms pause after the final character before Send (Figure~\ref{fig:live}A, Table~\ref{tab:live}). Alongside Preemptive Prompting, end-to-end waterfall profiling (measured with a tight 60~ms pre-Send pause across three rounds on the same 12 prompts) exposed two non-model send-path bottlenecks on the critical path: bypassing an extra API proxy hop via direct host routing saved \textbf{65~ms} (316$\to$251~ms), and warming the CORS preflight cache before Send saved \textbf{64~ms} (366$\to$302~ms).
+
+With those transport paths warm, enabling Preemptive Prompting at the conservative \texttt{0.06/0.40} operating point cut mean live TTFT by \textbf{55.9\%} (426$\to$188~ms) and median TTFT by \textbf{80.5\%} (406$\to$79~ms), delivering \textbf{14/24 (58.3\%, Wilson 95\% CI $[38.8\%, 75.5\%]$)} sub-100~ms responses versus 0/24 baseline (two-sided Fisher exact $p = 8.13\times 10^{-6}$). At the aggressive \texttt{0.05/0.20} demo setting, mean TTFT fell \textbf{73.9\%} to \textbf{111~ms} (median \textbf{63~ms}), with \textbf{18/24 (75.0\%, Wilson 95\% CI $[55.1\%, 88.0\%]$)} turns arriving in under 100~ms (Fisher $p = 3.68\times 10^{-8}$). Note that because the 24 runs per arm comprise 2 replicates of 12 prompts, treating runs as independent is slightly anti-conservative; conservatively collapsing to $n=12$ unique prompts remains strongly significant (7/12 vs.\ 0/12: Fisher $p=4.58\times 10^{-3}$; 9/12 vs.\ 0/12: $p=3.37\times 10^{-4}$).
+
+\begin{table}[t!]
+\centering
+\caption{\textbf{Controlled live preview ($n=24$/arm) and 100\% production web launch telemetry (Dec 29, 2026).} Exact two-sided Fisher tests~\cite{fisher1922} and Wilson 95\% confidence intervals~\cite{wilson1927} accompany all proportion comparisons.}
+\label{tab:live}
+\footnotesize
+\setlength{\tabcolsep}{4pt}
+\begin{tabularx}{\textwidth}{l r r r L}
+\toprule
+\textbf{Evaluation Regime / Arm} & \textbf{p50} & \textbf{Mean / p95} & \textbf{Key Rate} & \textbf{Statistical Notes} \\
+\midrule
+\multicolumn{5}{l}{\emph{Controlled Live Preview ($n=24$/arm: 12 prompts $\times$ 2 replicates, 300~ms pause)}} \\
+Off (Baseline) & 406~ms & 426~ms mean & 0/24 $<$100~ms & 0.0\%, CI $[0.0\%, 13.8\%]$ \\
+Preemptive \texttt{0.06/0.40} & 79~ms & 188~ms mean & 14/24 $<$100~ms & 58.3\% $[38.8\%, 75.5\%]$; $p=8.13\times 10^{-6}$ \\
+Preemptive \texttt{0.05/0.20} & 63~ms & 111~ms mean & 18/24 $<$100~ms & 75.0\% $[55.1\%, 88.0\%]$; $p=3.68\times 10^{-8}$ \\
+\midrule
+\multicolumn{5}{l}{\emph{100\% Web Production Launch (Dec 29, 2026 18:23 UTC; 14:30--14:45 ET Day-over-Day)}} \\
+Web Fleet (Prior Day) & 597--619~ms & --- & 0\% early & Prior-day baseline (mid 608.0~ms) \\
+Web Fleet (Launch Day) & 490--521~ms & --- & $\sim$25\% early & Mid 505.5~ms ($\sim$100~ms raw, $\sim$70~ms DiD) \\
+Mobile (Untreated Ctrl) & 592--638$\to$562--603 & --- & 0\% early & Modest ambient shift ($-$30 to $-$35~ms) \\
+\midrule
+\multicolumn{5}{l}{\emph{Stratified Web Telemetry (Observational, Non-Randomized)}} \\
+1st 30~min: Early vs.\ Non & 273 vs.\ 577~ms & --- & 2/1,105 (0.18\%) & Error CI $[0.05\%, 0.66\%]$ \\
+Steady: Early ($\sim$25\%) & \textbf{235~ms} & 1,170~ms p95 & 1/546 (0.18\%) & CI $[0.03\%, 1.03\%]$; vs.\ non $p=1.000$ \\
+Steady: Non-Early ($\sim$75\%) & 579~ms & 1,640~ms p95 & 4/1,776 (0.23\%) & CI $[0.09\%, 0.58\%]$; pooled early 3/1,651 \\
+\bottomrule
+\end{tabularx}
+\end{table}
+
+\subsection{100\% Production Web Launch and Honest Causal Caveats}
+
+On December 29, 2026 at 18:23 UTC, Preemptive Prompting (\texttt{2026-12-28-n} + \texttt{early-bar} + \texttt{same-meaning} + \texttt{early-turn}) launched to 100\% of eligible web production traffic (Figure~\ref{fig:live}B, Table~\ref{tab:live}).
+
+\textbf{Fleet-Level Difference-in-Differences.} Comparing the identical afternoon peak window (14:30--14:45~ET) day-over-day, overall fleet web TTFT p50 shifted downward by roughly \textbf{100~ms} raw, moving from \textbf{597--619~ms} (midpoint 608.0~ms) on the prior day to \textbf{490--521~ms} (midpoint 505.5~ms; raw delta $-102.5$~ms) on launch day. Over the same wall-clock windows, untreated mobile app traffic---sharing the same backend frontier GPU cluster and routing stack---shifted modestly by $-30$ to $-35$~ms from \textbf{592--638~ms} (midpoint 615.0~ms) to \textbf{562--603~ms} (midpoint 582.5~ms; delta $-32.5$~ms). Subtracting this shared ambient cluster shift yields a net Difference-in-Differences excess web reduction of \textbf{$\sim$70~ms} ($-102.5 - (-32.5) = -70.0$~ms), corroborating substantial pre-Send savings across the live web fleet.
+
+\textbf{Stratified Latency and Non-Inferior Reliability.} Within live post-launch web traffic, roughly 25\% of eligible turns had an active speculative answer ready when Send arrived. In the first 30 minutes, early-triggered turns posted \textbf{273~ms p50} versus 577~ms non-early; once caches and \texttt{early-bar} windows stabilized (post 13:55 ET), early-triggered turns delivered \textbf{235~ms p50 (1,170~ms p95)} versus \textbf{579~ms p50 (1,640~ms p95)} for non-early turns. Crucially, reliability showed zero regression: Window~1 early turns incurred \textbf{2/1,105 errors (0.18\%, Wilson 95\% CI $[0.05\%, 0.66\%]$)}, and steady Window~2 early turns incurred \textbf{1/546 errors (0.18\%, CI $[0.03\%, 1.03\%]$)} versus \textbf{4/1,776 (0.23\%, CI $[0.09\%, 0.58\%]$)} for non-early turns (two-sided Fisher $p = 1.000$; pooled early 3/1,651 [0.18\%] vs.\ non-early 4/1,776 [0.23\%], $p = 1.000$).
+
+\textbf{Methodological Honesty: Observational Stratification vs.\ Causal A/B.} We explicitly caution against interpreting the 344~ms stratified gap (235 vs.\ 579~ms) as a pure average treatment effect across all web traffic. Because the on-device predictor fires selectively on higher-confidence, often cleaner or shorter prompts (whereas pasted long prompts, attachments, or complex mid-edit turns fall into the non-early stratum), the stratified comparison mixes genuine pre-Send overlap with prompt-difficulty selection bias. Notably, multiplying the $\sim$25\% early share by the 344~ms stratified gap gives 86~ms---leaving roughly $\sim$16~ms of positive prompt-selection bias above our $\sim$70~ms DiD fleet estimate. Exact causal estimation of both TTFT and net fleet GPU overhead awaits a randomized 90/10 holdout A/B test scheduled once mobile apps join the rollout.
+
+\section{Related Work}
+\label{sec:related}
+
+\textbf{Post-Send LLM Serving and Speculative Decoding.} Modern LLM serving engines dramatically reduce post-Send inference cost through PagedAttention~\cite{kwon2023vllm}, prefix-tree KV caching~\cite{zheng2024sglang,gim2024promptcache}, chunked prefill~\cite{agrawal2024sarathi}, prefill-decode disaggregation~\cite{zhong2024distserve,patel2024splitwise}, and token-level speculative decoding such as standard draft-verify~\cite{leviathan2023speculative,chen2023accelerating} and EAGLE-3~\cite{li2025eagle3}. Pre-turn SLM routers~\cite{chen2023frugalgpt,ding2024hybridllm,ong2024routellm,palmer2026ecorouter} similarly optimize routing, tool prefetch, and zero-LLM instant replies once a request arrives. Preemptive Prompting is strictly orthogonal and additive to all of these methods: it moves the arrival boundary $t=0$ backward into the user's typing and cursor-approach phase, feeding the exact same disaggregated, cached, and routed serving stack earlier while protecting it from speculative queueing congestion~\cite{dean2013tail}.
+
+\textbf{Speculative Execution and Predictive Prefetching in Systems.} Hiding network and I/O latency via speculative execution has deep roots in distributed systems---from predictive web prefetching~\cite{padmanabhan1996prefetch} to Speculator's causal rollback in distributed file systems~\cite{nightingale2005speculator}. LLM serving adds two distinct wrinkles absent in static file or HTTP prefetching: (i) every speculative miss consumes high-cost stateful GPU prefill/decode cycles that amplify queueing delay for concurrent users, necessitating closed-loop load-adaptive control (\texttt{early-bar}); and (ii) natural language prompts tolerate minor syntactic edits (punctuation, capitalization, apostrophes) while remaining semantically fragile to single-character domain changes (\texttt{"5 MB"} vs.\ \texttt{"5 Mb"}), requiring deterministic server-verified semantic equivalence (\texttt{same-meaning}).
+
+\textbf{Keystroke Dynamics, Cursor Kinematics, and Conversational Turn-Taking.} Large-scale typing studies characterize inter-keystroke intervals, burstiness, and touch vs.\ desktop differences~\cite{dhakal2018typing,palin2019mobiletyping}, while writing assistants such as Smart Compose~\cite{chen2019smartcompose} predict next tokens to assist composition rather than pre-executing downstream LLM inference. In spoken dialogue, TurnGPT~\cite{ekstedt2020turngpt} and conversational turn-taking models~\cite{skantze2021turntaking} predict end-of-turn boundaries from prosody and lexical cues. In desktop HCI, Fitts's law~\cite{fitts1954,mackenzie1992fitts} and kinematic endpoint predictors~\cite{ziebart2012pointing,pasqual2014endpoint} infer target buttons from pointer trajectories. Preemptive Prompting unifies character-level completion, interaction cadence, desktop cursor kinematics, and multi-turn prior-reply context inside a single 1.11M-parameter model trained directly against downstream GPU serving economics, while upholding strict keystroke privacy boundaries motivated by the keystroke side-channel literature~\cite{song2001timing,monaco2018keystroke}.
+
+\section{Limitations, Cross-Domain Extensions, and Future Work}
+\label{sec:limitations}
+
+Four concrete limitations define our immediate roadmap:
+\begin{enumerate}[leftmargin=1.5em,itemsep=2pt,topsep=2pt]
+  \item \textbf{Mobile App Rollout (86\% of Traffic):} Although native iOS Swift and Android Kotlin runtimes are already implemented and parity-verified ($\le 5\times 10^{-5}$), the December 29 launch targeted web only, and training traces remain predominantly web-skewed (explaining higher Android wait of 273~ms vs.\ 190~ms overall in Section~\ref{sec:multimodal}). Native mobile telemetry remains at 100\% sampling to train a mobile-balanced predictor covering touch keyboards, auto-correct bursts, and Android's 16\% voice-dictation slice.
+  \item \textbf{Non-Latin / CJK Character Coverage:} The 128-entry character table folds Latin scripts efficiently via \texttt{IS\_UPPER} and \texttt{IS\_ACCENTED} flags, but CJK and non-Latin IME composition (where multi-keystroke pinyin/kana buffers commit whole characters at once) require dedicated IME composition-end signals and hashed subword/byte embeddings.
+  \item \textbf{Randomized 90/10 Causal A/B and Voice Quota Accounting:} Quantifying exact average treatment effect on fleet TTFT, net GPU utilization, and multi-turn engagement requires a long-horizon randomized 90/10 holdout experiment free of prompt-selection confounding, alongside unified quota accounting for streaming voice pre-transcription.
+  \item \textbf{Cross-Industry Generalization:} The three architectural primitives introduced here---a sub-millisecond on-device completion/intent predictor, a side-effect-isolated read-only speculative lattice, and a load-adaptive queueing controller---generalize directly beyond consumer chat: to \emph{IDE and coding agents} speculatively pre-indexing referenced files, AST symbols, and MCP tool schemas while the developer finishes typing a task prompt; to \emph{enterprise RAG copilots} pre-running permissions-checked vector retrieval during composition; and to \emph{real-time voice agents} overlapping speculative prefill with end-of-utterance silence while holding tool execution strictly behind final utterance commit.
+\end{enumerate}
+
+\section{Conclusion}
+\label{sec:conclusion}
+
+Post-Send serving optimizations face a hard lower bound set by network round-trip time, authentication, routing, and prefill after $t=0$. Preemptive Prompting breaks past that boundary by moving setup, pre-turn routing, and up to 64 tokens of frontier LLM decode ahead of Send through a 1.11M-parameter \texttt{int16} on-device predictor paired with a side-effect-isolated server lattice, deterministic semantic verification, and closed-loop load-adaptive queueing control. Across 228,246 chronological typing traces, 5.48M production turns, controlled live previews ($426\to 111$~ms mean, Fisher $p=3.68\times 10^{-8}$), and a 100\% web production deployment ($\sim$100~ms raw / $\sim$70~ms DiD fleet p50 reduction with non-inferior 0.18\% error rate), our results demonstrate that pre-Send speculative execution delivers near-instantaneous LLM responsiveness in production---provided model training accounts directly for variable GPU cancellation cost, training pipelines eliminate subtle post-Send leakage bugs, and server admission adapts dynamically to prevent fixed-fleet queueing collapse.
+
+\paragraph{Artifact Availability and Dataset Attribution.} Reference cross-platform inference code (TypeScript, Swift, Kotlin) and trained predictor weights are released as source-available artifacts under a non-commercial license (commercial use requires written permission from EcoGPT); raw user keystroke traces are strictly private, anonymized, and ephemeral (29-day retention) and are not released. Public character language-model and prior-reply pretraining used \textbf{WildChat-1M} and \textbf{WildChat-4.8M} under the ODC-BY license~\cite{zhao2024wildchat}.
+
+\appendix
+
+\section{Exact 32-Tensor Model Inventory (\texttt{2026-12-28-n})}
+\label{app:tensors}
+
+Table~\ref{tab:app_tensors} lists every tensor in the deployed \texttt{int16}-quantized checkpoint (\texttt{2026-12-28-n}; 1,106,720 total parameters = 2,213,440 raw bytes = 2.11~MiB; 957,887 core typing parameters + 148,576 \texttt{a96} prior-reply parameters + 257 mouse residual parameters).
+
+\begin{table}[H]
+\centering
+\caption{\textbf{Complete 32-tensor inventory of deployed checkpoint \texttt{2026-12-28-n}.}}
+\label{tab:app_tensors}
+\footnotesize
+\setlength{\tabcolsep}{4pt}
+\begin{tabular}{@{}l l r r | l l r r@{}}
+\toprule
+\textbf{Tensor} & \textbf{Group} & \textbf{Shape} & \textbf{Params} & \textbf{Tensor} & \textbf{Group} & \textbf{Shape} & \textbf{Params} \\
+\midrule
+\texttt{letter.weight} & Text & $[128, 16]$ & 2,048 & \texttt{still.bias} & Head & $[192]$ & 192 \\
+\texttt{text.weight\_ih\_l0} & Text & $[1536, 18]$ & 27,648 & \texttt{wait.weight} & Head & $[192, 3]$ & 576 \\
+\texttt{text.weight\_hh\_l0} & Text & $[1536, 512]$ & 786,432 & \texttt{mid.weight} & Head & $[64, 192]$ & 12,288 \\
+\texttt{text.bias\_ih\_l0} & Text & $[1536]$ & 1,536 & \texttt{mid.bias} & Head & $[64]$ & 64 \\
+\texttt{text.bias\_hh\_l0} & Text & $[1536]$ & 1,536 & \texttt{out.weight} & Head & $[2, 64]$ & 128 \\
+\texttt{next.weight} & Comp. & $[128, 512]$ & 65,536 & \texttt{out.bias} & Head & $[2]$ & 2 \\
+\texttt{next.bias} & Comp. & $[128]$ & 128 & \texttt{look.weight} & \texttt{a96} & $[1, 512]$ & 512 \\
+\texttt{over.weight} & Comp. & $[1, 512]$ & 512 & \texttt{into.weight} & \texttt{a96} & $[96, 1024]$ & 98,304 \\
+\texttt{over.bias} & Comp. & $[1]$ & 1 & \texttt{into.bias} & \texttt{a96} & $[96]$ & 96 \\
+\texttt{kind.weight} & Event & $[22, 10]$ & 220 & \texttt{start.weight} & \texttt{a96} & $[512, 96]$ & 49,152 \\
+\texttt{event.weight\_ih\_l0} & Event & $[168, 14]$ & 2,352 & \texttt{start.bias} & \texttt{a96} & $[512]$ & 512 \\
+\texttt{event.weight\_hh\_l0} & Event & $[168, 56]$ & 9,408 & \texttt{way.weight} & Mouse & $[16, 14]$ & 224 \\
+\texttt{event.bias\_ih\_l0} & Event & $[168]$ & 168 & \texttt{way.bias} & Mouse & $[16]$ & 16 \\
+\texttt{event.bias\_hh\_l0} & Event & $[168]$ & 168 & \texttt{odds.weight} & Mouse & $[1, 16]$ & 16 \\
+\texttt{gist.weight} & Head & $[32, 512]$ & 16,384 & \texttt{odds.bias} & Mouse & $[1]$ & 1 \\
+\texttt{gist.bias} & Head & $[32]$ & 32 & & & & \\
+\texttt{still.weight} & Head & $[192, 159]$ & 30,528 & \textbf{Total (32 tensors)} & \textbf{All} & \texttt{int16} & \textbf{1,106,720} \\
+\bottomrule
+\end{tabular}
+\end{table}
+
+\section{Load-Adaptive Bar Knot Schedule (\texttt{early-bar})}
+\label{app:early_bar}
+
+Each server replica maintains a rolling 5-minute ring buffer of up to 50 recent frontier first-word latencies (ms). Let $m$ be the median latency of samples within the last 5 minutes. If fewer than 8 samples exist, $\mathrm{earlyBar} = 0.55$ (conservative cold-start fallback). If $m \ge 700\text{ ms}$, $\mathrm{earlyBar} = 1.0$ (circuit breaker: disables all pre-Send LLM starts). For $m \in [220, 464]\text{ ms}$, $\mathrm{earlyBar}$ interpolates linearly between adjacent knots in Table~\ref{tab:app_knots}, rounded to $0.01$ (clamping to $0.08$ below $220\text{ ms}$ and $0.55$ for $m \in (464, 700)\text{ ms}$).
+
+\begin{table}[H]
+\centering
+\caption{\textbf{Production 13-bucket empirical load curve (5.48M turns) and 7-knot \texttt{early-bar} schedule.}}
+\label{tab:app_knots}
+\footnotesize
+\setlength{\tabcolsep}{4.5pt}
+\begin{tabular}{@{}r r r r r | r r@{}}
+\toprule
+\textbf{Turns/min/node} & \textbf{Turns} & \textbf{p50 TTFT} & \textbf{p95 TTFT} & \textbf{ms/tok} & \textbf{Knot Median} & \textbf{\texttt{earlyBar}} \\
+\midrule
+566 & 172,682 & 220~ms & 542~ms & 4.12 & $\le$ 220~ms & 0.08 \\
+652 & 273,650 & 244~ms & 603~ms & 4.30 & 244~ms & 0.10 \\
+744 & 345,941 & 259~ms & 625~ms & 4.51 & 259~ms & 0.15 \\
+847 & 288,144 & 279~ms & 665~ms & 4.65 & 279~ms & 0.20 \\
+950 & 517,976 & 301~ms & 710~ms & 4.73 & 301~ms & 0.30 \\
+1,058 & 867,457 & 339~ms & 800~ms & 4.83 & (interp.) & 0.35 \\
+1,151 & 1,478,806 & 379~ms & 893~ms & 4.87 & 379~ms & 0.40 \\
+1,242 & 1,043,351 & 418~ms & 1,007~ms & 4.88 & (interp.) & 0.47 \\
+1,333 & 399,795 & 464~ms & 1,141~ms & 4.85 & 464~ms & 0.55 \\
+1,443 & 94,736 & 602~ms & 1,606~ms & 4.85 & 464--699~ms & 0.55 \\
+1,554 / 1,631 / 1,726 & 7d peak & 718 / 768 / 986 & 2,007--2,427 & 5.06--5.12 & $\ge$ 700~ms & \textbf{1.00 (OFF)} \\
+\bottomrule
+\multicolumn{7}{l}{\scriptsize Note: The 10 mid-load buckets sum to 5,482,538 turns; 1,700 tail turns ($<$566 turns/min/node) give 5,484,238 total.}
+\end{tabular}
+\end{table}
+
+\section{Exact 13 Desktop Mouse Kinematic Features (\texttt{send-approach})}
+\label{app:mouse}
+
+Let $P = \{(t_i, d_i, s_i)\}_{i=1}^{k}$ ($k \ge 1$) be pointer samples recorded at 50~ms intervals since the last edit or leaving Send, where $t_i$ is event timestamp (ms), $d_i$ is Euclidean distance (px) to the Send button, and $s_i$ is step displacement (px). Let $I_{\mathrm{lat}} = \{i \in \{1,\dots,k\} : t_k - t_i < 200\text{ ms}\}$, let $j = \max(1,\, \min(I_{\mathrm{lat}}) - 1)$ index the sample immediately preceding the 200~ms window, $\Delta t = \max(50,\, t_k - t_j)$, $\Delta d = d_j - d_k$, radial approach velocity $v = \Delta d / \Delta t$, floored recent arc length $L_{\mathrm{lat}} = \max(1, \sum_{i \in I_{\mathrm{lat}}} s_i)$ (floored at 1~px for numerical stability in both $f_3$ and $f_5$), cumulative path $L_{\mathrm{all}} = \sum_{i=1}^{k} s_i$, farthest distance $d_{\max} = \max_{1 \le i \le k} d_i$, evaluation time $t = t_{\mathrm{clock}} + \Delta_{\mathrm{wait}}$ (last step clock plus elapsed idle pause), $t_{\mathrm{key}}$ be the last keystroke timestamp, and \texttt{wasOnSend} indicate whether the pointer previously hovered over and exited Send since the last edit. The 13 normalized inputs to the mouse residual MLP (concatenated with $\mathrm{logit}(\max(p_{\mathrm{typed}}, p_{\mathrm{finished}}))/5$ as feature 14) are:
+\begin{align*}
+  f_1 &= \tfrac{1}{8}\ln(1 + d_k), &
+  f_2 &= \frac{d_{\max} - d_k}{\max(1, d_{\max})}, &
+  f_3 &= \mathrm{clip}\!\left(\frac{\Delta d}{L_{\mathrm{lat}}},\, -1,\, 1\right), \\
+  f_4 &= \tfrac{1}{4}\mathrm{asinh}(4v), &
+  f_5 &= \tfrac{1}{2}\ln\!\left(1 + \frac{L_{\mathrm{lat}}}{\Delta t}\right), &
+  f_6 &= \tfrac{1}{10}\ln(1 + t - t_k), \\
+  f_7 &= \tfrac{1}{10}\ln(1 + t - t_1), &
+  f_8 &= \tfrac{1}{10}\ln(1 + L_{\mathrm{all}}), &
+  f_9 &= \tfrac{1}{8}\ln(1 + d_{\max} - d_k), \\
+  f_{10} &= \tfrac{1}{5}\ln(1 + k), &
+  f_{11} &= \tfrac{1}{12}\ln(1 + t - t_{\mathrm{key}}), &
+  f_{12} &= \tfrac{1}{10}\ln\!\left(1 + \begin{cases} 10000 & v \le 0.01 \\ d_k / v & v > 0.01 \end{cases}\right), \\
+  f_{13} &= \mathbb{I}[\texttt{wasOnSend}].
+\end{align*}
+
+\begin{thebibliography}{32}
+
+\bibitem{kwon2023vllm}
+W.~Kwon, Z.~Li, S.~Zhuang, Y.~Sheng, L.~Zheng, C.~H. Yu, J.~E. Gonzalez, H.~Zhang, and I.~Stoica.
+\newblock Efficient memory management for large language model serving with {PagedAttention}.
+\newblock In \emph{Proceedings of SOSP}, 2023.
+
+\bibitem{zheng2024sglang}
+L.~Zheng, L.~Yin, Z.~Xie, C.~Sun, J.~Huang, C.~H. Yu, S.~Cao, C.~Kozyrakis, I.~Stoica, J.~E. Gonzalez, C.~Barrett, and Y.~Sheng.
+\newblock {SGLang}: Efficient execution of structured language model programs.
+\newblock In \emph{Advances in NeurIPS}, 2024.
+
+\bibitem{agrawal2024sarathi}
+A.~Agrawal, N.~Kedia, A.~Panwar, J.~Mohan, N.~Kwatra, B.~S. Gulavani, A.~Tumanov, and R.~Ramjee.
+\newblock Taming throughput-latency tradeoff in {LLM} inference with {Sarathi-Serve}.
+\newblock In \emph{Proceedings of OSDI}, 2024.
+
+\bibitem{zhong2024distserve}
+Y.~Zhong, S.~Liu, J.~Chen, J.~Hu, Y.~Zhu, X.~Liu, X.~Jin, and H.~Zhang.
+\newblock {DistServe}: Disaggregating prefill and decoding for goodput-optimized large language model serving.
+\newblock In \emph{Proceedings of OSDI}, 2024.
+
+\bibitem{patel2024splitwise}
+P.~Patel, E.~Choukse, C.~Zhang, A.~Shah, \.{I}.~Goiri, S.~Maleki, and R.~Bianchini.
+\newblock Splitwise: Efficient generative {LLM} inference using phase splitting.
+\newblock In \emph{Proceedings of ISCA}, 2024.
+
+\bibitem{gim2024promptcache}
+I.~Gim, G.~Chen, S.~Lee, N.~Sarda, A.~Khandelwal, and L.~Zhong.
+\newblock Prompt Cache: Modular attention reuse for low-latency inference.
+\newblock In \emph{Proceedings of MLSys}, 2024.
+
+\bibitem{leviathan2023speculative}
+Y.~Leviathan, M.~Kalman, and Y.~Matias.
+\newblock Fast inference from transformers via speculative decoding.
+\newblock In \emph{Proceedings of ICML}, 2023.
+
+\bibitem{chen2023accelerating}
+C.~Chen, S.~Borgeaud, G.~Irving, J.-B. Lespiau, L.~Sifre, and J.~Jumper.
+\newblock Accelerating large language model decoding with speculative sampling.
+\newblock \emph{arXiv preprint arXiv:2302.01318}, 2023.
+
+\bibitem{li2025eagle3}
+Y.~Li, F.~Wei, C.~Zhang, and H.~Zhang.
+\newblock {EAGLE-3}: Scaling up inference acceleration of large language models via training-time test.
+\newblock \emph{arXiv preprint arXiv:2503.01840}, 2025.
+
+\bibitem{palmer2026ecorouter}
+K.~Palmer.
+\newblock {EcoRouter}: Sub-30ms unified pre-turn routing, adaptive reasoning effort, and zero-{LLM} generative instant replies on partitioned {Blackwell} {GPUs}.
+\newblock \emph{EcoGPT Research Preprint}, 2026.
+
+\bibitem{chen2023frugalgpt}
+L.~Chen, M.~Zaharia, and J.~Zou.
+\newblock {FrugalGPT}: How to use large language models while reducing cost and improving performance.
+\newblock \emph{Transactions on Machine Learning Research}, 2024.
+
+\bibitem{ding2024hybridllm}
+D.~Ding, A.~Mallick, C.~Wang, R.~Sim, S.~Mukherjee, V.~R\"uhle, L.~V.~S. Lakshmanan, and A.~H. Awadallah.
+\newblock Hybrid {LLM}: Cost-efficient and quality-aware query routing.
+\newblock In \emph{Proceedings of ICLR}, 2024.
+
+\bibitem{ong2024routellm}
+I.~Ong, A.~Almahairi, V.~Wu, W.-L. Chiang, T.~Wu, J.~E. Gonzalez, M.~W. Kadous, and I.~Stoica.
+\newblock {RouteLLM}: Learning to route {LLMs} with preference data.
+\newblock In \emph{Proceedings of ICLR}, 2025.
+
+\bibitem{zhao2024wildchat}
+W.~Zhao, X.~Ren, J.~Hessel, C.~Cardie, Y.~Choi, and Y.~Deng.
+\newblock {WildChat}: 1M {ChatGPT} interaction logs in the wild (and expanded {WildChat-4.8M} {ODC-BY} dataset release).
+\newblock In \emph{Proceedings of ICLR}, 2024.
+
+\bibitem{nielsen1993usability}
+J.~Nielsen.
+\newblock \emph{Usability Engineering}.
+\newblock Morgan Kaufmann, 1993.
+
+\bibitem{cho2014gru}
+K.~Cho, B.~van Merri\"enboer, C.~Gulcehre, D.~Bahdanau, F.~Bougares, H.~Schwenk, and Y.~Bengio.
+\newblock Learning phrase representations using {RNN} encoder-decoder for statistical machine translation.
+\newblock In \emph{Proceedings of EMNLP}, 2014.
+
+\bibitem{dean2013tail}
+J.~Dean and L.~A. Barroso.
+\newblock The tail at scale.
+\newblock \emph{Communications of the ACM}, 56(2):74--80, 2013.
+
+\bibitem{padmanabhan1996prefetch}
+V.~N. Padmanabhan and J.~C. Mogul.
+\newblock Using predictive prefetching to improve {World Wide Web} latency.
+\newblock \emph{ACM SIGCOMM Computer Communication Review}, 26(3):22--36, 1996.
+
+\bibitem{nightingale2005speculator}
+E.~B. Nightingale, P.~M. Chen, and J.~Flinn.
+\newblock Speculative execution in a distributed file system.
+\newblock In \emph{Proceedings of SOSP}, 2005.
+
+\bibitem{dhakal2018typing}
+V.~Dhakal, A.~M. Feit, P.~O. Kristensson, and A.~Oulasvirta.
+\newblock Observations on typing from 136 million keystrokes.
+\newblock In \emph{Proceedings of CHI}, 2018.
+
+\bibitem{palin2019mobiletyping}
+K.~Palin, A.~M. Feit, S.~Kim, P.~O. Kristensson, and A.~Oulasvirta.
+\newblock Typing on mobile devices: A study of 37,000 volunteers.
+\newblock In \emph{Proceedings of MobileHCI}, 2019.
+
+\bibitem{chen2019smartcompose}
+M.~X. Chen, B.~N. Lee, G.~Bansal, Y.~Cao, S.~Zhang, J.~Lu, J.~Tsay, Y.~Wang, A.~M. Dai, Z.~Chen, T.~Sohn, and Y.~Wu.
+\newblock {Gmail Smart Compose}: Real-time assisted writing.
+\newblock In \emph{Proceedings of KDD}, 2019.
+
+\bibitem{ekstedt2020turngpt}
+E.~Ekstedt and G.~Skantze.
+\newblock {TurnGPT}: A transformer-based language model for predicting turn-taking in spoken dialog.
+\newblock In \emph{Findings of EMNLP}, 2020.
+
+\bibitem{skantze2021turntaking}
+G.~Skantze.
+\newblock Turn-taking in conversational systems and human-robot interaction: A review.
+\newblock \emph{Computer Speech \& Language}, 67:101178, 2021.
+
+\bibitem{fitts1954}
+P.~M. Fitts.
+\newblock The information capacity of the human motor system in controlling the amplitude of movement.
+\newblock \emph{Journal of Experimental Psychology}, 47(6):381--391, 1954.
+
+\bibitem{mackenzie1992fitts}
+I.~S. MacKenzie.
+\newblock Fitts' law as a research and design tool in human-computer interaction.
+\newblock \emph{Human-Computer Interaction}, 7(1):91--139, 1992.
+
+\bibitem{ziebart2012pointing}
+B.~D. Ziebart, A.~Dey, and J.~A. Bagnell.
+\newblock Probabilistic pointing target prediction via inverse optimal control.
+\newblock In \emph{Proceedings of IUI}, 2012.
+
+\bibitem{pasqual2014endpoint}
+P.~T. Pasqual and J.~O. Wobbrock.
+\newblock Mouse pointing endpoint prediction using kinematic template matching.
+\newblock In \emph{Proceedings of CHI}, 2014.
+
+\bibitem{song2001timing}
+D.~X. Song, D.~Wagner, and X.~Tian.
+\newblock Timing analysis of keystrokes and timing attacks on {SSH}.
+\newblock In \emph{Proceedings of USENIX Security}, 2001.
+
+\bibitem{monaco2018keystroke}
+J.~V. Monaco.
+\newblock {SoK}: Keylogging side channels.
+\newblock In \emph{Proceedings of IEEE S\&P}, 2018.
+
+\bibitem{fisher1922}
+R.~A. Fisher.
+\newblock On the interpretation of $\chi^2$ from contingency tables, and the calculation of $P$.
+\newblock \emph{Journal of the Royal Statistical Society}, 85(1):87--94, 1922.
+
+\bibitem{wilson1927}
+E.~B. Wilson.
+\newblock Probable inference, the law of succession, and statistical inference.
+\newblock \emph{Journal of the American Statistical Association}, 22(158):209--212, 1927.
+
+\end{thebibliography}
+
+\end{document}

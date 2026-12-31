@@ -4,7 +4,7 @@
 
 **Nickita Khylkouski** (nickitakhy@gmail.com), **Karsten Palmer** (me@karstenpalmer.com) · **Peak Security** · December 2026 · Under review at Computers & Security
 
-[Full PDF (14 pp.)](Khylkouski-Palmer-2026-Industry-Web-Security-Assessments.pdf) · [1-Page Abstract](Khylkouski-Palmer-2026-Industry-Web-Security-Assessments-1Page-Abstract.pdf) · [LaTeX Source](Khylkouski-Palmer-2026-Industry-Web-Security-Assessments.tex) · [Results JSON](v4_definitive/v4_canonical_results.json) · [Codebooks](codebooks/) · [Zenodo 10.5281/zenodo.25583092](https://doi.org/10.5281/zenodo.25583092)
+[Full PDF (14 pp.)](Khylkouski-Palmer-2026-Industry-Web-Security-Assessments.pdf) · [1-Page Abstract](Khylkouski-Palmer-2026-Industry-Web-Security-Assessments-1Page-Abstract.pdf) · [LaTeX Source](Khylkouski-Palmer-2026-Industry-Web-Security-Assessments.tex) · [Results JSON](v4_definitive/v4_canonical_results.json) · [Codebooks](codebooks/) · [arXiv:2612.47919](https://arxiv.org/abs/2612.47919) · [Zenodo 10.5281/zenodo.25583092](https://doi.org/10.5281/zenodo.25583092)
 
 ![Paper 2 Figure 1: Reported High or Critical Yield Across Ten Industries](figures/industry-by-cohort.png)
 

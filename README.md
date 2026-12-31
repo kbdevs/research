@@ -1,6 +1,6 @@
 # Research
 
-Preprints, 1-page abstracts, LaTeX sources, frozen canonical aggregates, and 32 D3 v7 vector figures across five 2026 studies in ML systems, adversarial NLP, pharmacoepidemiology, and empirical web security.
+Preprints, 1-page abstracts, LaTeX sources, frozen canonical aggregates, and 37 D3 v7 vector figures across six 2026 studies in ML systems, speculative LLM serving, adversarial NLP, pharmacoepidemiology, and empirical web security.
 
 [Papers](#papers) · [Open Weights](#open-weights) · [Highlights](#highlights) · [Reproduce](#reproducing-figures-and-pdfs) · [Citation](#citation) · [Data Access](DATA_ACCESS.md) · [License](LICENSE) · [karstenpalmer.com](https://karstenpalmer.com)
 
@@ -8,13 +8,14 @@ Preprints, 1-page abstracts, LaTeX sources, frozen canonical aggregates, and 32 
 
 ## Papers
 
-| Paper | Files | DOI |
+| Paper | Files | Identifiers |
 | :--- | :--- | :--- |
+| **[#6 Preemptive Prompting: On-Device Keystroke and Cursor Prediction for Pre-Send Speculative LLM Serving](#6-preemptive-prompting)**<br><sub>Karsten Palmer · EcoGPT Research · ML Systems &amp; HCI · 24 pp., 5 figures, 8 tables · Preprint V1</sub> | [PDF](papers/preemptive-prompter/Palmer-2026-Preemptive-Prompting-Speculative-LLM-Serving.pdf)&nbsp;·&nbsp;[TeX](papers/preemptive-prompter/Palmer-2026-Preemptive-Prompting-Speculative-LLM-Serving.tex)<br>[Abstract](papers/preemptive-prompter/Palmer-2026-Preemptive-Prompting-Speculative-LLM-Serving-1Page-Abstract.pdf)&nbsp;·&nbsp;[README](papers/preemptive-prompter/README.md) | [10.5281/zenodo.25841019](https://doi.org/10.5281/zenodo.25841019) |
 | **[#5 EcoRouter: Sub-30ms Pre-Turn Routing, Adaptive Effort, and Zero-LLM Instant Replies](#5-ecorouter)**<br><sub>Karsten Palmer · EcoGPT Research · ML Systems · 32 pp., 7 figures, 10 tables · Under review at JMLR</sub> | [PDF](papers/ecorouter-slm/Palmer-2026-EcoRouter-Pre-Turn-SLM-Routing-and-Sub-30ms-Serving.pdf)&nbsp;·&nbsp;[TeX](papers/ecorouter-slm/Palmer-2026-EcoRouter-Pre-Turn-SLM-Routing-and-Sub-30ms-Serving.tex)<br>[Abstract](papers/ecorouter-slm/Palmer-2026-EcoRouter-Pre-Turn-SLM-Routing-and-Sub-30ms-Serving-1Page-Abstract.pdf)&nbsp;·&nbsp;[README](papers/ecorouter-slm/README.md) | [10.5281/zenodo.25643475](https://doi.org/10.5281/zenodo.25643475) |
 | **[#4 Co-Evolution of Adversarial Style Transfer and Multi-Head AI Text Detection](#4-adversarial-style-transfer-and-ai-text-detection)**<br><sub>Karsten Palmer · EcoGPT Research · Adversarial NLP · 38 pp., 9 figures, 12 tables · Under review at JMLR</sub> | [PDF](papers/humanizer-detection-coevolution/Palmer-2026-Adversarial-Style-Transfer-and-AI-Text-Detection.pdf)&nbsp;·&nbsp;[TeX](papers/humanizer-detection-coevolution/Palmer-2026-Adversarial-Style-Transfer-and-AI-Text-Detection.tex)<br>[Abstract](papers/humanizer-detection-coevolution/Palmer-2026-Adversarial-Style-Transfer-and-AI-Text-Detection-1Page-Abstract.pdf)&nbsp;·&nbsp;[README](papers/humanizer-detection-coevolution/README.md) | [10.5281/zenodo.25583100](https://doi.org/10.5281/zenodo.25583100) |
-| **[#3 Can Patient Reviews Predict New Uses for Existing Drugs?](#3-patient-reviews-and-drug-repurposing)**<br><sub>Karsten Palmer, Nickita Khylkouski · Sequoia High School · Pharmacoepidemiology · 19 pp., 6 figures · Under review at JAMIA · Submitted to arXiv (q-bio.QM)</sub> | [PDF](papers/drug-repurposing/Palmer-Khylkouski-2026-Patient-Reviews-Drug-Repurposing.pdf)&nbsp;·&nbsp;[TeX](papers/drug-repurposing/Palmer-Khylkouski-2026-Patient-Reviews-Drug-Repurposing.tex)<br>[Abstract](papers/drug-repurposing/Palmer-Khylkouski-2026-Patient-Reviews-Drug-Repurposing-1Page-Abstract.pdf)&nbsp;·&nbsp;[README](papers/drug-repurposing/README.md) | [10.5281/zenodo.25583094](https://doi.org/10.5281/zenodo.25583094) |
-| **[#1 Public Trust-Center SOC 2 Type II Claims, Web Vulnerabilities, and Disclosure Intake](#1-soc-2-type-ii-and-web-security)**<br><sub>Karsten Palmer, Nickita Khylkouski · Peak Security · Web Security · 17 pp., 6 figures · Under review at Computers & Security</sub> | [PDF](papers/soc2-type2-outcomes/Palmer-Khylkouski-2026-SOC2-Type-II-Web-Security.pdf)&nbsp;·&nbsp;[TeX](papers/soc2-type2-outcomes/Palmer-Khylkouski-2026-SOC2-Type-II-Web-Security.tex)<br>[Abstract](papers/soc2-type2-outcomes/Palmer-Khylkouski-2026-SOC2-Type-II-Web-Security-1Page-Abstract.pdf)&nbsp;·&nbsp;[README](papers/soc2-type2-outcomes/README.md) | [10.5281/zenodo.25583081](https://doi.org/10.5281/zenodo.25583081) |
-| **[#2 Comparing Industries in Automated Web Security Assessments](#2-industry-web-security-assessments)**<br><sub>Nickita Khylkouski, Karsten Palmer · Peak Security · Web Security · 14 pp., 4 figures · Under review at Computers & Security</sub> | [PDF](papers/industry-web-vulnerabilities/Khylkouski-Palmer-2026-Industry-Web-Security-Assessments.pdf)&nbsp;·&nbsp;[TeX](papers/industry-web-vulnerabilities/Khylkouski-Palmer-2026-Industry-Web-Security-Assessments.tex)<br>[Abstract](papers/industry-web-vulnerabilities/Khylkouski-Palmer-2026-Industry-Web-Security-Assessments-1Page-Abstract.pdf)&nbsp;·&nbsp;[README](papers/industry-web-vulnerabilities/README.md) | [10.5281/zenodo.25583092](https://doi.org/10.5281/zenodo.25583092) |
+| **[#3 Can Patient Reviews Predict New Uses for Existing Drugs?](#3-patient-reviews-and-drug-repurposing)**<br><sub>Karsten Palmer, Nickita Khylkouski · Sequoia High School · Pharmacoepidemiology · 19 pp., 6 figures · Under review at Drug Safety (Springer) · Submitted to arXiv (q-bio.QM)</sub> | [PDF](papers/drug-repurposing/Palmer-Khylkouski-2026-Patient-Reviews-Drug-Repurposing.pdf)&nbsp;·&nbsp;[TeX](papers/drug-repurposing/Palmer-Khylkouski-2026-Patient-Reviews-Drug-Repurposing.tex)<br>[Abstract](papers/drug-repurposing/Palmer-Khylkouski-2026-Patient-Reviews-Drug-Repurposing-1Page-Abstract.pdf)&nbsp;·&nbsp;[README](papers/drug-repurposing/README.md) | [10.5281/zenodo.25583094](https://doi.org/10.5281/zenodo.25583094) |
+| **[#1 Public Trust-Center SOC 2 Type II Claims, Web Vulnerabilities, and Disclosure Intake](#1-soc-2-type-ii-and-web-security)**<br><sub>Karsten Palmer, Nickita Khylkouski · Peak Security · Web Security · 17 pp., 6 figures · Under review at Computers &amp; Security</sub> | [PDF](papers/soc2-type2-outcomes/Palmer-Khylkouski-2026-SOC2-Type-II-Web-Security.pdf)&nbsp;·&nbsp;[TeX](papers/soc2-type2-outcomes/Palmer-Khylkouski-2026-SOC2-Type-II-Web-Security.tex)<br>[Abstract](papers/soc2-type2-outcomes/Palmer-Khylkouski-2026-SOC2-Type-II-Web-Security-1Page-Abstract.pdf)&nbsp;·&nbsp;[README](papers/soc2-type2-outcomes/README.md) | [10.5281/zenodo.25583081](https://doi.org/10.5281/zenodo.25583081) |
+| **[#2 Comparing Industries in Automated Web Security Assessments](#2-industry-web-security-assessments)**<br><sub>Nickita Khylkouski, Karsten Palmer · Peak Security · Web Security · 14 pp., 4 figures · Under review at Computers &amp; Security · Published on arXiv (cs.CR)</sub> | [PDF](papers/industry-web-vulnerabilities/Khylkouski-Palmer-2026-Industry-Web-Security-Assessments.pdf)&nbsp;·&nbsp;[TeX](papers/industry-web-vulnerabilities/Khylkouski-Palmer-2026-Industry-Web-Security-Assessments.tex)<br>[Abstract](papers/industry-web-vulnerabilities/Khylkouski-Palmer-2026-Industry-Web-Security-Assessments-1Page-Abstract.pdf)&nbsp;·&nbsp;[README](papers/industry-web-vulnerabilities/README.md) | [arXiv:2612.47919](https://arxiv.org/abs/2612.47919)<br>[10.5281/zenodo.25583092](https://doi.org/10.5281/zenodo.25583092) |
 
 ---
 
@@ -28,6 +29,37 @@ Preprints, 1-page abstracts, LaTeX sources, frozen canonical aggregates, and 32 
 ---
 
 ## Highlights
+
+### #6 Preemptive Prompting
+
+<sub>Karsten Palmer · EcoGPT Research · V1 (24 pp., 5 figures, 8 tables, 32 refs) · Zenodo Preprint</sub>
+
+[Full PDF](papers/preemptive-prompter/Palmer-2026-Preemptive-Prompting-Speculative-LLM-Serving.pdf) · [1-Page Abstract](papers/preemptive-prompter/Palmer-2026-Preemptive-Prompting-Speculative-LLM-Serving-1Page-Abstract.pdf) · [Paper README](papers/preemptive-prompter/README.md) · [Metrics JSON](papers/preemptive-prompter/data/canonical_metrics.json) · [Zenodo](https://doi.org/10.5281/zenodo.25841019)
+
+- **1.11M-parameter `int16` on-device predictor (2.11 MiB):** Fuses an incremental 512-unit character GRU, a 148.6K-parameter prior-reply encoder (`a96`), a 56-unit event GRU, a factorized `still/wait` policy head (`k11b`), and a 257-parameter desktop mouse-kinematics residual network (`~0.07 ms/key` native, `~0.5 ms` Web Worker, cross-runtime parity `<= 5e-5` across PyTorch, TypeScript, Swift, and Kotlin).
+- **Direct episode-replay training & fixed-fleet queueing control (5.48M production turns):** Outperforms pause timers **10.5x** at matched waste (200 vs 19 ms) and saturates early (23.5k traces recover 95.7% of 187.2k). Exposes fixed-fleet speculative queueing collapse (static aggressive thresholds explode wait to 1,146 ms at +92% GPU) and resolves it with a 7-knot server-side load-adaptive bar (`early-bar`, **378 ms** mean at +16% GPU and 0 added GPUs), paired with side-effect isolation (`early-turn`) and deterministic semantic verification (`same-meaning`, 20/20 adversarial pairs refused).
+- **Live preview & 100% Dec 29, 2026 web launch:** Controlled live previews (`n = 24/arm`) cut mean TTFT from **426 to 111 ms** (`<100 ms` turns: `0/24 -> 18/24`, Fisher p = 3.68e-8); full 100% web rollout drops fleet web p50 from **597-619 to 490-521 ms** (~100 ms raw, ~70 ms DiD over untreated mobile 592-638 to 562-603 ms), with 235 vs 579 ms stratified p50 and non-inferior errors (0.18% vs 0.23%, p = 1.000).
+
+![Preemptive Prompting Figure 1: Pre-Send Architecture and Critical-Path Timeline](papers/preemptive-prompter/figures/fig1_architecture_timeline.png)
+
+<details>
+<summary>More Preemptive Prompting figures (4)</summary>
+
+**Figure 2: Speculative Queueing Collapse and Load-Adaptive Pareto Frontier (5.48M Turns)**
+![Preemptive Prompting Figure 2: Queueing Collapse and Load-Adaptive Bar](papers/preemptive-prompter/figures/fig2_queueing_collapse_pareto.png)
+
+**Figure 3: Differentiable Episode-Replay Objective and Data Scaling**
+![Preemptive Prompting Figure 3: Objective and Data Scaling](papers/preemptive-prompter/figures/fig3_objective_and_scaling.png)
+
+**Figure 4: Multi-Modal Keystroke, Prior-Reply, and Mouse-Kinematics Signals**
+![Preemptive Prompting Figure 4: Multimodal Signals](papers/preemptive-prompter/figures/fig4_multimodal_signals.png)
+
+**Figure 5: Controlled Live Preview and 100% Production Web Rollout**
+![Preemptive Prompting Figure 5: Live Preview and Production Rollout](papers/preemptive-prompter/figures/fig5_live_preview_and_production.png)
+
+</details>
+
+---
 
 ### #5 EcoRouter
 
@@ -111,7 +143,7 @@ Preprints, 1-page abstracts, LaTeX sources, frozen canonical aggregates, and 32 
 
 ### #3 Patient Reviews and Drug Repurposing
 
-<sub>Karsten Palmer, Nickita Khylkouski · Sequoia High School · V2 (19 pp., 6 figures, 32 refs) · Under review at JAMIA · Submitted to arXiv (q-bio.QM)</sub>
+<sub>Karsten Palmer, Nickita Khylkouski · Sequoia High School · V2 (19 pp., 6 figures, 32 refs) · Under review at Drug Safety (Springer) · Submitted to arXiv (q-bio.QM)</sub>
 
 [Full PDF](papers/drug-repurposing/Palmer-Khylkouski-2026-Patient-Reviews-Drug-Repurposing.pdf) · [1-Page Abstract](papers/drug-repurposing/Palmer-Khylkouski-2026-Patient-Reviews-Drug-Repurposing-1Page-Abstract.pdf) · [Paper README](papers/drug-repurposing/README.md) · [Results JSON](papers/drug-repurposing/v2_flagship/v2_canonical_results.json) · [Zenodo](https://doi.org/10.5281/zenodo.25583094)
 
@@ -179,9 +211,9 @@ Preprints, 1-page abstracts, LaTeX sources, frozen canonical aggregates, and 32 
 
 ### #2 Industry Web Security Assessments
 
-<sub>Nickita Khylkouski, Karsten Palmer · Peak Security · V4 (14 pp., 4 figures, 24 refs) · Under review at Computers & Security</sub>
+<sub>Nickita Khylkouski, Karsten Palmer · Peak Security · V4 (14 pp., 4 figures, 24 refs) · Under review at Computers &amp; Security · Published on arXiv (`cs.CR`)</sub>
 
-[Full PDF](papers/industry-web-vulnerabilities/Khylkouski-Palmer-2026-Industry-Web-Security-Assessments.pdf) · [1-Page Abstract](papers/industry-web-vulnerabilities/Khylkouski-Palmer-2026-Industry-Web-Security-Assessments-1Page-Abstract.pdf) · [Paper README](papers/industry-web-vulnerabilities/README.md) · [Results JSON](papers/industry-web-vulnerabilities/v4_definitive/v4_canonical_results.json) · [Zenodo](https://doi.org/10.5281/zenodo.25583092)
+[Full PDF](papers/industry-web-vulnerabilities/Khylkouski-Palmer-2026-Industry-Web-Security-Assessments.pdf) · [1-Page Abstract](papers/industry-web-vulnerabilities/Khylkouski-Palmer-2026-Industry-Web-Security-Assessments-1Page-Abstract.pdf) · [Paper README](papers/industry-web-vulnerabilities/README.md) · [Results JSON](papers/industry-web-vulnerabilities/v4_definitive/v4_canonical_results.json) · [arXiv:2612.47919](https://arxiv.org/abs/2612.47919) · [Zenodo](https://doi.org/10.5281/zenodo.25583092)
 
 - **Two-cohort measurement across 10 verticals (5,660 assessments):** High/Critical report yield was **+21.5 pp** higher in Real Estate & Hospitality (57.7%) than Finance & Insurance (36.2%) across 4,488 two-hour lead runs and **+14.7 pp** (42.4% vs 27.7%) across 1,172 3.5-hour enterprise runs.
 - **Outcome-blind standardization vs post-outcome collider bias:** Direct standardization on outcome-blind homepage archetype and achieved access retains **+18.2 pp** (95% CI [9.4, 24.8]), whereas conditioning on report-derived `assessed_surface` (a post-outcome collider with 60% transcript concordance) compresses the contrast to +12.5 pp.
@@ -210,6 +242,7 @@ Preprints, 1-page abstracts, LaTeX sources, frozen canonical aggregates, and 32 
 ```text
 .
 ├── papers/
+│   ├── preemptive-prompter/               # Paper #6: PDF, 1-page abstract, TeX, 5 figures, canonical JSON
 │   ├── ecorouter-slm/                     # Paper #5: PDF, 1-page abstract, TeX, 7 figures, canonical JSON
 │   ├── humanizer-detection-coevolution/   # Paper #4: PDF, 1-page abstract, TeX, 9 figures, metrics & HumanizerEval JSON
 │   ├── drug-repurposing/                  # Paper #3: PDF, 1-page abstract, TeX, 6 figures, codebooks, scripts
@@ -218,7 +251,7 @@ Preprints, 1-page abstracts, LaTeX sources, frozen canonical aggregates, and 32 
 ├── viz/                                   # Shared D3 v7 lossless vector figure pipeline (PDF + 3x PNG)
 ├── scripts/                               # LaTeX renderer and public drug-corpus fetch helpers
 ├── CITATION.cff                           # Machine-readable GitHub citation metadata
-├── references.bib                         # Ready-to-paste BibTeX for all five papers
+├── references.bib                         # Ready-to-paste BibTeX for all six papers
 ├── DATA_ACCESS.md                         # Public release boundaries and controlled-access protocol
 └── LICENSE                                # CC BY 4.0 (papers/figures) · MIT (code)
 ```
@@ -232,6 +265,10 @@ Every D3 v7 lossless vector figure binds directly to the frozen canonical JSON a
 ```bash
 # Install JS figure dependencies once
 cd viz && bun install --frozen-lockfile && cd ..
+
+# Paper #6 (Preemptive Prompting): 5 vector figures
+bun viz/figures_preemptive.mjs
+uv run --with playwright python3 viz/export.py viz/.tmp/preemptive/manifest.json
 
 # Paper #5 (EcoRouter): 7 vector figures
 bun viz/figures_ecorouter.mjs
@@ -263,9 +300,19 @@ tectonic -X compile papers/ecorouter-slm/Palmer-2026-EcoRouter-Pre-Turn-SLM-Rout
 Use GitHub's **Cite this repository** sidebar ([CITATION.cff](CITATION.cff)) or copy directly from [references.bib](references.bib).
 
 <details>
-<summary>BibTeX entries for all five papers</summary>
+<summary>BibTeX entries for all six papers</summary>
 
 ```bibtex
+@misc{palmer2026preemptive,
+  title        = {Preemptive Prompting: On-Device Keystroke and Cursor Prediction for Pre-Send Speculative Execution in Production LLM Serving},
+  author       = {Palmer, Karsten},
+  year         = {2026},
+  month        = dec,
+  publisher    = {Zenodo},
+  doi          = {10.5281/zenodo.25841019},
+  url          = {https://doi.org/10.5281/zenodo.25841019}
+}
+
 @misc{palmer2026ecorouter,
   title        = {EcoRouter: Sub-30ms Unified Pre-Turn Routing, Adaptive Reasoning Effort, and Zero-LLM Generative Instant Replies on Partitioned Blackwell GPUs},
   author       = {Palmer, Karsten},
@@ -311,9 +358,11 @@ Use GitHub's **Cite this repository** sidebar ([CITATION.cff](CITATION.cff)) or 
   author       = {Khylkouski, Nickita and Palmer, Karsten},
   year         = {2026},
   month        = dec,
-  publisher    = {Zenodo},
-  doi          = {10.5281/zenodo.25583092},
-  url          = {https://doi.org/10.5281/zenodo.25583092}
+  eprint       = {2612.47919},
+  archivePrefix = {arXiv},
+  primaryClass = {cs.CR},
+  doi          = {10.48550/arXiv.2612.47919},
+  url          = {https://arxiv.org/abs/2612.47919}
 }
 ```
 

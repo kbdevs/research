@@ -59,3 +59,7 @@ Re-running `extract_canonical_metrics.py` from raw evaluation directories requir
 ## Paper #5: EcoRouter Pre-Turn SLM Routing & Serving
 
 Paper #5 (`ecorouter-slm`) ships the complete frozen canonical aggregate benchmark ledger (`papers/ecorouter-slm/data/canonical_metrics.json`), D3 v7 vector figure script (`viz/figures_ecorouter.mjs`), all 7 lossless PDF + 3x PNG figures, and reproducible packaging/extraction scripts. Raw encrypted production turn logs operate under a zero-retention privacy pipeline and are never committed or redistributed; all 7 publication figures and LaTeX builds regenerate directly from the included frozen JSON aggregates.
+
+## Paper #6: Preemptive Prompting (Pre-Send Speculative LLM Serving)
+
+Paper #6 (`preemptive-prompter`) ships the complete frozen canonical metrics & 32-tensor checkpoint inventory (`papers/preemptive-prompter/data/canonical_metrics.json`), D3 v7 vector figure script (`viz/figures_preemptive.mjs`), all 5 lossless PDF + 3x PNG figures, LaTeX source, and deterministic packager (`package_paper6.py`). Public character LM and prior-reply pretraining used **WildChat-1M** and **WildChat-4.8M** (ODC-BY). Raw user keystroke and cursor traces remain strictly private under a 29-day ephemeral retention policy and are never committed or redistributed; all 5 publication figures and LaTeX builds regenerate directly from the included frozen JSON aggregates.

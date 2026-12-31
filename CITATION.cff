@@ -1,5 +1,5 @@
 cff-version: 1.2.0
-title: "Research Papers: Web Security Measurement, Pharmacoepidemiology, Adversarial AI-Text Detection, and Sub-30ms Pre-Turn SLM Routing (2026 Companion Release)"
+title: "Research Papers: Web Security Measurement, Pharmacoepidemiology, Adversarial AI-Text Detection, Pre-Turn SLM Routing, and Pre-Send Speculative LLM Serving (2026 Companion Release)"
 message: "If you use these manuscripts, figures, or replication scripts, please cite the relevant paper(s) listed below."
 type: dataset
 authors:
@@ -11,8 +11,8 @@ authors:
     given-names: Nickita
     email: nickitakhy@gmail.com
     affiliation: "Peak Security"
-date-released: "2026-12-27"
-version: "2026.12-v4.0"
+date-released: "2026-12-31"
+version: "2026.12-v5.0"
 repository-code: "https://github.com/kbdevs/research"
 license: CC-BY-4.0
 keywords:
@@ -28,9 +28,12 @@ keywords:
   - small language models
   - pre-turn routing
   - speculative decoding
+  - speculative execution
   - EAGLE-3
   - FP8 quantization-aware training
   - Blackwell MIG
+  - keystroke prediction
+  - time to first token
 references:
   - type: article
     title: "Does a Public Trust-Center SOC 2 Type II Claim Predict Fewer Web Vulnerabilities or Stronger Disclosure Intake?"
@@ -57,9 +60,9 @@ references:
         email: me@karstenpalmer.com
     year: 2026
     month: 12
-    doi: "10.5281/zenodo.25583092"
-    url: "https://doi.org/10.5281/zenodo.25583092"
-    notes: "Zenodo Preprint (V4, 14 pages, 4 figures, 24 references)"
+    doi: "10.48550/arXiv.2612.47919"
+    url: "https://arxiv.org/abs/2612.47919"
+    notes: "arXiv:2612.47919 (cs.CR; also Zenodo DOI 10.5281/zenodo.25583092; V4, 14 pages, 4 figures, 24 references)"
   - type: article
     title: "Can Patient Reviews Predict New Uses for Existing Drugs? A Temporal Benchmark Across 397,223 Deduplicated Multi-Platform Medication Reviews"
     authors:
@@ -96,3 +99,14 @@ references:
     doi: "10.5281/zenodo.25643475"
     url: "https://doi.org/10.5281/zenodo.25643475"
     notes: "Zenodo Preprint (V1, 32 pages, 7 figures, 10 tables, 42 references); EcoGPT Research"
+  - type: article
+    title: "Preemptive Prompting: On-Device Keystroke and Cursor Prediction for Pre-Send Speculative Execution in Production LLM Serving"
+    authors:
+      - family-names: Palmer
+        given-names: Karsten
+        email: me@karstenpalmer.com
+    year: 2026
+    month: 12
+    doi: "10.5281/zenodo.25841019"
+    url: "https://doi.org/10.5281/zenodo.25841019"
+    notes: "Zenodo Preprint (V1, 24 pages, 5 figures, 8 tables, 32 references); EcoGPT Research"
