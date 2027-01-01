@@ -1,0 +1,106 @@
+name: Verify public release
+
+on:
+  push:
+    branches: [main]
+  pull_request:
+
+jobs:
+  verify:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with:
+          python-version: "3.11"
+      - name: Verify canonical aggregates, figures, citations, and public boundaries
+        run: |
+          python3 - <<'PY'
+          import json, pathlib, re, sys
+
+          root = pathlib.Path(".")
+          errors = []
+
+          json_paths = [
+              "papers/soc2-type2-outcomes/v2_flagship/v2_canonical_results.json",
+              "papers/industry-web-vulnerabilities/v4_definitive/v4_canonical_results.json",
+              "papers/drug-repurposing/v2_flagship/v2_canonical_results.json",
+              "papers/humanizer-detection-coevolution/data/canonical_metrics.json",
+              "papers/humanizer-detection-coevolution/data/humanizereval_2026_12_19.json",
+              "papers/ecorouter-slm/data/canonical_metrics.json",
+              "papers/preemptive-prompter/data/canonical_metrics.json",
+          ]
+          for jp in json_paths:
+              p = root / jp
+              if not p.exists():
+                  errors.append(f"Missing canonical JSON: {jp}")
+              else:
+                  try:
+                      json.loads(p.read_text(encoding="utf-8"))
+                  except Exception as exc:
+                      errors.append(f"Invalid JSON {jp}: {exc}")
+
+          fig_pdfs = sorted(root.glob("papers/*/figures/*.pdf"))
+          fig_pngs = sorted(root.glob("papers/*/figures/*.png"))
+          if len(fig_pdfs) < 37 or len(fig_pngs) < 37:
+              errors.append(f"Expected >=37 vector figure pairs, found {len(fig_pdfs)} PDFs and {len(fig_pngs)} PNGs")
+
+          for req in ["README.md", "CITATION.cff", "references.bib", "DATA_ACCESS.md", "LICENSE", "docs/index.html", "docs/sitemap.xml"]:
+              if not (root / req).exists():
+                  errors.append(f"Missing required file: {req}")
+
+          slugs = [
+              "preemptive-prompter",
+              "ecorouter-slm",
+              "humanizer-detection-coevolution",
+              "drug-repurposing",
+              "industry-web-vulnerabilities",
+              "soc2-type2-outcomes",
+          ]
+          for slug in slugs:
+              page = root / "docs" / "papers" / slug / "index.html"
+              if not page.exists():
+                  errors.append(f"Missing paper page: {page}")
+                  continue
+              txt = page.read_text(encoding="utf-8")
+              for tag in ('name="citation_title"', 'name="citation_pdf_url"', 'name="citation_doi"'):
+                  if tag not in txt:
+                      errors.append(f"{page} missing Highwire Press tag {tag}")
+
+          forbidden_files = {"BOARD.md", "AGENTS.md", "ADVISORS.md", "CLAUDE.md", "IDEAS.md"}
+          for p in root.rglob("*"):
+              if ".git" in p.parts:
+                  continue
+              if p.name in forbidden_files or p.name.endswith(".csv.gz"):
+                  errors.append(f"Forbidden file present: {p}")
+
+          no_hs_prefixes = (
+              "papers/soc2-type2-outcomes/",
+              "papers/industry-web-vulnerabilities/",
+              "papers/humanizer-detection-coevolution/",
+              "papers/ecorouter-slm/",
+              "papers/preemptive-prompter/",
+              "docs/papers/soc2-type2-outcomes/",
+              "docs/papers/industry-web-vulnerabilities/",
+              "docs/papers/humanizer-detection-coevolution/",
+              "docs/papers/ecorouter-slm/",
+              "docs/papers/preemptive-prompter/",
+          )
+          local_path_re = re.compile(r"(?:/Users/[A-Za-z0-9._-]+/|/home/[A-Za-z0-9._-]+/)")
+          for p in root.rglob("*"):
+              if not p.is_file() or ".git" in p.parts or p.suffix.lower() in {".pdf", ".png", ".jpg", ".gz", ".zip"}:
+                  continue
+              rel = p.as_posix()
+              txt = p.read_text(encoding="utf-8", errors="ignore")
+              if local_path_re.search(txt):
+                  errors.append(f"Hardcoded local path in {rel}")
+              if rel.startswith(no_hs_prefixes) and "Sequoia High School" in txt:
+                  errors.append(f"Affiliation boundary violation in {rel}")
+
+          if errors:
+              print("VERIFICATION FAILED:")
+              for err in errors:
+                  print("  -", err)
+              sys.exit(1)
+          print(f"PASS: {len(json_paths)} canonical JSONs, {len(fig_pdfs)} figure pairs, {len(slugs)} scholar pages verified.")
+          PY

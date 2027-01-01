@@ -1,0 +1,3 @@
+User-agent: *
+Allow: /
+Sitemap: https://kbdevs.github.io/research/sitemap.xml

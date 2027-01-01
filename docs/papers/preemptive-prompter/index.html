@@ -1,0 +1,140 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Preemptive Prompting: Pre-Send Speculative LLM Serving — Research Papers</title>
+  <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Crect width='32' height='32' rx='6' fill='%230a0a0a'/%3E%3Ctext x='16' y='22' text-anchor='middle' font-family='ui-monospace,monospace' font-size='16' font-weight='700' fill='%23f7f6f5'%3ER%3C/text%3E%3C/svg%3E">
+  <meta name="description" content="Shifts turn setup, routing, and up to 64 frontier tokens ahead of Send via a 1.11M-parameter int16 on-device keystroke and cursor predictor, atomic side-effect isolation, and a 5.48M-turn load-adaptive queueing bar.">
+  <link rel="canonical" href="https://kbdevs.github.io/research/papers/preemptive-prompter/">
+  <meta name="citation_title" content="Preemptive Prompting: On-Device Keystroke and Cursor Prediction for Pre-Send Speculative Execution in Production LLM Serving">
+  <meta name="citation_author" content="Palmer, Karsten">
+  <meta name="citation_publication_date" content="2026/12/29">
+  <meta name="citation_online_date" content="2026/12/29">
+  <meta name="citation_pdf_url" content="https://github.com/kbdevs/research/releases/download/v1.2.0/Palmer-2026-Preemptive-Prompting-Speculative-LLM-Serving.pdf">
+  <meta name="citation_abstract_html_url" content="https://kbdevs.github.io/research/papers/preemptive-prompter/">
+  <meta name="citation_doi" content="10.5281/zenodo.25841019">
+  <meta name="citation_technical_report_institution" content="EcoGPT Research">
+  <meta name="citation_language" content="en">
+  <meta property="og:type" content="article">
+  <meta property="og:title" content="Preemptive Prompting: On-Device Keystroke and Cursor Prediction for Pre-Send Speculative Execution in Production LLM Serving">
+  <meta property="og:description" content="Shifts turn setup, routing, and up to 64 frontier tokens ahead of Send via a 1.11M-parameter int16 on-device keystroke and cursor predictor, atomic side-effect isolation, and a 5.48M-turn load-adaptive queueing bar.">
+  <meta property="og:url" content="https://kbdevs.github.io/research/papers/preemptive-prompter/">
+  <script type="application/ld+json">{"@context": "https://schema.org", "@type": "ScholarlyArticle", "headline": "Preemptive Prompting: On-Device Keystroke and Cursor Prediction for Pre-Send Speculative Execution in Production LLM Serving", "author": [{"@type": "Person", "name": "Karsten Palmer", "affiliation": {"@type": "Organization", "name": "EcoGPT Research"}}], "datePublished": "2026-12-29", "identifier": "https://doi.org/10.5281/zenodo.25841019", "sameAs": ["https://doi.org/10.5281/zenodo.25841019"], "url": "https://kbdevs.github.io/research/papers/preemptive-prompter/", "encoding": {"@type": "MediaObject", "contentUrl": "https://github.com/kbdevs/research/releases/download/v1.2.0/Palmer-2026-Preemptive-Prompting-Speculative-LLM-Serving.pdf", "encodingFormat": "application/pdf"}, "description": "Shifts turn setup, routing, and up to 64 frontier tokens ahead of Send via a 1.11M-parameter int16 on-device keystroke and cursor predictor, atomic side-effect isolation, and a 5.48M-turn load-adaptive queueing bar.", "license": "https://creativecommons.org/licenses/by/4.0/"}</script>
+  <link rel="stylesheet" href="../../assets/site.css">
+</head>
+<body>
+  <div class="wrap">
+    <header class="topbar">
+  <a class="brand" href="../../index.html">Karsten Palmer · Research</a>
+  <nav class="topnav" aria-label="Primary">
+    <a href="https://github.com/kbdevs/research">GitHub</a>
+    <a href="https://github.com/kbdevs/research/releases/tag/v1.2.0">Release v1.2.0</a>
+    <a href="https://github.com/kbdevs/research/blob/main/references.bib">BibTeX</a>
+    <a href="https://karstenpalmer.com">karstenpalmer.com</a>
+    <button type="button" class="theme-toggle" data-theme-toggle>Dark theme</button>
+  </nav>
+</header>
+    <main>
+      <header class="detail-header">
+        <a class="back-link" href="../../index.html">&larr; All research papers</a>
+        <div class="paper-meta">
+          <span class="paper-num">#6</span>
+          <span>ML systems</span>
+          <span>·</span>
+          <span>Under review at JMLR</span>
+          <span>·</span>
+          <span>24 pp., 5 figures, 8 tables</span>
+        </div>
+        <h1>Preemptive Prompting: On-Device Keystroke and Cursor Prediction for Pre-Send Speculative Execution in Production LLM Serving</h1>
+        <p class="paper-authors">Karsten Palmer · EcoGPT Research · Dec 2026</p>
+        <div class="stat-grid"><div class="stat-item"><span class="stat-val">426 to 111 ms</span><span class="stat-lbl">Live preview mean TTFT</span></div>
+<div class="stat-item"><span class="stat-val">10.5x</span><span class="stat-lbl">Gain vs pause timers at matched waste</span></div>
+<div class="stat-item"><span class="stat-val">5.48M turns</span><span class="stat-lbl">Queueing control trace scale</span></div></div>
+        <div class="action-row"><a class="btn btn-primary" href="https://github.com/kbdevs/research/releases/download/v1.2.0/Palmer-2026-Preemptive-Prompting-Speculative-LLM-Serving.pdf">Read PDF</a><a class="btn" href="https://github.com/kbdevs/research/releases/download/v1.2.0/Palmer-2026-Preemptive-Prompting-Speculative-LLM-Serving-1Page-Abstract.pdf">1-page abstract</a><a class="btn" href="https://github.com/kbdevs/research/blob/main/papers/preemptive-prompter/Palmer-2026-Preemptive-Prompting-Speculative-LLM-Serving.tex">LaTeX source</a><a class="btn" href="https://github.com/kbdevs/research/blob/main/papers/preemptive-prompter/data/canonical_metrics.json">Canonical JSON</a><a class="btn btn-mono" href="https://doi.org/10.5281/zenodo.25841019">10.5281/zenodo.25841019</a><button type="button" class="btn" data-copy-bibtex="paper-bibtex">Copy BibTeX</button></div>
+      </header>
+
+      <section class="detail-section" aria-labelledby="abstract-heading">
+        <h2 id="abstract-heading">Abstract</h2>
+        <p class="abstract-text">Every standard LLM serving optimization (prefix caching, prefill-decode disaggregation, speculative decoding, and pre-turn routing) begins only after the user presses Send, leaving network transit, authentication, routing, and prefill on the post-Send critical path. We present Preemptive Prompting, a production system that shifts turn setup, pre-turn routing, and up to 64 tokens of frontier LLM generation ahead of Send with zero pre-Send side effects. A 1.11M-parameter int16 on-device predictor (2.11 MiB; ~0.07 ms/key native, ~0.5 ms Web Worker; parity &lt;= 5e-5 across PyTorch, TypeScript, Swift, and Kotlin) fuses an incremental 512-unit text GRU, a 148.6K-parameter prior-reply encoder (a96), a 56-unit event GRU, a factorized still/wait policy head (k11b), and a 257-parameter desktop mouse-kinematics residual network. Trained via differentiable episode replay against post-Send wait and GPU burn across 228,246 chronological traces (after WildChat-1M/4.8M pretraining), it outperforms pause timers by 10.5x at matched waste (200 vs. 19 ms) and saturates early (23.5k traces recover 95.7% of 187.2k). A four-stage server lattice (early-turn) isolates database writes, conversation locks, quotas, ads, and external tools behind atomic Send commit, paired with deterministic semantic verification (same-meaning, 20/20 adversarial edits refused) and a 7-knot load-adaptive bar (early-bar) derived from 5.48M production turns that prevents fixed-fleet queueing collapse (378 ms mean at +16% GPU vs. 1,146 ms static aggressive). In controlled live previews (n = 24/arm), mean TTFT falls from 426 to 111 ms (&lt;100 ms: 0/24 to 18/24, Fisher p = 3.68e-8); across a 100% Dec 29, 2026 web launch, fleet web p50 drops from 597-619 to 490-521 ms (~100 ms raw, ~70 ms DiD vs. untreated mobile 592-638 to 562-603 ms), with 235 vs. 579 ms stratified p50 and non-inferior errors (0.18% vs. 0.23%, p = 1.000).</p>
+      </section>
+
+      <section class="detail-section" aria-labelledby="findings-heading">
+        <h2 id="findings-heading">Key findings</h2>
+        <ul class="highlights-list">
+          <li>1.11M-parameter int16 on-device predictor (2.11 MiB) fuses character GRU, prior-reply encoder, event GRU, and mouse kinematics at ~0.07 ms/key native and &lt;= 5e-5 cross-runtime parity.</li>
+<li>7-knot server load-adaptive bar (5.48M turns) prevents fixed-fleet speculative queueing collapse (378 ms at +16% GPU vs 1,146 ms static aggressive) with deterministic semantic verification (20/20 adversarial pairs refused).</li>
+<li>Live previews cut mean TTFT from 426 to 111 ms (&lt;100 ms: 0/24 to 18/24, p = 3.68e-8); 100% web rollout cuts fleet web p50 by ~100 ms raw (~70 ms DiD vs mobile) with non-inferior errors.</li>
+        </ul>
+      </section>
+
+      <section class="detail-section" aria-labelledby="figures-heading">
+        <h2 id="figures-heading">Figures</h2>
+        <div class="figure-list">
+          <figure class="figure-card">
+  <div class="figure-plate">
+    <img src="https://raw.githubusercontent.com/kbdevs/research/main/papers/preemptive-prompter/figures/fig1_architecture_timeline.png" alt="Figure 1. Pre-send architecture and critical-path timeline" loading="eager" decoding="async">
+  </div>
+  <figcaption class="figure-caption">
+    <span>Figure 1. Pre-send architecture and critical-path timeline</span>
+    <a href="https://github.com/kbdevs/research/blob/main/papers/preemptive-prompter/figures/fig1_architecture_timeline.pdf">Vector PDF</a>
+  </figcaption>
+</figure><figure class="figure-card">
+  <div class="figure-plate">
+    <img src="https://raw.githubusercontent.com/kbdevs/research/main/papers/preemptive-prompter/figures/fig2_queueing_collapse_pareto.png" alt="Figure 2. Speculative queueing collapse and load-adaptive Pareto frontier" loading="lazy" decoding="async">
+  </div>
+  <figcaption class="figure-caption">
+    <span>Figure 2. Speculative queueing collapse and load-adaptive Pareto frontier</span>
+    <a href="https://github.com/kbdevs/research/blob/main/papers/preemptive-prompter/figures/fig2_queueing_collapse_pareto.pdf">Vector PDF</a>
+  </figcaption>
+</figure><figure class="figure-card">
+  <div class="figure-plate">
+    <img src="https://raw.githubusercontent.com/kbdevs/research/main/papers/preemptive-prompter/figures/fig3_objective_and_scaling.png" alt="Figure 3. Differentiable episode-replay objective and data scaling" loading="lazy" decoding="async">
+  </div>
+  <figcaption class="figure-caption">
+    <span>Figure 3. Differentiable episode-replay objective and data scaling</span>
+    <a href="https://github.com/kbdevs/research/blob/main/papers/preemptive-prompter/figures/fig3_objective_and_scaling.pdf">Vector PDF</a>
+  </figcaption>
+</figure><figure class="figure-card">
+  <div class="figure-plate">
+    <img src="https://raw.githubusercontent.com/kbdevs/research/main/papers/preemptive-prompter/figures/fig4_multimodal_signals.png" alt="Figure 4. Multimodal keystroke, prior-reply, and cursor-kinematics signals" loading="lazy" decoding="async">
+  </div>
+  <figcaption class="figure-caption">
+    <span>Figure 4. Multimodal keystroke, prior-reply, and cursor-kinematics signals</span>
+    <a href="https://github.com/kbdevs/research/blob/main/papers/preemptive-prompter/figures/fig4_multimodal_signals.pdf">Vector PDF</a>
+  </figcaption>
+</figure><figure class="figure-card">
+  <div class="figure-plate">
+    <img src="https://raw.githubusercontent.com/kbdevs/research/main/papers/preemptive-prompter/figures/fig5_live_preview_and_production.png" alt="Figure 5. Controlled live preview and 100% production web rollout" loading="lazy" decoding="async">
+  </div>
+  <figcaption class="figure-caption">
+    <span>Figure 5. Controlled live preview and 100% production web rollout</span>
+    <a href="https://github.com/kbdevs/research/blob/main/papers/preemptive-prompter/figures/fig5_live_preview_and_production.pdf">Vector PDF</a>
+  </figcaption>
+</figure>
+        </div>
+      </section>
+
+      <section class="detail-section" aria-labelledby="citation-heading">
+        <h2 id="citation-heading">BibTeX</h2>
+        <pre class="bibtex-box"><code id="paper-bibtex">@misc{palmer2026preemptive,
+  title        = {Preemptive Prompting: On-Device Keystroke and Cursor Prediction for Pre-Send Speculative Execution in Production LLM Serving},
+  author       = {Palmer, Karsten},
+  year         = {2026},
+  month        = dec,
+  publisher    = {Zenodo},
+  doi          = {10.5281/zenodo.25841019},
+  url          = {https://doi.org/10.5281/zenodo.25841019},
+  howpublished = {Zenodo Preprint (V1, 24 pages, 5 figures, 8 tables, 32 references)},
+  note         = {EcoGPT Research. Code and aggregate metrics: https://github.com/kbdevs/research}
+}</code></pre>
+      </section>
+    </main>
+    <footer class="site-footer">
+  <span>Manuscripts and figures: CC BY 4.0 · Analysis and build scripts: MIT</span>
+  <span><a href="https://github.com/kbdevs/research/blob/main/DATA_ACCESS.md">Data access</a> · <a href="https://github.com/kbdevs/research/blob/main/LICENSE">License</a></span>
+</footer>
+  </div>
+  <script src="../../assets/site.js" defer></script>
+</body>
+</html>

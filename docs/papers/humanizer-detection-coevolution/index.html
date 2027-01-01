@@ -1,0 +1,172 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Adversarial Style Transfer and Multi-Head AI Text Detection — Research Papers</title>
+  <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Crect width='32' height='32' rx='6' fill='%230a0a0a'/%3E%3Ctext x='16' y='22' text-anchor='middle' font-family='ui-monospace,monospace' font-size='16' font-weight='700' fill='%23f7f6f5'%3ER%3C/text%3E%3C/svg%3E">
+  <meta name="description" content="Characterizes 195 iterations of fidelity-preserving adversarial rewriting (EcoHuman-1, 122.6B NVFP4) and open multi-head detection (EcoSlop-9B, 9B FP8) across 106,093 live detector calls, 59,822 audits, and an independent 24-tool benchmark.">
+  <link rel="canonical" href="https://kbdevs.github.io/research/papers/humanizer-detection-coevolution/">
+  <meta name="citation_title" content="Co-Evolution of Fidelity-Preserving Adversarial Style Transfer and Multi-Head AI Text Detection: Scaling Laws, Alignment Pathologies, Commercial Forensics, and Mixed-Precision Deployment">
+  <meta name="citation_author" content="Palmer, Karsten">
+  <meta name="citation_publication_date" content="2026/12/21">
+  <meta name="citation_online_date" content="2026/12/21">
+  <meta name="citation_pdf_url" content="https://github.com/kbdevs/research/releases/download/v1.2.0/Palmer-2026-Adversarial-Style-Transfer-and-AI-Text-Detection.pdf">
+  <meta name="citation_abstract_html_url" content="https://kbdevs.github.io/research/papers/humanizer-detection-coevolution/">
+  <meta name="citation_doi" content="10.5281/zenodo.25583100">
+  <meta name="citation_technical_report_institution" content="EcoGPT Research">
+  <meta name="citation_language" content="en">
+  <meta property="og:type" content="article">
+  <meta property="og:title" content="Co-Evolution of Fidelity-Preserving Adversarial Style Transfer and Multi-Head AI Text Detection: Scaling Laws, Alignment Pathologies, Commercial Forensics, and Mixed-Precision Deployment">
+  <meta property="og:description" content="Characterizes 195 iterations of fidelity-preserving adversarial rewriting (EcoHuman-1, 122.6B NVFP4) and open multi-head detection (EcoSlop-9B, 9B FP8) across 106,093 live detector calls, 59,822 audits, and an independent 24-tool benchmark.">
+  <meta property="og:url" content="https://kbdevs.github.io/research/papers/humanizer-detection-coevolution/">
+  <script type="application/ld+json">{"@context": "https://schema.org", "@type": "ScholarlyArticle", "headline": "Co-Evolution of Fidelity-Preserving Adversarial Style Transfer and Multi-Head AI Text Detection: Scaling Laws, Alignment Pathologies, Commercial Forensics, and Mixed-Precision Deployment", "author": [{"@type": "Person", "name": "Karsten Palmer", "affiliation": {"@type": "Organization", "name": "EcoGPT Research"}}], "datePublished": "2026-12-21", "identifier": "https://doi.org/10.5281/zenodo.25583100", "sameAs": ["https://doi.org/10.5281/zenodo.25583100"], "url": "https://kbdevs.github.io/research/papers/humanizer-detection-coevolution/", "encoding": {"@type": "MediaObject", "contentUrl": "https://github.com/kbdevs/research/releases/download/v1.2.0/Palmer-2026-Adversarial-Style-Transfer-and-AI-Text-Detection.pdf", "encodingFormat": "application/pdf"}, "description": "Characterizes 195 iterations of fidelity-preserving adversarial rewriting (EcoHuman-1, 122.6B NVFP4) and open multi-head detection (EcoSlop-9B, 9B FP8) across 106,093 live detector calls, 59,822 audits, and an independent 24-tool benchmark.", "license": "https://creativecommons.org/licenses/by/4.0/"}</script>
+  <link rel="stylesheet" href="../../assets/site.css">
+</head>
+<body>
+  <div class="wrap">
+    <header class="topbar">
+  <a class="brand" href="../../index.html">Karsten Palmer · Research</a>
+  <nav class="topnav" aria-label="Primary">
+    <a href="https://github.com/kbdevs/research">GitHub</a>
+    <a href="https://github.com/kbdevs/research/releases/tag/v1.2.0">Release v1.2.0</a>
+    <a href="https://github.com/kbdevs/research/blob/main/references.bib">BibTeX</a>
+    <a href="https://karstenpalmer.com">karstenpalmer.com</a>
+    <button type="button" class="theme-toggle" data-theme-toggle>Dark theme</button>
+  </nav>
+</header>
+    <main>
+      <header class="detail-header">
+        <a class="back-link" href="../../index.html">&larr; All research papers</a>
+        <div class="paper-meta">
+          <span class="paper-num">#4</span>
+          <span>ML systems</span>
+          <span>·</span>
+          <span>Under review at JMLR · Submitted to arXiv (cs.LG)</span>
+          <span>·</span>
+          <span>38 pp., 9 figures, 12 tables</span>
+        </div>
+        <h1>Co-Evolution of Fidelity-Preserving Adversarial Style Transfer and Multi-Head AI Text Detection: Scaling Laws, Alignment Pathologies, Commercial Forensics, and Mixed-Precision Deployment</h1>
+        <p class="paper-authors">Karsten Palmer · EcoGPT Research · Dec 2026</p>
+        <div class="stat-grid"><div class="stat-item"><span class="stat-val">#4 / 24</span><span class="stat-lbl">External HumanizerEval (#1 readability)</span></div>
+<div class="stat-item"><span class="stat-val">0.9506 AUC</span><span class="stat-lbl">EcoSlop-9B vs 0.8046 Morph Prism</span></div>
+<div class="stat-item"><span class="stat-val">18.8x faster</span><span class="stat-lbl">16.4 ms batched detection on B300</span></div></div>
+        <div class="action-row"><a class="btn btn-primary" href="https://github.com/kbdevs/research/releases/download/v1.2.0/Palmer-2026-Adversarial-Style-Transfer-and-AI-Text-Detection.pdf">Read PDF</a><a class="btn" href="https://github.com/kbdevs/research/releases/download/v1.2.0/Palmer-2026-Adversarial-Style-Transfer-and-AI-Text-Detection-1Page-Abstract.pdf">1-page abstract</a><a class="btn" href="https://github.com/kbdevs/research/blob/main/papers/humanizer-detection-coevolution/Palmer-2026-Adversarial-Style-Transfer-and-AI-Text-Detection.tex">LaTeX source</a><a class="btn" href="https://github.com/kbdevs/research/blob/main/papers/humanizer-detection-coevolution/data/canonical_metrics.json">Canonical JSON</a><a class="btn btn-mono" href="https://doi.org/10.5281/zenodo.25583100">10.5281/zenodo.25583100</a><a class="btn" href="https://huggingface.co/ecogpt/humanizer-v195b-nvfp4">EcoHuman-1 weights</a><a class="btn" href="https://huggingface.co/ecogpt/dualdet-v3-9b">EcoSlop-9B weights</a><button type="button" class="btn" data-copy-bibtex="paper-bibtex">Copy BibTeX</button></div>
+      </header>
+
+      <section class="detail-section" aria-labelledby="abstract-heading">
+        <h2 id="abstract-heading">Abstract</h2>
+        <p class="abstract-text">Commercial AI-text detectors and paraphrasing rewriters form a coupled adversarial system, yet current rewriters suffer severe fidelity-stealth collapse: on Matched-27 business drafts, commercial emulate.so passes live GPTZero 5.0b (77.8%) and Pangram 4.1 (96.3%) but preserves quote-verified facts on 44.4% (40.7% hallucinations), mechanics on 37.0%, and all four gates jointly on 18.5% (5/27). Across 195 iterations, 106,093 valid live detector calls, and 59,822 quote-verified gpt-4.1 audits over seven architectures (2B-122.6B), we characterize single-pass (K=1) rewriting, external validation, detector forensics, open detection, and Blackwell deployment. First, active-parameter density, not sparse total size, governs factual binding: 3B-12B-active MoEs plateau at 57.3-60.4% All-112 facts, whereas 122.6B dense Mistral-Large-2411 reaches 83.9-87.5% (cutting Matched-27 hallucinations 11.0x to 3.7%), beats emulate.so by +51.9 pp on facts (96.3%, p = 1.2e-4) and 3.4x on All-4 Joint (63.0%, p = 4.9e-4), and exposes an -87.0 pp cliff in 9B baselines. On an independent competitor-run 24-tool, 7-detector benchmark (HumanizerEval, 50 unseen 518-word texts), our quantized open-weights release ranks #4 overall (77.80), #1 in quality among &gt;20% bypassers (75.00; +15.42 vs. Emulate, p = 2.3e-12), and sits on the 4-point Pareto frontier with 100% Copyleaks and 98% Winston zero-shot transfer. Second, we cure four alignment pathologies, including DPO [sic] spillover (57/112 to 0/112, p = 1.4e-17). Third, 105,959 live calls show extreme bimodality, while N=1 probes and an 11-genre matrix (p = 5.6e-6) isolate GPTZero shortcuts. Fourth, open-weights DualDet-v3-9B hits 0.9470 GZ5 AUC (n = 33,127) and beats Morph Prism (n = 257) on humanized text (AUC 0.9506 vs. 0.8046, p = 5.7e-4) at 18.8x lower latency, co-locating with NVFP4-PTQ v195b on one B300 GPU.</p>
+      </section>
+
+      <section class="detail-section" aria-labelledby="findings-heading">
+        <h2 id="findings-heading">Key findings</h2>
+        <ul class="highlights-list">
+          <li>Independent 24-tool HumanizerEval audit: EcoHuman-1 (sole open-weights entry) ranks #4/24 overall (77.80), #1 readability (75.6), #3 quality (75.00; #1 above 20% bypass), and tied #1 factual consistency (98.0%).</li>
+<li>Active-parameter capacity law (2B to 122.6B): dense 122.6B breaks the sparse MoE factual ceiling (87.5% vs 57.3-60.4%), cuts Matched-27 hallucinations 11.0x vs emulate.so, and cures four alignment pathologies.</li>
+<li>Open-weights EcoSlop-9B (DualDet-v3-9B) beats paid Morph Prism on unseen humanized text (0.9506 vs 0.8046 AUC, p = 5.73e-4) at 18.8x lower batched latency (16.4 ms) and $0/call.</li>
+        </ul>
+      </section>
+
+      <section class="detail-section" aria-labelledby="figures-heading">
+        <h2 id="figures-heading">Figures</h2>
+        <div class="figure-list">
+          <figure class="figure-card">
+  <div class="figure-plate">
+    <img src="https://raw.githubusercontent.com/kbdevs/research/main/papers/humanizer-detection-coevolution/figures/fig_9_humanizereval_external.png" alt="Figure 9. Independent 24-tool, 7-detector HumanizerEval external benchmark" loading="eager" decoding="async">
+  </div>
+  <figcaption class="figure-caption">
+    <span>Figure 9. Independent 24-tool, 7-detector HumanizerEval external benchmark</span>
+    <a href="https://github.com/kbdevs/research/blob/main/papers/humanizer-detection-coevolution/figures/fig_9_humanizereval_external.pdf">Vector PDF</a>
+  </figcaption>
+</figure><figure class="figure-card">
+  <div class="figure-plate">
+    <img src="https://raw.githubusercontent.com/kbdevs/research/main/papers/humanizer-detection-coevolution/figures/fig_1_pareto_trajectory.png" alt="Figure 1. 195-iteration fidelity-stealth frontier and matched commercial comparison" loading="lazy" decoding="async">
+  </div>
+  <figcaption class="figure-caption">
+    <span>Figure 1. 195-iteration fidelity-stealth frontier and matched commercial comparison</span>
+    <a href="https://github.com/kbdevs/research/blob/main/papers/humanizer-detection-coevolution/figures/fig_1_pareto_trajectory.pdf">Vector PDF</a>
+  </figcaption>
+</figure><figure class="figure-card">
+  <div class="figure-plate">
+    <img src="https://raw.githubusercontent.com/kbdevs/research/main/papers/humanizer-detection-coevolution/figures/fig_2_capacity_scaling.png" alt="Figure 2. Active-parameter capacity law (2B to 122.6B) and short-passage trap" loading="lazy" decoding="async">
+  </div>
+  <figcaption class="figure-caption">
+    <span>Figure 2. Active-parameter capacity law (2B to 122.6B) and short-passage trap</span>
+    <a href="https://github.com/kbdevs/research/blob/main/papers/humanizer-detection-coevolution/figures/fig_2_capacity_scaling.pdf">Vector PDF</a>
+  </figcaption>
+</figure><figure class="figure-card">
+  <div class="figure-plate">
+    <img src="https://raw.githubusercontent.com/kbdevs/research/main/papers/humanizer-detection-coevolution/figures/fig_3_alignment_pathologies.png" alt="Figure 3. Four alignment pathologies and surgical fixes" loading="lazy" decoding="async">
+  </div>
+  <figcaption class="figure-caption">
+    <span>Figure 3. Four alignment pathologies and surgical fixes</span>
+    <a href="https://github.com/kbdevs/research/blob/main/papers/humanizer-detection-coevolution/figures/fig_3_alignment_pathologies.pdf">Vector PDF</a>
+  </figcaption>
+</figure><figure class="figure-card">
+  <div class="figure-plate">
+    <img src="https://raw.githubusercontent.com/kbdevs/research/main/papers/humanizer-detection-coevolution/figures/fig_4_error_anatomy.png" alt="Figure 4. Quote-verified error anatomy across 59,822 audits" loading="lazy" decoding="async">
+  </div>
+  <figcaption class="figure-caption">
+    <span>Figure 4. Quote-verified error anatomy across 59,822 audits</span>
+    <a href="https://github.com/kbdevs/research/blob/main/papers/humanizer-detection-coevolution/figures/fig_4_error_anatomy.pdf">Vector PDF</a>
+  </figcaption>
+</figure><figure class="figure-card">
+  <div class="figure-plate">
+    <img src="https://raw.githubusercontent.com/kbdevs/research/main/papers/humanizer-detection-coevolution/figures/fig_5_detector_shortcuts.png" alt="Figure 5. Commercial detector bimodality, minimal-pair probes, and 11-genre matrix" loading="lazy" decoding="async">
+  </div>
+  <figcaption class="figure-caption">
+    <span>Figure 5. Commercial detector bimodality, minimal-pair probes, and 11-genre matrix</span>
+    <a href="https://github.com/kbdevs/research/blob/main/papers/humanizer-detection-coevolution/figures/fig_5_detector_shortcuts.pdf">Vector PDF</a>
+  </figcaption>
+</figure><figure class="figure-card">
+  <div class="figure-plate">
+    <img src="https://raw.githubusercontent.com/kbdevs/research/main/papers/humanizer-detection-coevolution/figures/fig_6_dualdet_v3_scaling.png" alt="Figure 6. DualDet-v3-9B leakage-controlled scaling and calibration" loading="lazy" decoding="async">
+  </div>
+  <figcaption class="figure-caption">
+    <span>Figure 6. DualDet-v3-9B leakage-controlled scaling and calibration</span>
+    <a href="https://github.com/kbdevs/research/blob/main/papers/humanizer-detection-coevolution/figures/fig_6_dualdet_v3_scaling.pdf">Vector PDF</a>
+  </figcaption>
+</figure><figure class="figure-card">
+  <div class="figure-plate">
+    <img src="https://raw.githubusercontent.com/kbdevs/research/main/papers/humanizer-detection-coevolution/figures/fig_7_prism_head_to_head.png" alt="Figure 7. Open-weights DualDet-v3-9B vs paid Morph Prism (n = 257)" loading="lazy" decoding="async">
+  </div>
+  <figcaption class="figure-caption">
+    <span>Figure 7. Open-weights DualDet-v3-9B vs paid Morph Prism (n = 257)</span>
+    <a href="https://github.com/kbdevs/research/blob/main/papers/humanizer-detection-coevolution/figures/fig_7_prism_head_to_head.pdf">Vector PDF</a>
+  </figcaption>
+</figure><figure class="figure-card">
+  <div class="figure-plate">
+    <img src="https://raw.githubusercontent.com/kbdevs/research/main/papers/humanizer-detection-coevolution/figures/fig_8_blackwell_quantization.png" alt="Figure 8. Selective NVFP4/FP8 quantization and Blackwell B300 co-location" loading="lazy" decoding="async">
+  </div>
+  <figcaption class="figure-caption">
+    <span>Figure 8. Selective NVFP4/FP8 quantization and Blackwell B300 co-location</span>
+    <a href="https://github.com/kbdevs/research/blob/main/papers/humanizer-detection-coevolution/figures/fig_8_blackwell_quantization.pdf">Vector PDF</a>
+  </figcaption>
+</figure>
+        </div>
+      </section>
+
+      <section class="detail-section" aria-labelledby="citation-heading">
+        <h2 id="citation-heading">BibTeX</h2>
+        <pre class="bibtex-box"><code id="paper-bibtex">@misc{palmer2026coevolution,
+  title        = {Co-Evolution of Fidelity-Preserving Adversarial Style Transfer and Multi-Head AI Text Detection: Scaling Laws, Alignment Pathologies, Commercial Forensics, and Mixed-Precision Deployment},
+  author       = {Palmer, Karsten},
+  year         = {2026},
+  month        = dec,
+  publisher    = {Zenodo},
+  doi          = {10.5281/zenodo.25583100},
+  url          = {https://doi.org/10.5281/zenodo.25583100},
+  howpublished = {Zenodo Preprint (V3, 38 pages, 9 figures, 12 tables, 43 references)},
+  note         = {EcoGPT Research. Code: https://github.com/kbdevs/research. Open weights: EcoHuman-1 (https://huggingface.co/ecogpt/humanizer-v195b-nvfp4, MRL-0.1) and EcoSlop-9B / DualDet-v3-9B (https://huggingface.co/ecogpt/dualdet-v3-9b, EcoGPT Attribution License v1.0)}
+}</code></pre>
+      </section>
+    </main>
+    <footer class="site-footer">
+  <span>Manuscripts and figures: CC BY 4.0 · Analysis and build scripts: MIT</span>
+  <span><a href="https://github.com/kbdevs/research/blob/main/DATA_ACCESS.md">Data access</a> · <a href="https://github.com/kbdevs/research/blob/main/LICENSE">License</a></span>
+</footer>
+  </div>
+  <script src="../../assets/site.js" defer></script>
+</body>
+</html>

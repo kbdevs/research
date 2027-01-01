@@ -2,7 +2,7 @@
 
 Preprints, 1-page abstracts, LaTeX sources, frozen canonical aggregates, and 37 D3 v7 vector figures across six 2026 studies in ML systems, speculative LLM serving, adversarial NLP, pharmacoepidemiology, and empirical web security.
 
-[Papers](#papers) · [Open Weights](#open-weights) · [Highlights](#highlights) · [Reproduce](#reproducing-figures-and-pdfs) · [Citation](#citation) · [Data Access](DATA_ACCESS.md) · [License](LICENSE) · [karstenpalmer.com](https://karstenpalmer.com)
+[Web Index](https://kbdevs.github.io/research/) · [Papers](#papers) · [Open Weights](#open-weights) · [Highlights](#highlights) · [Reproduce](#reproducing-figures-and-pdfs) · [Citation](#citation) · [Data Access](DATA_ACCESS.md) · [License](LICENSE) · [karstenpalmer.com](https://karstenpalmer.com)
 
 ---
 

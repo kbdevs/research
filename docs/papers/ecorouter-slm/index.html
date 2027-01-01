@@ -1,0 +1,156 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>EcoRouter: Sub-30ms Pre-Turn Routing and Zero-LLM Instant Replies — Research Papers</title>
+  <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Crect width='32' height='32' rx='6' fill='%230a0a0a'/%3E%3Ctext x='16' y='22' text-anchor='middle' font-family='ui-monospace,monospace' font-size='16' font-weight='700' fill='%23f7f6f5'%3ER%3C/text%3E%3C/svg%3E">
+  <meta name="description" content="Unifies pre-turn routing, adaptive reasoning effort, and zero-LLM instant replies in an FP8-QAT 8B SLM with linear EAGLE-3 speculation across 26 architectures, 27 Blackwell B300 sweeps, and a 41,402-turn production bake.">
+  <link rel="canonical" href="https://kbdevs.github.io/research/papers/ecorouter-slm/">
+  <meta name="citation_title" content="EcoRouter: Sub-30ms Unified Pre-Turn Routing, Adaptive Reasoning Effort, and Zero-LLM Generative Instant Replies on Partitioned Blackwell GPUs">
+  <meta name="citation_author" content="Palmer, Karsten">
+  <meta name="citation_publication_date" content="2026/12/25">
+  <meta name="citation_online_date" content="2026/12/25">
+  <meta name="citation_pdf_url" content="https://github.com/kbdevs/research/releases/download/v1.2.0/Palmer-2026-EcoRouter-Pre-Turn-SLM-Routing-and-Sub-30ms-Serving.pdf">
+  <meta name="citation_abstract_html_url" content="https://kbdevs.github.io/research/papers/ecorouter-slm/">
+  <meta name="citation_doi" content="10.5281/zenodo.25643475">
+  <meta name="citation_technical_report_institution" content="EcoGPT Research">
+  <meta name="citation_language" content="en">
+  <meta property="og:type" content="article">
+  <meta property="og:title" content="EcoRouter: Sub-30ms Unified Pre-Turn Routing, Adaptive Reasoning Effort, and Zero-LLM Generative Instant Replies on Partitioned Blackwell GPUs">
+  <meta property="og:description" content="Unifies pre-turn routing, adaptive reasoning effort, and zero-LLM instant replies in an FP8-QAT 8B SLM with linear EAGLE-3 speculation across 26 architectures, 27 Blackwell B300 sweeps, and a 41,402-turn production bake.">
+  <meta property="og:url" content="https://kbdevs.github.io/research/papers/ecorouter-slm/">
+  <script type="application/ld+json">{"@context": "https://schema.org", "@type": "ScholarlyArticle", "headline": "EcoRouter: Sub-30ms Unified Pre-Turn Routing, Adaptive Reasoning Effort, and Zero-LLM Generative Instant Replies on Partitioned Blackwell GPUs", "author": [{"@type": "Person", "name": "Karsten Palmer", "affiliation": {"@type": "Organization", "name": "EcoGPT Research"}}], "datePublished": "2026-12-25", "identifier": "https://doi.org/10.5281/zenodo.25643475", "sameAs": ["https://doi.org/10.5281/zenodo.25643475"], "url": "https://kbdevs.github.io/research/papers/ecorouter-slm/", "encoding": {"@type": "MediaObject", "contentUrl": "https://github.com/kbdevs/research/releases/download/v1.2.0/Palmer-2026-EcoRouter-Pre-Turn-SLM-Routing-and-Sub-30ms-Serving.pdf", "encodingFormat": "application/pdf"}, "description": "Unifies pre-turn routing, adaptive reasoning effort, and zero-LLM instant replies in an FP8-QAT 8B SLM with linear EAGLE-3 speculation across 26 architectures, 27 Blackwell B300 sweeps, and a 41,402-turn production bake.", "license": "https://creativecommons.org/licenses/by/4.0/"}</script>
+  <link rel="stylesheet" href="../../assets/site.css">
+</head>
+<body>
+  <div class="wrap">
+    <header class="topbar">
+  <a class="brand" href="../../index.html">Karsten Palmer · Research</a>
+  <nav class="topnav" aria-label="Primary">
+    <a href="https://github.com/kbdevs/research">GitHub</a>
+    <a href="https://github.com/kbdevs/research/releases/tag/v1.2.0">Release v1.2.0</a>
+    <a href="https://github.com/kbdevs/research/blob/main/references.bib">BibTeX</a>
+    <a href="https://karstenpalmer.com">karstenpalmer.com</a>
+    <button type="button" class="theme-toggle" data-theme-toggle>Dark theme</button>
+  </nav>
+</header>
+    <main>
+      <header class="detail-header">
+        <a class="back-link" href="../../index.html">&larr; All research papers</a>
+        <div class="paper-meta">
+          <span class="paper-num">#5</span>
+          <span>ML systems</span>
+          <span>·</span>
+          <span>Under review at JMLR · Submitted to arXiv (cs.LG)</span>
+          <span>·</span>
+          <span>32 pp., 7 figures, 10 tables</span>
+        </div>
+        <h1>EcoRouter: Sub-30ms Unified Pre-Turn Routing, Adaptive Reasoning Effort, and Zero-LLM Generative Instant Replies on Partitioned Blackwell GPUs</h1>
+        <p class="paper-authors">Karsten Palmer · EcoGPT Research · Dec 2026</p>
+        <div class="stat-grid"><div class="stat-item"><span class="stat-val">25.58 ms</span><span class="stat-lbl">Active route p50 on B300 MIG</span></div>
+<div class="stat-item"><span class="stat-val">2.91x</span><span class="stat-lbl">Decode speedup vs BF16 no-spec</span></div>
+<div class="stat-item"><span class="stat-val">41,402 turns</span><span class="stat-lbl">Zero-failure live production bake</span></div></div>
+        <div class="action-row"><a class="btn btn-primary" href="https://github.com/kbdevs/research/releases/download/v1.2.0/Palmer-2026-EcoRouter-Pre-Turn-SLM-Routing-and-Sub-30ms-Serving.pdf">Read PDF</a><a class="btn" href="https://github.com/kbdevs/research/releases/download/v1.2.0/Palmer-2026-EcoRouter-Pre-Turn-SLM-Routing-and-Sub-30ms-Serving-1Page-Abstract.pdf">1-page abstract</a><a class="btn" href="https://github.com/kbdevs/research/blob/main/papers/ecorouter-slm/Palmer-2026-EcoRouter-Pre-Turn-SLM-Routing-and-Sub-30ms-Serving.tex">LaTeX source</a><a class="btn" href="https://github.com/kbdevs/research/blob/main/papers/ecorouter-slm/data/canonical_metrics.json">Canonical JSON</a><a class="btn btn-mono" href="https://doi.org/10.5281/zenodo.25643475">10.5281/zenodo.25643475</a><button type="button" class="btn" data-copy-bibtex="paper-bibtex">Copy BibTeX</button></div>
+      </header>
+
+      <section class="detail-section" aria-labelledby="abstract-heading">
+        <h2 id="abstract-heading">Abstract</h2>
+        <p class="abstract-text">Frontier LLM systems (from consumer assistants to autonomous coding agents and enterprise copilots) spend substantial latency deciding which context, tools, reasoning depth, or fast-path replies a turn requires. We present EcoRouter, a pre-turn Small Language Model (SLM) and edge-to-GPU serving system evolved across seven certified generations (v4.8.1-v7) on partitioned NVIDIA Blackwell B300 GPUs (2x mig:2g.67gb). Across 26 v6.1 neural architectures (+1 TF-IDF) and 4B-30B-A3B scaling, encoders and cascades compound out-of-distribution search misses and local-maps false positives (mmBERT-base 34.0% vs. matched v6.1 S2-8B 70.0%, p = 6.00e-10; 4B cascades 14-32 vs. 0 FP, p = 2.94e-5; v7 hits 94.7%, p = 4.57e-16), while unified Qwen3-8B beats 14B on local-maps errors (0/795 vs. 8/801, p = 7.68e-3) and 30B-A3B on C=8 throughput (1.88x) in 9.5-9.6 GiB. Across 27 B300 sweeps, static ModelOpt FP8-QAT-v2 with vLLM linear Exact-TTT EAGLE-3 speeds active decode 2.91x vs. BF16 no-spec (75.64 to 25.97 ms) and beats SGLang trees (35.80 ms, 134.5 vs. 192.2 RPS), exposing collapse in MXFP4 (0/1,000) and NVFP4-PTQ (658/1,000, p = 1.04e-71). Live mig:2g.67gb telemetry exposes an offline-to-prod gap (cache 94.5% to 29.2%, accept len 4.69 to 2.30), motivating k=3 in v7 (13.01 ms none, 25.58 ms active p50, 2/751 local-maps u95 = 0.84% &lt; 1.0%, 0/279 wrong card_only). v7 replies (38.9 ms greet, 77.3 ms fact; 0/65 safety FP) hit 128/130 (98.5%) EN vs. 42/45 (93.3%, p = 0.163) non-EN Opus 5.5 pass, alongside a 41,402-turn bake (0 failed, p95 115 to 83 ms) and a 56.0% (241/430) downstream resolver drop audit.</p>
+      </section>
+
+      <section class="detail-section" aria-labelledby="findings-heading">
+        <h2 id="findings-heading">Key findings</h2>
+        <ul class="highlights-list">
+          <li>Unified 8B pre-turn SLM reaches 94.7% OOD search recall (vs 34.0% mmBERT-base, p = 4.57e-16), beats 14B on local-maps errors (0/795 vs 8/801), and delivers 1.88x higher C=8 throughput than 30B-A3B.</li>
+<li>Static ModelOpt FP8-QAT-v2 + vLLM linear Exact-TTT EAGLE-3 speeds active decode 2.91x (75.64 to 25.97 ms), while exposing 4-bit MXFP4 (0/1,000) and NVFP4-PTQ (658/1,000) structured-output collapse.</li>
+<li>Zero-LLM instant replies run in 38.9 ms (greeting) and 77.3 ms (factual) with 0/65 safety false positives, paired with a 41,402-turn zero-failure bake and 56.0% resolver drop audit.</li>
+        </ul>
+      </section>
+
+      <section class="detail-section" aria-labelledby="figures-heading">
+        <h2 id="figures-heading">Figures</h2>
+        <div class="figure-list">
+          <figure class="figure-card">
+  <div class="figure-plate">
+    <img src="https://raw.githubusercontent.com/kbdevs/research/main/papers/ecorouter-slm/figures/fig1_architecture_overlap.png" alt="Figure 1. Parallel edge-to-GPU pre-turn routing and critical-path overlap" loading="eager" decoding="async">
+  </div>
+  <figcaption class="figure-caption">
+    <span>Figure 1. Parallel edge-to-GPU pre-turn routing and critical-path overlap</span>
+    <a href="https://github.com/kbdevs/research/blob/main/papers/ecorouter-slm/figures/fig1_architecture_overlap.pdf">Vector PDF</a>
+  </figcaption>
+</figure><figure class="figure-card">
+  <div class="figure-plate">
+    <img src="https://raw.githubusercontent.com/kbdevs/research/main/papers/ecorouter-slm/figures/fig2_architecture_exploration.png" alt="Figure 2. 26-architecture exploration and 4B to 30B-A3B scaling" loading="lazy" decoding="async">
+  </div>
+  <figcaption class="figure-caption">
+    <span>Figure 2. 26-architecture exploration and 4B to 30B-A3B scaling</span>
+    <a href="https://github.com/kbdevs/research/blob/main/papers/ecorouter-slm/figures/fig2_architecture_exploration.pdf">Vector PDF</a>
+  </figcaption>
+</figure><figure class="figure-card">
+  <div class="figure-plate">
+    <img src="https://raw.githubusercontent.com/kbdevs/research/main/papers/ecorouter-slm/figures/fig3_generation_evolution.png" alt="Figure 3. Seven-generation evolution (v4.8.1 to v7)" loading="lazy" decoding="async">
+  </div>
+  <figcaption class="figure-caption">
+    <span>Figure 3. Seven-generation evolution (v4.8.1 to v7)</span>
+    <a href="https://github.com/kbdevs/research/blob/main/papers/ecorouter-slm/figures/fig3_generation_evolution.pdf">Vector PDF</a>
+  </figcaption>
+</figure><figure class="figure-card">
+  <div class="figure-plate">
+    <img src="https://raw.githubusercontent.com/kbdevs/research/main/papers/ecorouter-slm/figures/fig4_training_flywheel_pipeline.png" alt="Figure 4. Training flywheel and calibration pipeline" loading="lazy" decoding="async">
+  </div>
+  <figcaption class="figure-caption">
+    <span>Figure 4. Training flywheel and calibration pipeline</span>
+    <a href="https://github.com/kbdevs/research/blob/main/papers/ecorouter-slm/figures/fig4_training_flywheel_pipeline.pdf">Vector PDF</a>
+  </figcaption>
+</figure><figure class="figure-card">
+  <div class="figure-plate">
+    <img src="https://raw.githubusercontent.com/kbdevs/research/main/papers/ecorouter-slm/figures/fig5_quantization_serving_codesign.png" alt="Figure 5. Quantization, EAGLE-3 speculation, and live B300 MIG telemetry" loading="lazy" decoding="async">
+  </div>
+  <figcaption class="figure-caption">
+    <span>Figure 5. Quantization, EAGLE-3 speculation, and live B300 MIG telemetry</span>
+    <a href="https://github.com/kbdevs/research/blob/main/papers/ecorouter-slm/figures/fig5_quantization_serving_codesign.pdf">Vector PDF</a>
+  </figcaption>
+</figure><figure class="figure-card">
+  <div class="figure-plate">
+    <img src="https://raw.githubusercontent.com/kbdevs/research/main/papers/ecorouter-slm/figures/fig6_v7_generative_reply_audit.png" alt="Figure 6. v7 zero-LLM generative instant reply audit" loading="lazy" decoding="async">
+  </div>
+  <figcaption class="figure-caption">
+    <span>Figure 6. v7 zero-LLM generative instant reply audit</span>
+    <a href="https://github.com/kbdevs/research/blob/main/papers/ecorouter-slm/figures/fig6_v7_generative_reply_audit.pdf">Vector PDF</a>
+  </figcaption>
+</figure><figure class="figure-card">
+  <div class="figure-plate">
+    <img src="https://raw.githubusercontent.com/kbdevs/research/main/papers/ecorouter-slm/figures/fig7_production_systems_postmortems.png" alt="Figure 7. Production bake, isolate OOM, and resolver drop postmortems" loading="lazy" decoding="async">
+  </div>
+  <figcaption class="figure-caption">
+    <span>Figure 7. Production bake, isolate OOM, and resolver drop postmortems</span>
+    <a href="https://github.com/kbdevs/research/blob/main/papers/ecorouter-slm/figures/fig7_production_systems_postmortems.pdf">Vector PDF</a>
+  </figcaption>
+</figure>
+        </div>
+      </section>
+
+      <section class="detail-section" aria-labelledby="citation-heading">
+        <h2 id="citation-heading">BibTeX</h2>
+        <pre class="bibtex-box"><code id="paper-bibtex">@misc{palmer2026ecorouter,
+  title        = {EcoRouter: Sub-30ms Unified Pre-Turn Routing, Adaptive Reasoning Effort, and Zero-LLM Generative Instant Replies on Partitioned Blackwell GPUs},
+  author       = {Palmer, Karsten},
+  year         = {2026},
+  month        = dec,
+  publisher    = {Zenodo},
+  doi          = {10.5281/zenodo.25643475},
+  url          = {https://doi.org/10.5281/zenodo.25643475},
+  howpublished = {Zenodo Preprint (V1, 32 pages, 7 figures, 10 tables, 42 references)},
+  note         = {EcoGPT Research. Code and aggregate metrics: https://github.com/kbdevs/research}
+}</code></pre>
+      </section>
+    </main>
+    <footer class="site-footer">
+  <span>Manuscripts and figures: CC BY 4.0 · Analysis and build scripts: MIT</span>
+  <span><a href="https://github.com/kbdevs/research/blob/main/DATA_ACCESS.md">Data access</a> · <a href="https://github.com/kbdevs/research/blob/main/LICENSE">License</a></span>
+</footer>
+  </div>
+  <script src="../../assets/site.js" defer></script>
+</body>
+</html>

@@ -1,0 +1,231 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Research Papers — Karsten Palmer</title>
+  <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Crect width='32' height='32' rx='6' fill='%230a0a0a'/%3E%3Ctext x='16' y='22' text-anchor='middle' font-family='ui-monospace,monospace' font-size='16' font-weight='700' fill='%23f7f6f5'%3ER%3C/text%3E%3C/svg%3E">
+  <meta name="description" content="Six 2026 empirical and systems research papers with full PDFs, LaTeX sources, frozen canonical aggregates, and 37 lossless D3 v7 vector figures.">
+  <link rel="canonical" href="https://kbdevs.github.io/research/">
+  <meta property="og:type" content="website">
+  <meta property="og:title" content="Research Papers — Karsten Palmer">
+  <meta property="og:description" content="Preprints, replication packages, and 37 vector figures across ML systems, speculative LLM serving, adversarial NLP, pharmacoepidemiology, and web security.">
+  <meta property="og:url" content="https://kbdevs.github.io/research/">
+  <link rel="stylesheet" href="assets/site.css">
+</head>
+<body>
+  <div class="wrap">
+    <header class="topbar">
+  <a class="brand" href="index.html">Karsten Palmer · Research</a>
+  <nav class="topnav" aria-label="Primary">
+    <a href="https://github.com/kbdevs/research">GitHub</a>
+    <a href="https://github.com/kbdevs/research/releases/tag/v1.2.0">Release v1.2.0</a>
+    <a href="https://github.com/kbdevs/research/blob/main/references.bib">BibTeX</a>
+    <a href="https://karstenpalmer.com">karstenpalmer.com</a>
+    <button type="button" class="theme-toggle" data-theme-toggle>Dark theme</button>
+  </nav>
+</header>
+    <main>
+      <section class="hero">
+        <h1>Research papers</h1>
+        <p class="lead">Six 2026 studies spanning pre-send speculative LLM serving, sub-30ms SLM routing, adversarial style transfer and AI detection, patient-review drug repurposing, and empirical web security. Full PDFs, LaTeX sources, frozen aggregates, and 37 vector figures included.</p>
+      </section>
+
+      <div class="filter-bar" role="group" aria-label="Filter papers by track">
+        <button type="button" class="filter-btn" data-filter="all" aria-pressed="true">All papers <span class="count">6</span></button>
+        <button type="button" class="filter-btn" data-filter="ml-systems" aria-pressed="false">ML systems <span class="count">3</span></button>
+        <button type="button" class="filter-btn" data-filter="security" aria-pressed="false">Security <span class="count">2</span></button>
+        <button type="button" class="filter-btn" data-filter="biomedical" aria-pressed="false">Biomedical <span class="count">1</span></button>
+      </div>
+
+      <section class="paper-list" aria-label="Publications">
+        <article class="paper-row" data-track="ml-systems">
+  <div class="paper-meta">
+    <span class="paper-num">#6</span>
+    <span>ML systems</span>
+    <span>·</span>
+    <span>Under review at JMLR</span>
+    <span>·</span>
+    <span>24 pp., 5 figures, 8 tables</span>
+  </div>
+  <h2 class="paper-title"><a href="papers/preemptive-prompter/">Preemptive Prompting: On-Device Keystroke and Cursor Prediction for Pre-Send Speculative Execution in Production LLM Serving</a></h2>
+  <p class="paper-authors">Karsten Palmer · EcoGPT Research · Dec 2026</p>
+  <p class="paper-summary">Shifts turn setup, routing, and up to 64 frontier tokens ahead of Send via a 1.11M-parameter int16 on-device keystroke and cursor predictor, atomic side-effect isolation, and a 5.48M-turn load-adaptive queueing bar.</p>
+  <div class="stat-grid"><div class="stat-item"><span class="stat-val">426 to 111 ms</span><span class="stat-lbl">Live preview mean TTFT</span></div>
+<div class="stat-item"><span class="stat-val">10.5x</span><span class="stat-lbl">Gain vs pause timers at matched waste</span></div>
+<div class="stat-item"><span class="stat-val">5.48M turns</span><span class="stat-lbl">Queueing control trace scale</span></div></div>
+  <div class="action-row"><a class="btn btn-primary" href="https://github.com/kbdevs/research/releases/download/v1.2.0/Palmer-2026-Preemptive-Prompting-Speculative-LLM-Serving.pdf">Read PDF</a><a class="btn" href="papers/preemptive-prompter/">Paper page</a><a class="btn btn-mono" href="https://doi.org/10.5281/zenodo.25841019">Zenodo DOI</a><a class="btn" href="https://github.com/kbdevs/research/releases/download/v1.2.0/Palmer-2026-Preemptive-Prompting-Speculative-LLM-Serving-1Page-Abstract.pdf">1-page abstract</a><button type="button" class="btn" data-copy-bibtex="bib-preemptive-prompter">Copy BibTeX</button></div>
+</article><article class="paper-row" data-track="ml-systems">
+  <div class="paper-meta">
+    <span class="paper-num">#5</span>
+    <span>ML systems</span>
+    <span>·</span>
+    <span>Under review at JMLR · Submitted to arXiv (cs.LG)</span>
+    <span>·</span>
+    <span>32 pp., 7 figures, 10 tables</span>
+  </div>
+  <h2 class="paper-title"><a href="papers/ecorouter-slm/">EcoRouter: Sub-30ms Unified Pre-Turn Routing, Adaptive Reasoning Effort, and Zero-LLM Generative Instant Replies on Partitioned Blackwell GPUs</a></h2>
+  <p class="paper-authors">Karsten Palmer · EcoGPT Research · Dec 2026</p>
+  <p class="paper-summary">Unifies pre-turn routing, adaptive reasoning effort, and zero-LLM instant replies in an FP8-QAT 8B SLM with linear EAGLE-3 speculation across 26 architectures, 27 Blackwell B300 sweeps, and a 41,402-turn production bake.</p>
+  <div class="stat-grid"><div class="stat-item"><span class="stat-val">25.58 ms</span><span class="stat-lbl">Active route p50 on B300 MIG</span></div>
+<div class="stat-item"><span class="stat-val">2.91x</span><span class="stat-lbl">Decode speedup vs BF16 no-spec</span></div>
+<div class="stat-item"><span class="stat-val">41,402 turns</span><span class="stat-lbl">Zero-failure live production bake</span></div></div>
+  <div class="action-row"><a class="btn btn-primary" href="https://github.com/kbdevs/research/releases/download/v1.2.0/Palmer-2026-EcoRouter-Pre-Turn-SLM-Routing-and-Sub-30ms-Serving.pdf">Read PDF</a><a class="btn" href="papers/ecorouter-slm/">Paper page</a><a class="btn btn-mono" href="https://doi.org/10.5281/zenodo.25643475">Zenodo DOI</a><a class="btn" href="https://github.com/kbdevs/research/releases/download/v1.2.0/Palmer-2026-EcoRouter-Pre-Turn-SLM-Routing-and-Sub-30ms-Serving-1Page-Abstract.pdf">1-page abstract</a><button type="button" class="btn" data-copy-bibtex="bib-ecorouter-slm">Copy BibTeX</button></div>
+</article><article class="paper-row" data-track="ml-systems">
+  <div class="paper-meta">
+    <span class="paper-num">#4</span>
+    <span>ML systems</span>
+    <span>·</span>
+    <span>Under review at JMLR · Submitted to arXiv (cs.LG)</span>
+    <span>·</span>
+    <span>38 pp., 9 figures, 12 tables</span>
+  </div>
+  <h2 class="paper-title"><a href="papers/humanizer-detection-coevolution/">Co-Evolution of Fidelity-Preserving Adversarial Style Transfer and Multi-Head AI Text Detection: Scaling Laws, Alignment Pathologies, Commercial Forensics, and Mixed-Precision Deployment</a></h2>
+  <p class="paper-authors">Karsten Palmer · EcoGPT Research · Dec 2026</p>
+  <p class="paper-summary">Characterizes 195 iterations of fidelity-preserving adversarial rewriting (EcoHuman-1, 122.6B NVFP4) and open multi-head detection (EcoSlop-9B, 9B FP8) across 106,093 live detector calls, 59,822 audits, and an independent 24-tool benchmark.</p>
+  <div class="stat-grid"><div class="stat-item"><span class="stat-val">#4 / 24</span><span class="stat-lbl">External HumanizerEval (#1 readability)</span></div>
+<div class="stat-item"><span class="stat-val">0.9506 AUC</span><span class="stat-lbl">EcoSlop-9B vs 0.8046 Morph Prism</span></div>
+<div class="stat-item"><span class="stat-val">18.8x faster</span><span class="stat-lbl">16.4 ms batched detection on B300</span></div></div>
+  <div class="action-row"><a class="btn btn-primary" href="https://github.com/kbdevs/research/releases/download/v1.2.0/Palmer-2026-Adversarial-Style-Transfer-and-AI-Text-Detection.pdf">Read PDF</a><a class="btn" href="papers/humanizer-detection-coevolution/">Paper page</a><a class="btn btn-mono" href="https://doi.org/10.5281/zenodo.25583100">Zenodo DOI</a><a class="btn" href="https://github.com/kbdevs/research/releases/download/v1.2.0/Palmer-2026-Adversarial-Style-Transfer-and-AI-Text-Detection-1Page-Abstract.pdf">1-page abstract</a><button type="button" class="btn" data-copy-bibtex="bib-humanizer-detection-coevolution">Copy BibTeX</button></div>
+</article><article class="paper-row" data-track="biomedical">
+  <div class="paper-meta">
+    <span class="paper-num">#3</span>
+    <span>Biomedical</span>
+    <span>·</span>
+    <span>Published on arXiv (q-bio.QM) · Under review at Drug Safety (Springer)</span>
+    <span>·</span>
+    <span>19 pp., 6 figures</span>
+  </div>
+  <h2 class="paper-title"><a href="papers/drug-repurposing/">Can Patient Reviews Predict New Uses for Existing Drugs? A Temporal Benchmark Across 397,223 Deduplicated Multi-Platform Medication Reviews</a></h2>
+  <p class="paper-authors">Karsten Palmer, Nickita Khylkouski · Sequoia High School · Dec 2026</p>
+  <p class="paper-summary">Audits 397,223 deduplicated medication reviews against 30 historical FDA indication expansions and 215 matched in-class controls strictly before approval, showing selective early signal for perceptible phenotypes and 0/9 for silent organ endpoints.</p>
+  <div class="stat-grid"><div class="stat-item"><span class="stat-val">8 / 21 vs 0 / 9</span><span class="stat-lbl">Perceptible vs silent organ alerts</span></div>
+<div class="stat-item"><span class="stat-val">0.796 AUC</span><span class="stat-lbl">Moiety-grouped polarity CV</span></div>
+<div class="stat-item"><span class="stat-val">rho = 0.660</span><span class="stat-lbl">Drugs.com vs WebMD replication</span></div></div>
+  <div class="action-row"><a class="btn btn-primary" href="https://github.com/kbdevs/research/releases/download/v1.2.0/Palmer-Khylkouski-2026-Patient-Reviews-Drug-Repurposing.pdf">Read PDF</a><a class="btn" href="papers/drug-repurposing/">Paper page</a><a class="btn btn-mono" href="https://arxiv.org/abs/2612.50539">arXiv:2612.50539</a><a class="btn btn-mono" href="https://doi.org/10.5281/zenodo.25583094">Zenodo DOI</a><a class="btn" href="https://github.com/kbdevs/research/releases/download/v1.2.0/Palmer-Khylkouski-2026-Patient-Reviews-Drug-Repurposing-1Page-Abstract.pdf">1-page abstract</a><button type="button" class="btn" data-copy-bibtex="bib-drug-repurposing">Copy BibTeX</button></div>
+</article><article class="paper-row" data-track="security">
+  <div class="paper-meta">
+    <span class="paper-num">#2</span>
+    <span>Security</span>
+    <span>·</span>
+    <span>Published on arXiv (cs.CR) · Under review at Computers &amp; Security</span>
+    <span>·</span>
+    <span>14 pp., 4 figures</span>
+  </div>
+  <h2 class="paper-title"><a href="papers/industry-web-vulnerabilities/">Comparing Industries in Automated Web Security Assessments: Measurement, Standardization, and Blinded Archive Audit</a></h2>
+  <p class="paper-authors">Nickita Khylkouski, Karsten Palmer · Peak Security · Dec 2026</p>
+  <p class="paper-summary">Measures how 10-industry web vulnerability gaps across 5,660 assessments shift under outcome-blind direct standardization, collider-bias adjustment, blinded multi-LLM archive adjudication, and continuous homepage embeddings.</p>
+  <div class="stat-grid"><div class="stat-item"><span class="stat-val">5,660 runs</span><span class="stat-lbl">Lead and enterprise cohorts</span></div>
+<div class="stat-item"><span class="stat-val">44.0% to 35.5%</span><span class="stat-lbl">Blinded multi-LLM audited yield</span></div>
+<div class="stat-item"><span class="stat-val">35-38 pp</span><span class="stat-lbl">Intra-vertical spread inside REITs/SaaS</span></div></div>
+  <div class="action-row"><a class="btn btn-primary" href="https://github.com/kbdevs/research/releases/download/v1.2.0/Khylkouski-Palmer-2026-Industry-Web-Security-Assessments.pdf">Read PDF</a><a class="btn" href="papers/industry-web-vulnerabilities/">Paper page</a><a class="btn btn-mono" href="https://arxiv.org/abs/2612.47919">arXiv:2612.47919</a><a class="btn btn-mono" href="https://doi.org/10.5281/zenodo.25583092">Zenodo DOI</a><a class="btn" href="https://github.com/kbdevs/research/releases/download/v1.2.0/Khylkouski-Palmer-2026-Industry-Web-Security-Assessments-1Page-Abstract.pdf">1-page abstract</a><button type="button" class="btn" data-copy-bibtex="bib-industry-web-vulnerabilities">Copy BibTeX</button></div>
+</article><article class="paper-row" data-track="security">
+  <div class="paper-meta">
+    <span class="paper-num">#1</span>
+    <span>Security</span>
+    <span>·</span>
+    <span>Under review at Computers &amp; Security</span>
+    <span>·</span>
+    <span>17 pp., 6 figures</span>
+  </div>
+  <h2 class="paper-title"><a href="papers/soc2-type2-outcomes/">Does a Public Trust-Center SOC 2 Type II Claim Predict Fewer Web Vulnerabilities or Stronger Disclosure Intake?</a></h2>
+  <p class="paper-authors">Karsten Palmer, Nickita Khylkouski · Peak Security · Dec 2026</p>
+  <p class="paper-summary">Links 25,485 web security assessments and 5,673 external disclosure records to a 4,435-domain passive HTTP/DNS audit, showing public SOC 2 Type II claims attenuate to -0.63 pp on findings while strongly predicting disclosure engagement (+17.2 pp IPW).</p>
+  <div class="stat-grid"><div class="stat-item"><span class="stat-val">-0.63 pp</span><span class="stat-lbl">Gelbach-adjusted findings gap</span></div>
+<div class="stat-item"><span class="stat-val">+17.2 pp</span><span class="stat-lbl">IPW disclosure engagement lift</span></div>
+<div class="stat-item"><span class="stat-val">25,485 reports</span><span class="stat-lbl">Assessment corpus across 4,435 domains</span></div></div>
+  <div class="action-row"><a class="btn btn-primary" href="https://github.com/kbdevs/research/releases/download/v1.2.0/Palmer-Khylkouski-2026-SOC2-Type-II-Web-Security.pdf">Read PDF</a><a class="btn" href="papers/soc2-type2-outcomes/">Paper page</a><a class="btn btn-mono" href="https://doi.org/10.5281/zenodo.25583081">Zenodo DOI</a><a class="btn" href="https://github.com/kbdevs/research/releases/download/v1.2.0/Palmer-Khylkouski-2026-SOC2-Type-II-Web-Security-1Page-Abstract.pdf">1-page abstract</a><button type="button" class="btn" data-copy-bibtex="bib-soc2-type2-outcomes">Copy BibTeX</button></div>
+</article>
+      </section>
+
+      <section class="section-block" aria-labelledby="open-weights-heading">
+        <h2 id="open-weights-heading">Open-weights releases</h2>
+        <div class="weights-grid">
+          <div class="weight-card">
+            <h3>EcoHuman-1</h3>
+            <div class="weight-meta">122.6B dense NVFP4+FP8 · 79.64 GiB · 486.0 tok/s on B300</div>
+            <p>Single-pass fidelity-preserving style transfer model (#4/24 overall and #1 readability on external HumanizerEval). Licensed under Mistral Research License (MRL-0.1).</p>
+            <a class="btn" href="https://huggingface.co/ecogpt/humanizer-v195b-nvfp4">Open on Hugging Face</a>
+          </div>
+          <div class="weight-card">
+            <h3>EcoSlop-9B (DualDet-v3-9B)</h3>
+            <div class="weight-meta">9B rank-32 LoRA FP8 · 587 MB adapter · 16.4 ms batched</div>
+            <p>Three-head AI-text detector reaching 0.9506 AUC on unseen humanized text at 18.8x lower latency than Morph Prism. Licensed under EcoGPT Attribution License v1.0.</p>
+            <a class="btn" href="https://huggingface.co/ecogpt/dualdet-v3-9b">Open on Hugging Face</a>
+          </div>
+        </div>
+      </section>
+    </main>
+    <footer class="site-footer">
+  <span>Manuscripts and figures: CC BY 4.0 · Analysis and build scripts: MIT</span>
+  <span><a href="https://github.com/kbdevs/research/blob/main/DATA_ACCESS.md">Data access</a> · <a href="https://github.com/kbdevs/research/blob/main/LICENSE">License</a></span>
+</footer>
+  </div>
+  <pre hidden id="bib-preemptive-prompter">@misc{palmer2026preemptive,
+  title        = {Preemptive Prompting: On-Device Keystroke and Cursor Prediction for Pre-Send Speculative Execution in Production LLM Serving},
+  author       = {Palmer, Karsten},
+  year         = {2026},
+  month        = dec,
+  publisher    = {Zenodo},
+  doi          = {10.5281/zenodo.25841019},
+  url          = {https://doi.org/10.5281/zenodo.25841019},
+  howpublished = {Zenodo Preprint (V1, 24 pages, 5 figures, 8 tables, 32 references)},
+  note         = {EcoGPT Research. Code and aggregate metrics: https://github.com/kbdevs/research}
+}</pre><pre hidden id="bib-ecorouter-slm">@misc{palmer2026ecorouter,
+  title        = {EcoRouter: Sub-30ms Unified Pre-Turn Routing, Adaptive Reasoning Effort, and Zero-LLM Generative Instant Replies on Partitioned Blackwell GPUs},
+  author       = {Palmer, Karsten},
+  year         = {2026},
+  month        = dec,
+  publisher    = {Zenodo},
+  doi          = {10.5281/zenodo.25643475},
+  url          = {https://doi.org/10.5281/zenodo.25643475},
+  howpublished = {Zenodo Preprint (V1, 32 pages, 7 figures, 10 tables, 42 references)},
+  note         = {EcoGPT Research. Code and aggregate metrics: https://github.com/kbdevs/research}
+}</pre><pre hidden id="bib-humanizer-detection-coevolution">@misc{palmer2026coevolution,
+  title        = {Co-Evolution of Fidelity-Preserving Adversarial Style Transfer and Multi-Head AI Text Detection: Scaling Laws, Alignment Pathologies, Commercial Forensics, and Mixed-Precision Deployment},
+  author       = {Palmer, Karsten},
+  year         = {2026},
+  month        = dec,
+  publisher    = {Zenodo},
+  doi          = {10.5281/zenodo.25583100},
+  url          = {https://doi.org/10.5281/zenodo.25583100},
+  howpublished = {Zenodo Preprint (V3, 38 pages, 9 figures, 12 tables, 43 references)},
+  note         = {EcoGPT Research. Code: https://github.com/kbdevs/research. Open weights: EcoHuman-1 (https://huggingface.co/ecogpt/humanizer-v195b-nvfp4, MRL-0.1) and EcoSlop-9B / DualDet-v3-9B (https://huggingface.co/ecogpt/dualdet-v3-9b, EcoGPT Attribution License v1.0)}
+}</pre><pre hidden id="bib-drug-repurposing">@misc{palmer2026drugrepurposing,
+  title        = {Can Patient Reviews Predict New Uses for Existing Drugs? A Temporal Benchmark Across 397,223 Deduplicated Multi-Platform Medication Reviews},
+  author       = {Palmer, Karsten and Khylkouski, Nickita},
+  year         = {2026},
+  month        = dec,
+  eprint       = {2612.50539},
+  archivePrefix = {arXiv},
+  primaryClass = {q-bio.QM},
+  doi          = {10.48550/arXiv.2612.50539},
+  url          = {https://arxiv.org/abs/2612.50539},
+  howpublished = {arXiv:2612.50539 (V2, 19 pages, 6 figures, 32 references)},
+  note         = {Sequoia High School. Zenodo archival DOI: 10.5281/zenodo.25583094. Code and data: https://github.com/kbdevs/research}
+}</pre><pre hidden id="bib-industry-web-vulnerabilities">@misc{khylkouski2026industry,
+  title        = {Comparing Industries in Automated Web Security Assessments: Measurement, Standardization, and Blinded Archive Audit},
+  author       = {Khylkouski, Nickita and Palmer, Karsten},
+  year         = {2026},
+  month        = dec,
+  eprint       = {2612.47919},
+  archivePrefix = {arXiv},
+  primaryClass = {cs.CR},
+  doi          = {10.48550/arXiv.2612.47919},
+  url          = {https://arxiv.org/abs/2612.47919},
+  howpublished = {arXiv:2612.47919 (V4, 14 pages, 4 figures, 24 references)},
+  note         = {Peak Security. Zenodo archival DOI: 10.5281/zenodo.25583092. Code and data: https://github.com/kbdevs/research}
+}</pre><pre hidden id="bib-soc2-type2-outcomes">@misc{palmer2026soc2,
+  title        = {Does a Public Trust-Center SOC 2 Type II Claim Predict Fewer Web Vulnerabilities or Stronger Disclosure Intake?},
+  author       = {Palmer, Karsten and Khylkouski, Nickita},
+  year         = {2026},
+  month        = dec,
+  publisher    = {Zenodo},
+  doi          = {10.5281/zenodo.25583081},
+  url          = {https://doi.org/10.5281/zenodo.25583081},
+  howpublished = {Zenodo Preprint (V3, 17 pages, 6 figures, 29 references)},
+  note         = {Peak Security. Code and data: https://github.com/kbdevs/research}
+}</pre>
+  <script src="assets/site.js" defer></script>
+</body>
+</html>
