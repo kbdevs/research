@@ -2,9 +2,9 @@
 
 # Paper #3: Can Patient Reviews Predict New Uses for Existing Drugs?
 
-**Karsten Palmer** (me@karstenpalmer.com), **Nickita Khylkouski** (nickitakhy@gmail.com) · **Sequoia High School** · December 2026 · Under review at *Drug Safety* (Springer, `DRSA-D-26-02239`) · Submitted to arXiv (`q-bio.QM`)
+**Karsten Palmer** (me@karstenpalmer.com), **Nickita Khylkouski** (nickitakhy@gmail.com) · **Sequoia High School** · December 2026 · Under review at *Drug Safety* (Springer, `DRSA-D-26-02239`) · Live on arXiv (`q-bio.QM`)
 
-[Full PDF (19 pp.)](Palmer-Khylkouski-2026-Patient-Reviews-Drug-Repurposing.pdf) · [1-Page Abstract](Palmer-Khylkouski-2026-Patient-Reviews-Drug-Repurposing-1Page-Abstract.pdf) · [LaTeX Source](Palmer-Khylkouski-2026-Patient-Reviews-Drug-Repurposing.tex) · [Results JSON](v2_flagship/v2_canonical_results.json) · [Codebook](codebooks/codebook-signals-and-cutoffs.md) · [Zenodo 10.5281/zenodo.25583094](https://doi.org/10.5281/zenodo.25583094)
+[Full PDF (19 pp.)](Palmer-Khylkouski-2026-Patient-Reviews-Drug-Repurposing.pdf) · [1-Page Abstract](Palmer-Khylkouski-2026-Patient-Reviews-Drug-Repurposing-1Page-Abstract.pdf) · [LaTeX Source](Palmer-Khylkouski-2026-Patient-Reviews-Drug-Repurposing.tex) · [Results JSON](v2_flagship/v2_canonical_results.json) · [Codebook](codebooks/codebook-signals-and-cutoffs.md) · [arXiv:2612.50539](https://arxiv.org/abs/2612.50539) · [Zenodo 10.5281/zenodo.25583094](https://doi.org/10.5281/zenodo.25583094)
 
 ![Paper 3 Figure 2: Patient-Perceptible vs Organ Endpoints and Pre-FDA Lead Times](figures/fig_v2_2_perceptibility_and_leadtime.png)
 

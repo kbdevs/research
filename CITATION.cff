@@ -74,9 +74,9 @@ references:
         email: nickitakhy@gmail.com
     year: 2026
     month: 12
-    doi: "10.5281/zenodo.25583094"
-    url: "https://doi.org/10.5281/zenodo.25583094"
-    notes: "Zenodo Preprint (V2, 19 pages, 6 figures, 32 references)"
+    doi: "10.48550/arXiv.2612.50539"
+    url: "https://arxiv.org/abs/2612.50539"
+    notes: "arXiv:2612.50539 (q-bio.QM; also Zenodo DOI 10.5281/zenodo.25583094; V2, 19 pages, 6 figures, 32 references)"
   - type: article
     title: "Co-Evolution of Fidelity-Preserving Adversarial Style Transfer and Multi-Head AI Text Detection: Scaling Laws, Alignment Pathologies, Commercial Forensics, and Mixed-Precision Deployment"
     authors:
