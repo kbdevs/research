@@ -2,7 +2,7 @@
 
 # Paper #5: EcoRouter: Sub-30ms Unified Pre-Turn Routing, Adaptive Reasoning Effort, and Zero-LLM Generative Instant Replies on Partitioned Blackwell GPUs
 
-**Karsten Palmer** (me@karstenpalmer.com) · **EcoGPT Research** · December 2026 · Under review at JMLR
+**Karsten Palmer** (me@karstenpalmer.com) · **EcoGPT Research** · December 2026 · Under review at JMLR · Submitted to arXiv (`cs.LG`)
 
 [Full PDF (32 pp.)](Palmer-2026-EcoRouter-Pre-Turn-SLM-Routing-and-Sub-30ms-Serving.pdf) · [1-Page Abstract](Palmer-2026-EcoRouter-Pre-Turn-SLM-Routing-and-Sub-30ms-Serving-1Page-Abstract.pdf) · [LaTeX Source](Palmer-2026-EcoRouter-Pre-Turn-SLM-Routing-and-Sub-30ms-Serving.tex) · [Canonical JSON](data/canonical_metrics.json) · [Zenodo 10.5281/zenodo.25643475](https://doi.org/10.5281/zenodo.25643475)
 

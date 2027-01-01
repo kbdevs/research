@@ -2,7 +2,7 @@
 
 # Paper #4: Co-Evolution of Fidelity-Preserving Adversarial Style Transfer and Multi-Head AI Text Detection
 
-**Karsten Palmer** (me@karstenpalmer.com) · **EcoGPT Research** · December 2026 · Under review at JMLR
+**Karsten Palmer** (me@karstenpalmer.com) · **EcoGPT Research** · December 2026 · Under review at JMLR · Submitted to arXiv (`cs.LG`)
 
 [Full PDF (38 pp.)](Palmer-2026-Adversarial-Style-Transfer-and-AI-Text-Detection.pdf) · [1-Page Abstract](Palmer-2026-Adversarial-Style-Transfer-and-AI-Text-Detection-1Page-Abstract.pdf) · [LaTeX Source](Palmer-2026-Adversarial-Style-Transfer-and-AI-Text-Detection.tex) · [EcoHuman-1 (HF)](https://huggingface.co/ecogpt/humanizer-v195b-nvfp4) · [EcoSlop-9B (HF)](https://huggingface.co/ecogpt/dualdet-v3-9b) · [Zenodo 10.5281/zenodo.25583100](https://doi.org/10.5281/zenodo.25583100)
 
